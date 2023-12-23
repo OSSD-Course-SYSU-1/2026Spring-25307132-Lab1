@@ -3,6 +3,12 @@
     {
       "name": "start_window_background",
       "value": "#FFFFFF"
+    },{
+      "name": "background",
+      "value": "#BCCED9"
+    },{
+      "name": "button_background",
+      "value": "#007DFF"
     }
   ]
 }

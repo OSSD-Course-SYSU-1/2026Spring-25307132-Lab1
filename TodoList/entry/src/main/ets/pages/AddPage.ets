@@ -60,6 +60,7 @@ export struct AddPage {
       .width(315)
       .height(50)
       .borderRadius(5)
+      .borderColor($r('app.color.button_background'))
       // 当输入框内容发生变化时触发该函数
       .onClick(() => {
         // 判断输入框内容是否为空
@@ -96,7 +97,7 @@ export struct AddPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(0xBED0DC)
+    .backgroundColor($r('app.color.background'))
     .padding({ top: 30, left: 20, right: 20, bottom: 20 })
   }
 }

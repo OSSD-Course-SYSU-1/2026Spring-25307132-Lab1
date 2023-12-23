@@ -195,6 +195,7 @@ export struct ListPage {
         }
         .width(60)
         .height(60)
+        .borderColor($r('app.color.button_background'))
         .onClick(() => {
           // 显示添加页面
           this.displayAddPage = true
@@ -206,7 +207,7 @@ export struct ListPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(0xBED0DC)
+    .backgroundColor($r('app.color.background'))
     .padding({ top: 20, left: 20, right: 20, bottom: 20 })
   }
 }
