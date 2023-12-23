@@ -11,6 +11,54 @@
     {
       "name": "EntryAbility_label",
       "value": "待办清单"
+    },
+    {
+      "name": "Add_task",
+      "value": "新增任务"
+    },
+    {
+      "name": "enter_task_content",
+      "value": "请输入任务内容"
+    },
+    {
+      "name": "not_empty",
+      "value": "任务内容不得为空"
+    },
+    {
+      "name": "delete",
+      "value": "删除"
+    },
+    {
+      "name": "sure_delete",
+      "value": "确定要删除吗？"
+    },
+    {
+      "name": "yes",
+      "value": "是"
+    },
+    {
+      "name": "no",
+      "value": "否"
+    },
+    {
+      "name": "my_task",
+      "value": "我的任务"
+    },
+    {
+      "name": "all",
+      "value": "全部"
+    },
+    {
+      "name": "todo",
+      "value": "待办"
+    },
+    {
+      "name": "finish",
+      "value": "完成"
+    },
+    {
+      "name": "submit",
+      "value": "提交"
     }
   ]
 }

@@ -11,6 +11,54 @@
     {
       "name": "EntryAbility_label",
       "value": "TodoList"
+    },
+    {
+      "name": "Add_task",
+      "value": "Add Task"
+    },
+    {
+      "name": "enter_task_content",
+      "value": "Please enter the task content"
+    },
+    {
+      "name": "not_empty",
+      "value": "The task content cannot be empty"
+    },
+    {
+      "name": "delete",
+      "value": "Delete !!!"
+    },
+    {
+      "name": "sure_delete",
+      "value": "Are you sure you want to delete it?"
+    },
+    {
+      "name": "yes",
+      "value": "Yes"
+    },
+    {
+      "name": "no",
+      "value": "No"
+    },
+    {
+      "name": "my_task",
+      "value": "My Task"
+    },
+    {
+      "name": "all",
+      "value": "All"
+    },
+    {
+      "name": "todo",
+      "value": "Todo"
+    },
+    {
+      "name": "finish",
+      "value": "Finish"
+    },
+    {
+      "name": "submit",
+      "value": "Submit"
     }
   ]
 }

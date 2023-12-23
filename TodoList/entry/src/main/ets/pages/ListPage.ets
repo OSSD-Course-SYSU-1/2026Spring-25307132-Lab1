@@ -47,21 +47,21 @@ export struct ListPage {
   deleteTask(taskId: number) {
     // 弹出提示框
     AlertDialog.show({
-      title: '删除',
-      message: '你确定要删除吗？',
+      title: $r('app.string.delete'),
+      message: $r('app.string.sure_delete'),
       autoCancel: true,
       alignment: DialogAlignment.Bottom,
       // 偏移量
       offset: { dx: 0, dy: -20 },
       // 主要按钮
       primaryButton: {
-        value: '否',
+        value: $r('app.string.no'),
         action: () => {
         }
       },
       // 次要按钮
       secondaryButton: {
-        value: '是',
+        value: $r('app.string.yes'),
         action: () => {
           // 根据任务id获取任务索引
           let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, taskId)
@@ -76,14 +76,14 @@ export struct ListPage {
   build() {
     Column({ space: 10 }) {
       //标题
-      Text('我的任务')
+      Text($r('app.string.my_task'))
         .fontSize(20)
         .fontWeight(FontWeight.Bold)
 
       //三个按钮可选项
       Row() {
         Column() {
-          Text('全部')
+          Text($r('app.string.all'))
           // 单选框，组为taskType
           Radio({ value: 'all', group: 'taskType' })
             .onChange((isSelect) => {
@@ -96,7 +96,7 @@ export struct ListPage {
         }
 
         Column() {
-          Text('待办')
+          Text($r('app.string.todo'))
           Radio({ value: 'todo', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {
@@ -107,7 +107,7 @@ export struct ListPage {
         }
 
         Column() {
-          Text('完成')
+          Text($r('app.string.finish'))
           Radio({ value: 'finish', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {

@@ -4,7 +4,7 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:34
- * @Description:  新增任务的页面
+ * @Description: 新增任务的页面
  **/
 
 import systemDateTime from '@ohos.systemDateTime'
@@ -33,13 +33,13 @@ export struct AddPage {
         .alignItems(HorizontalAlign.Start)
 
         // 标题
-        Text('新增任务')
+        Text($r('app.string.Add_task'))
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
       }
 
       //用户自定义任务名
-      TextArea({ text: this.taskContent, placeholder: '请输入任务内容' })
+      TextArea({ text: this.taskContent, placeholder: $r('app.string.enter_task_content') })
         .backgroundColor(Color.White)
         .width(315)
         .height(201)
@@ -54,7 +54,7 @@ export struct AddPage {
         stateEffect: true,
         type: ButtonType.Normal
       }) {
-        Text('确定')
+        Text($r('app.string.submit'))
           .fontColor(Color.White)
       }
       .width(315)
@@ -63,10 +63,10 @@ export struct AddPage {
       // 当输入框内容发生变化时触发该函数
       .onClick(() => {
         // 判断输入框内容是否为空
-        if(this.taskContent.length === 0){
+        if (this.taskContent.length === 0) {
           try {
             promptAction.showToast({
-              message: '任务内容不得为空',
+              message: $r('app.string.not_empty'),
               duration: 2000,
             })
           } catch (error) {
