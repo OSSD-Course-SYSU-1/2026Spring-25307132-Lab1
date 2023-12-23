@@ -52,7 +52,7 @@ export struct ListPage {
       autoCancel: true,
       alignment: DialogAlignment.Bottom,
       // 偏移量
-      offset: { dx: 0, dy: 120 },
+      offset: { dx: 0, dy: -20 },
       // 主要按钮
       primaryButton: {
         value: '否',
@@ -160,7 +160,6 @@ export struct ListPage {
                     .width('70%')// 设置行数
                     .maxLines(1)// 设置文本溢出时的样式
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
-
                   // 添加一个空行
                   Blank()
 
@@ -171,7 +170,6 @@ export struct ListPage {
                       this.deleteTask(item.taskId)
                     })
                 }
-
                 .width('100%')
               }
             })
@@ -189,9 +187,8 @@ export struct ListPage {
           // 设置按钮类型
           type: ButtonType.Circle,
           // 设置按钮状态
-          stateEffect: true,
+          stateEffect: true
         }) {
-          // 显示任务
           Text('+')
             .fontSize(50)
             .fontColor(Color.White)
@@ -200,7 +197,7 @@ export struct ListPage {
         .height(60)
         .onClick(() => {
           // 显示添加页面
-          this.displayAddPage = true;
+          this.displayAddPage = true
         })
       }
 
