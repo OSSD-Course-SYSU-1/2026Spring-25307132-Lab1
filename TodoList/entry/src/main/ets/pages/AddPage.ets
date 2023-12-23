@@ -4,10 +4,11 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:34
- * @Description:
+ * @Description:  新增任务的页面
  **/
 
 import systemDateTime from '@ohos.systemDateTime'
+import promptAction from '@ohos.promptAction'
 import { TaskModel } from './TaskModel'
 
 @Component
@@ -61,6 +62,19 @@ export struct AddPage {
       .borderRadius(5)
       // 当输入框内容发生变化时触发该函数
       .onClick(() => {
+        // 判断输入框内容是否为空
+        if(this.taskContent.length === 0){
+          try {
+            promptAction.showToast({
+              message: '任务内容不得为空',
+              duration: 2000,
+            })
+          } catch (error) {
+            console.error(`showToast args error code is ${error.code}, message is ${error.message}`);
+          }
+          return
+
+        }
         // 获取当前时间
         systemDateTime.getCurrentTime(true).then((currentTime) => {
           // 创建一个新的任务模型
@@ -83,6 +97,6 @@ export struct AddPage {
     .width('100%')
     .height('100%')
     .backgroundColor(0xBED0DC)
-    .padding({ top: 50, left: 20, right: 20, bottom: 20 })
+    .padding({ top: 30, left: 20, right: 20, bottom: 20 })
   }
 }
