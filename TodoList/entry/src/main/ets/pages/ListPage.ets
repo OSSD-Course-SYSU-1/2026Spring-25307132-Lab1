@@ -164,17 +164,32 @@ export struct ListPage {
                   Blank()
 
                   //删除按钮
-                  Image($r('app.media.icon_delete'))// 设置宽度
-                    .width(20)// 点击删除按钮时，执行回调函数
-                    .onClick(() => {
-                      this.deleteTask(item.taskId)
-                    })
+                  Button() {
+                    Image($r('app.media.ic_public_delete_filled'))
+                      .fillColor(Color.White)
+                      .width(20)
+                  }
+                  .width(25)
+                  .height(25)
+                  .type(ButtonType.Circle)
+                  .backgroundColor(Color.Red)
+                  .margin(5)
+                  .onClick(() => {
+                    this.deleteTask(item.taskId)
+                  })
+
+                  // Image($r('app.media.ic_public_delete'))// 设置宽度
+                  //   .width(20)// 点击删除按钮时，执行回调函数
+                  //   .fillColor(Color.Red)
+                  //   .onClick(() => {
+                  //     this.deleteTask(item.taskId)
+                  //   })
                 }
                 .width('100%')
               }
             })
           }
-          .width('70%')
+          .width('75%')
           .height(350)
         }
         .margin({ top: 70 })
@@ -201,7 +216,6 @@ export struct ListPage {
           this.displayAddPage = true
         })
       }
-
       .width('100%')
       .alignItems(HorizontalAlign.End)
     }

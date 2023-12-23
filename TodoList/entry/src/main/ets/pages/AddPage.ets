@@ -23,8 +23,9 @@ export struct AddPage {
 
         // 返回按钮
         Column() {
-          Image($r('app.media.icon_back'))
+          Image($r('app.media.ic_public_back'))
             .width(30)
+            .fillColor(Color.Black)
             .onClick(() => {
               this.displayAddPage = false;
             })
@@ -44,7 +45,7 @@ export struct AddPage {
         .width(315)
         .height(201)
         .borderRadius(9)
-        .borderColor(0xC2BFBF)
+        .borderColor(Color.Gray)
         .onChange((value) => {
           this.taskContent = value;
         })
