@@ -60,8 +60,7 @@ export struct AddPage {
       .height(50)
       .borderRadius(5)
       // 当输入框内容发生变化时触发该函数
-      // @ts-ignore
-      .onChange(() => {
+      .onClick(() => {
         // 获取当前时间
         systemDateTime.getCurrentTime(true).then((currentTime) => {
           // 创建一个新的任务模型
