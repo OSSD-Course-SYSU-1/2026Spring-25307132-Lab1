@@ -175,7 +175,7 @@ export struct ListPage {
             })
           }
           .width('70%')
-          .height(400)
+          .height(350)
         }
         .margin({ top: 70 })
       }
