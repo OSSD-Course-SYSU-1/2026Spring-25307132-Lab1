@@ -26,7 +26,7 @@ export class TaskHelper {
 
 
   // 保存任务列表
-  static saveTask(taskList: Array<TaskModel>) {
+  static saveTaskList(taskList: Array<TaskModel>) {
     // 使用FileHelper类的saveJsonData方法，将任务列表数据保存到task.data文件中
     FileHelper.saveJsonData(taskList, 'task.data')
   }
