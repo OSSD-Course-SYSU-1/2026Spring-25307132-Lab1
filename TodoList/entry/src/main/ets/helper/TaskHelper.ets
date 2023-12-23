@@ -15,9 +15,9 @@ export class TaskHelper {
     // 遍历任务列表
     for (let i = 0; i < taskList.length; i++) {
       // 如果任务id相等
-      if (taskList[i].taskId === taskId) {
+      if (taskList[i].taskId == taskId) {
         // 返回索引
-        return 1
+        return i
       }
     }
     // 如果没有找到，返回-1
