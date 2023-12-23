@@ -1,0 +1,215 @@
+/**
+ * @Project:
+ * @File: ListPage.ets
+ * @IDE: DevEco Studio
+ * @Author: 'Liu'
+ * @Time: 2023/12/23 17:36
+ * @Description:
+ **/
+
+import { TaskHelper } from '../helper/TaskHelper'
+import { TaskModel } from './TaskModel'
+
+@Component
+export struct ListPage {
+  //显示添加页面的布尔值
+  @Link displayAddPage: boolean
+  //任务列表
+  @Link taskList: Array<TaskModel>
+  //任务类型
+  @State taskType: string = 'all'
+
+  //获取任务列表
+  getTaskList(): Array<TaskModel> {
+    // 如果任务类型为all，则返回任务列表
+    if (this.taskType == 'all') {
+      return this.taskList
+      // 如果任务类型为todo，则返回未完成的任务列表
+    } else if (this.taskType == 'todo') {
+      return this.taskList.filter((item) => {
+        // 如果任务未完成，则返回true
+        if (!item.isCompleted) {
+          return true
+        }
+      })
+      // 如果任务类型为finish，则返回已完成的任务列表
+    } else if (this.taskType == 'finish') {
+      return this.taskList.filter((item) => {
+        // 如果任务已完成，则返回true
+        if (item.isCompleted) {
+          return true
+        }
+      })
+    }
+  }
+
+  //删除弹窗提示函数
+  deleteTask(taskId: number) {
+    // 弹出提示框
+    AlertDialog.show({
+      title: '删除',
+      message: '你确定要删除吗？',
+      autoCancel: true,
+      alignment: DialogAlignment.Bottom,
+      // 偏移量
+      offset: { dx: 0, dy: 120 },
+      // 主要按钮
+      primaryButton: {
+        value: '否',
+        action: () => {
+        }
+      },
+      // 次要按钮
+      secondaryButton: {
+        value: '是',
+        action: () => {
+          // 根据任务id获取任务索引
+          let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, taskId)
+          // 从任务列表中删除任务
+          this.taskList.splice(taskIndex, 1)
+        }
+      }
+    })
+  }
+
+  //构建函数
+  build() {
+    Column({ space: 10 }) {
+      //标题
+      Text('我的任务')
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+
+      //三个按钮可选项
+      Row() {
+        Column() {
+          Text('全部')
+          // 单选框，组为taskType
+          Radio({ value: 'all', group: 'taskType' })
+            .onChange((isSelect) => {
+              if (isSelect) {
+                // 任务类型设置为all
+                this.taskType = 'all'
+              }
+            })// 设置是否被选中
+            .checked(this.taskType == 'all' ? true : false)
+        }
+
+        Column() {
+          Text('待办')
+          Radio({ value: 'todo', group: 'taskType' })
+            .onChange((isSelect) => {
+              if (isSelect) {
+                this.taskType = 'todo'
+              }
+            })
+            .checked(this.taskType == 'todo' ? true : false)
+        }
+
+        Column() {
+          Text('完成')
+          Radio({ value: 'finish', group: 'taskType' })
+            .onChange((isSelect) => {
+              if (isSelect) {
+                this.taskType = 'finish'
+              }
+            })
+            .checked(this.taskType == 'finish' ? true : false)
+        }
+      }
+      .width('100%')
+      .justifyContent(FlexAlign.SpaceAround)
+
+      //主体部分
+      Stack() {
+        //背景图片
+        Image($r('app.media.bg'))
+          .width(338)
+          .height(500)
+        //显示任务(可滑动)
+        Column({ space: 10 }) {
+          List() {
+            ForEach(this.getTaskList(), (item: TaskModel, index) => {
+              ListItem() {
+                Row() {
+                  // 创建复选框
+                  Checkbox()// 设置复选框的值
+                    .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
+                    .onChange((value) => {
+                      // 获取任务id在任务列表中的索引
+                      let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
+                      // 获取任务列表中对应任务id的任务
+                      let oldTask = this.taskList[taskIndex]
+                      // 创建新的任务模型
+                      let newTask = new TaskModel({
+                        taskId: item.taskId,
+                        taskContent: oldTask.taskContent,
+                        isCompleted: value
+                      })
+                      // 将新的任务模型替换任务列表中对应任务id的任务
+                      this.taskList[taskIndex] = newTask
+                    })
+
+
+                  //完成待办后的样式
+                  Text(item.taskContent)// 设置左边距
+                    .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
+                    .decoration({
+                      type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
+                    })// 设置宽度
+                    .width('70%')// 设置行数
+                    .maxLines(1)// 设置文本溢出时的样式
+                    .textOverflow({ overflow: TextOverflow.Ellipsis })
+
+                  // 添加一个空行
+                  Blank()
+
+                  //删除按钮
+                  Image($r('app.media.icon_delete'))// 设置宽度
+                    .width(20)// 点击删除按钮时，执行回调函数
+                    .onClick(() => {
+                      this.deleteTask(item.taskId)
+                    })
+                }
+
+                .width('100%')
+              }
+            })
+          }
+          .width('70%')
+          .height(400)
+        }
+        .margin({ top: 70 })
+      }
+      .alignContent(Alignment.Top)
+
+      //圆形添加按钮
+      Column() {
+        Button({
+          // 设置按钮类型
+          type: ButtonType.Circle,
+          // 设置按钮状态
+          stateEffect: true,
+        }) {
+          // 显示任务
+          Text('+')
+            .fontSize(50)
+            .fontColor(Color.White)
+        }
+        .width(60)
+        .height(60)
+        .onClick(() => {
+          // 显示添加页面
+          this.displayAddPage = true;
+        })
+      }
+
+      .width('100%')
+      .alignItems(HorizontalAlign.End)
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor(0xBED0DC)
+    .padding({ top: 20, left: 20, right: 20, bottom: 20 })
+  }
+}
