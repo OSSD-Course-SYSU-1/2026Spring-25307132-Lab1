@@ -1,0 +1,89 @@
+/**
+ * @Project:
+ * @File: AddPage.ets
+ * @IDE: DevEco Studio
+ * @Author: 'Liu'
+ * @Time: 2023/12/23 17:34
+ * @Description:
+ **/
+
+import systemDateTime from '@ohos.systemDateTime'
+import { TaskModel } from './TaskModel'
+
+@Component
+export struct AddPage {
+  @Link displayAddPage: boolean
+  @State taskContent: string = ''
+  @Link taskList: [TaskModel]
+
+  build() {
+    Column({ space: 20 }) {
+      Stack() {
+
+        // 返回按钮
+        Column() {
+          Image($r('app.media.icon_back'))
+            .width(30)
+            .onClick(() => {
+              this.displayAddPage = false;
+            })
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Start)
+
+        // 标题
+        Text('新增任务')
+          .fontSize(20)
+          .fontWeight(FontWeight.Bold)
+      }
+
+      //用户自定义任务名
+      TextArea({ text: this.taskContent, placeholder: '请输入任务内容' })
+        .backgroundColor(Color.White)
+        .width(315)
+        .height(201)
+        .borderRadius(9)
+        .borderColor(0xC2BFBF)
+        .onChange((value) => {
+          this.taskContent = value;
+        })
+
+      //提交按钮
+      Button({
+        stateEffect: true,
+        type: ButtonType.Normal
+      }) {
+        Text('确定')
+          .fontColor(Color.White)
+      }
+      .width(315)
+      .height(50)
+      .borderRadius(5)
+      // 当输入框内容发生变化时触发该函数
+      // @ts-ignore
+      .onChange(() => {
+        // 获取当前时间
+        systemDateTime.getCurrentTime(true).then((currentTime) => {
+          // 创建一个新的任务模型
+          let task = new TaskModel({
+            // 任务ID为当前时间
+            taskId: currentTime,
+            // 任务内容为输入框内容
+            taskContent: this.taskContent,
+            // 任务状态初始化为未完成
+            isCompleted: false
+          })
+          // 将新任务添加到任务列表中
+          this.taskList.push(task)
+          // 隐藏添加任务页面
+          this.displayAddPage = false
+        })
+      })
+
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor(0xBED0DC)
+    .padding({ top: 50, left: 20, right: 20, bottom: 20 })
+  }
+}
