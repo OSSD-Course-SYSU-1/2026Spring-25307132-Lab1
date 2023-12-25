@@ -4,12 +4,30 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:36
- * @Description:  人物列表页面
+ * @Description: 人物列表页面
  **/
 
 import { TaskHelper } from '../helper/TaskHelper'
 import { TaskModel } from './TaskModel'
 
+//统一的卡片样式
+@Styles
+function card() {
+  .width('95%')
+  .padding(20)
+  .backgroundColor(Color.White)
+  .borderRadius(15)
+  .shadow({ radius: 6, color: '#1F000000', offsetX: 2, offsetY: 4 })
+}
+
+// 任务完成样式
+@Extend(Text)
+function finishedTask() {
+  .decoration({ type: TextDecorationType.LineThrough })
+  .fontColor('#B1B2B1')
+}
+
+@Preview
 @Component
 export struct ListPage {
   //显示添加页面的布尔值
@@ -18,6 +36,18 @@ export struct ListPage {
   @Link taskList: Array<TaskModel>
   //任务类型
   @State taskType: string = 'all'
+  //总任务数量
+  @State totalTask: number = 0
+  //己完成任务数量
+  @State finishTask: number = 0
+
+  handleTaskChange() {
+    //2.更新任务总数量
+    this.totalTask = this.taskList.length
+    //2.更新已完成任务数量
+    this.finishTask = this.taskList.filter(item => item.isCompleted).length
+
+  }
 
   //获取任务列表
   getTaskList(): Array<TaskModel> {
@@ -72,6 +102,26 @@ export struct ListPage {
     })
   }
 
+  @Builder
+  deleteButton(index: number) {
+    //删除按钮
+    Button() {
+      Image($r('app.media.ic_public_delete_filled'))
+        .fillColor(Color.White)
+        .width(20)
+    }
+    .width(40)
+    .height(40)
+    .type(ButtonType.Circle)
+    .backgroundColor(Color.Red)
+    .margin(5)
+    .onClick(() => {
+      this.taskList.splice(index, 1)
+      this.handleTaskChange()
+    })
+
+  }
+
   //构建函数
   build() {
     Column({ space: 10 }) {
@@ -120,18 +170,55 @@ export struct ListPage {
       .width('100%')
       .justifyContent(FlexAlign.SpaceAround)
 
-      //主体部分
-      Stack() {
-        //背景图片
-        Image($r('app.media.bg'))
-          .width(338)
-          .height(500)
-        //显示任务(可滑动)
-        Column({ space: 10 }) {
-          List() {
-            ForEach(this.getTaskList(), (item: TaskModel, index) => {
+      // 任务进度卡片
+      Row() {
+        Text('任务进度:')
+          .fontSize(30)
+          .fontWeight(FontWeight.Bold)
+
+        Stack() {
+          Progress({
+            value: this.finishTask,
+            total: this.totalTask,
+            type: ProgressType.Ring
+          })
+            .width(100)
+
+          Row() {
+            Text(this.finishTask.toString())
+              .fontSize(24)
+              .fontColor('#36D')
+            Text('/ ' + this.totalTask.toString())
+              .fontSize(24)
+          }
+        }
+
+      }
+      .card()
+      .margin({ top: 10, bottom: 10 })
+      .justifyContent(FlexAlign.SpaceEvenly)
+
+      //显示任务(可滑动)
+      Column({ space: 10 }) {
+        List({ space: 10 }) {
+          ForEach(
+            this.getTaskList(),
+            (item: TaskModel, index) => {
               ListItem() {
                 Row() {
+                  //完成待办后的样式
+                  Text(item.taskContent)// 设置左边距
+                    .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
+                    .decoration({
+                      type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
+                    })// 设置宽度
+                    .width('70%')// 设置行数
+                    .maxLines(1)// 设置文本溢出时的样式
+                    .textOverflow({ overflow: TextOverflow.Ellipsis })
+
+                  // 添加一个空行
+                  Blank()
+
                   // 创建复选框
                   Checkbox()// 设置复选框的值
                     .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
@@ -148,55 +235,32 @@ export struct ListPage {
                       })
                       // 将新的任务模型替换任务列表中对应任务id的任务
                       this.taskList[taskIndex] = newTask
+
+                      // 更新任务状态
+                      item.isCompleted = value
+                      // 更新任务数量
+                      this.handleTaskChange()
                     })
 
 
-                  //完成待办后的样式
-                  Text(item.taskContent)// 设置左边距
-                    .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
-                    .decoration({
-                      type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
-                    })// 设置宽度
-                    .width('70%')// 设置行数
-                    .maxLines(1)// 设置文本溢出时的样式
-                    .textOverflow({ overflow: TextOverflow.Ellipsis })
-                  // 添加一个空行
-                  Blank()
-
-                  //删除按钮
-                  Button() {
-                    Image($r('app.media.ic_public_delete_filled'))
-                      .fillColor(Color.White)
-                      .width(20)
-                  }
-                  .width(25)
-                  .height(25)
-                  .type(ButtonType.Circle)
-                  .backgroundColor(Color.Red)
-                  .margin(5)
-                  .onClick(() => {
-                    this.deleteTask(item.taskId)
-                  })
-
-                  // Image($r('app.media.ic_public_delete'))// 设置宽度
-                  //   .width(20)// 点击删除按钮时，执行回调函数
-                  //   .fillColor(Color.Red)
-                  //   .onClick(() => {
-                  //     this.deleteTask(item.taskId)
-                  //   })
                 }
-                .width('100%')
+                .card()
+                .justifyContent(FlexAlign.SpaceBetween)
               }
-            })
-          }
-          .width('75%')
-          .height(350)
+              // @ts-ignore
+              .swipeAction({ end: this.deleteButton() })
+            }
+          )
         }
-        .margin({ top: 70 })
-      }
-      .alignContent(Alignment.Top)
+        .width('100%')
+        .layoutWeight(1)
+        .alignListItem(ListItemAlign.Center)
 
-      //圆形添加按钮
+      }
+      .margin({ top: 70 })
+
+
+      //新增任务按钮
       Column() {
         Button({
           // 设置按钮类型
@@ -214,6 +278,7 @@ export struct ListPage {
         .onClick(() => {
           // 显示添加页面
           this.displayAddPage = true
+          this.handleTaskChange()
         })
       }
       .width('100%')
@@ -223,5 +288,6 @@ export struct ListPage {
     .height('100%')
     .backgroundColor($r('app.color.background'))
     .padding({ top: 20, left: 20, right: 20, bottom: 20 })
+
   }
 }

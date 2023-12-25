@@ -11,6 +11,7 @@ import systemDateTime from '@ohos.systemDateTime'
 import promptAction from '@ohos.promptAction'
 import { TaskModel } from './TaskModel'
 
+@Preview
 @Component
 export struct AddPage {
   @Link displayAddPage: boolean
