@@ -30,12 +30,12 @@
 
 # 项目结构
 
-![PixPin_20231226_104900.png](https://dl-harmonyos.51cto.com/images/202312/27b0d2464808b7b9f8d541c4805ce93ef36eb2.png?x-oss-process=image/resize,w_754,h_1203)
+<img src="https://dl-harmonyos.51cto.com/images/202312/27b0d2464808b7b9f8d541c4805ce93ef36eb2.png?x-oss-process=image/resize,w_754,h_1203" alt="PixPin_20231226_104900.png" style="zoom:50%;" />
 
 # 项目展示
 
 《待办清单》APP展示
-![PixPin_20231226_143409.gif](https://dl-harmonyos.51cto.com/images/202312/94c1a7670a457b2cbc84038b43bfc6b0c3d4bd.gif)
+<img src="https://dl-harmonyos.51cto.com/images/202312/94c1a7670a457b2cbc84038b43bfc6b0c3d4bd.gif" alt="PixPin_20231226_143409.gif" style="zoom: 50%;" />
 
 在进入应用主页后，只需点击“+”号按钮，即可轻松跳转到新增任务的页面。在该页面中，您只需输入相应的任务内容，然后点击确定，即可完成任务的添加。完成添加后，您将自动返回到应用的首页，并发现刚刚添加的任务已经成功显示在列表中。请注意，新增的任务内容不能为空，如果直接点击提交而未输入任务内容，系统将弹出一个提示弹窗，提醒您任务内容不能为空。
 
