@@ -4,7 +4,7 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:36
- * @Description: 人物列表页面
+ * @Description: 任务列表页面
  **/
 
 import { TaskHelper } from '../helper/TaskHelper'
@@ -74,7 +74,6 @@ export struct ListPage {
   }
 
   //删除弹窗提示函数
-
   deleteTask(taskId: number) {
     // 弹出提示框
     AlertDialog.show({
@@ -248,8 +247,6 @@ export struct ListPage {
                       // 更新任务数量
                       this.handleTaskChange()
                     })
-
-
                 }
                 .card()
                 .justifyContent(FlexAlign.SpaceBetween)
@@ -262,11 +259,8 @@ export struct ListPage {
         .width('100%')
         .height('53%')
         .alignListItem(ListItemAlign.Center)
-
-        // .layoutWeight(1)
-
       }
-      .margin({ top: 5 ,bottom: 5})
+      .margin({ top: 5, bottom: 5 })
 
       // 分割线
       Text()
@@ -302,6 +296,5 @@ export struct ListPage {
     .height('100%')
     .backgroundColor($r('app.color.background'))
     .padding({ top: 20, left: 20, right: 20, bottom: 20 })
-
   }
 }
