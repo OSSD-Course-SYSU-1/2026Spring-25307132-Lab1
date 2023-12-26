@@ -7,8 +7,11 @@
  * @Description:  任务类
  **/
 export class TaskModel {
+  // 任务id
   taskId: number = 0
+  // 任务内容
   taskContent: string = ''
+  // 任务是否完成
   isCompleted: boolean = false
 
   constructor({ taskId:taskId, taskContent:taskContent, isCompleted:isCompleted}) {

@@ -23,14 +23,11 @@ export class TaskHelper {
     // 如果没有找到，返回-1
     return -1
   }
-
-
   // 保存任务列表
   static saveTaskList(taskList: Array<TaskModel>) {
     // 使用FileHelper类的saveJsonData方法，将任务列表数据保存到task.data文件中
     FileHelper.saveJsonData(taskList, 'task.data')
   }
-
   // 读取任务列表
   static readTaskList(): Array<TaskModel> {
     // 读取任务数据

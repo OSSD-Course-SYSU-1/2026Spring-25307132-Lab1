@@ -14,11 +14,13 @@ import { TaskModel } from './TaskModel'
 @Entry
 @Component
 struct Index {
+  // 是否显示添加页面
   @State displayAddPage: boolean = false
+  // 任务列表
   @State @Watch('saveTaskList') taskList: Array<TaskModel> = []
-  //总任务数量
+  // 总任务数量
   @State totalTask: number = 0
-  //己完成任务数量
+  // 己完成任务数量
   @State finishTask: number = 0
 
   saveTaskList() {
@@ -37,7 +39,6 @@ struct Index {
         totalTask: $totalTask,
         finishTask: $finishTask
       })
-
     } else {
       ListPage({
         displayAddPage: $displayAddPage,
@@ -45,7 +46,6 @@ struct Index {
         totalTask: $totalTask,
         finishTask: $finishTask
       })
-
     }
   }
 }

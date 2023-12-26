@@ -17,8 +17,6 @@ export class FileHelper {
     let context = getContext(this) as common.UIAbilityContext
     let filesDir = context.filesDir // 获取应用的文件夹路径
     let filePath = `${filesDir}/${fileName}` // 将文件名与文件夹路径连接起来，得到完整的文件路径
-
-
     // 新建并打开文件
     // 尝试打开文件
     try {
@@ -37,29 +35,23 @@ export class FileHelper {
       console.log(`write file error ${e}`);
     }
   }
-
   // 读取Json数据
   static readJsonData(fileName: string): any {
     // 获取应用文件路径
     let context = getContext(this) as common.UIAbilityContext
     let filesDir = context.filesDir // 获取应用的文件夹路径
     let filePath = `${filesDir}/${fileName}` // 将文件名与文件夹路径连接起来，得到完整的文件路径
-
     var userStr = ""
-
     try {
       // 从文件路径中读取内容并将其存储在userStr变量中
       userStr = fs.readTextSync(filePath)
     } catch (e) {
       console.log(`read file error ${e}`);
     }
-
     if (userStr.length > 0) {
       console.log(userStr); // 输出userStr
       return JSON.parse(userStr); // 将userStr解析为JSON对象并返回
     }
-
-
     return {}
   }
 }
