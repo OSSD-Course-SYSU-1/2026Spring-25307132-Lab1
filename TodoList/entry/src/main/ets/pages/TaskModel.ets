@@ -16,13 +16,4 @@ export class TaskModel {
     this.taskContent = taskContent
     this.isCompleted = isCompleted
   }
-
-  //初始化值
-  static initValue() {
-    return new TaskModel({
-      taskId: 0,
-      taskContent: '右滑可以删除任务哦~',
-      isCompleted: false
-    })
-  }
 }

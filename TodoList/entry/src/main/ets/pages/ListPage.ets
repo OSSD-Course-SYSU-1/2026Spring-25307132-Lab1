@@ -97,13 +97,14 @@ export struct ListPage {
           let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, taskId)
           // 从任务列表中删除任务
           this.taskList.splice(taskIndex, 1)
+          this.handleTaskChange()
         }
       }
     })
   }
 
   @Builder
-  deleteButton(index: number) {
+  deleteButton(taskId: number) {
     //删除按钮
     Button() {
       Image($r('app.media.ic_public_delete_filled'))
@@ -116,8 +117,7 @@ export struct ListPage {
     .backgroundColor(Color.Red)
     .margin(5)
     .onClick(() => {
-      this.taskList.splice(index, 1)
-      this.handleTaskChange()
+      this.deleteTask(taskId)
     })
 
   }
@@ -252,7 +252,7 @@ export struct ListPage {
                 .justifyContent(FlexAlign.SpaceBetween)
               }
               // @ts-ignore
-              .swipeAction({ end: this.deleteButton() })
+              .swipeAction({ end: this.deleteButton(item.taskId) })
             }
           )
         }
@@ -261,12 +261,6 @@ export struct ListPage {
         .alignListItem(ListItemAlign.Center)
       }
       .margin({ top: 5, bottom: 5 })
-
-      // 分割线
-      Text()
-        .width('90%')
-        .height(1.5)
-        .backgroundColor($r('app.color.Line_Between'))
 
       //新增任务按钮
       Column() {
