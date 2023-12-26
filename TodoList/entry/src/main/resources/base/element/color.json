@@ -9,6 +9,9 @@
     },{
       "name": "button_background",
       "value": "#007DFF"
+    },{
+      "name": "Line_Between",
+      "value": "#7D8C98"
     }
   ]
 }

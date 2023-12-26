@@ -17,6 +17,10 @@ export struct AddPage {
   @Link displayAddPage: boolean
   @State taskContent: string = ''
   @Link taskList: [TaskModel]
+  //总任务数量
+  @Link totalTask: number
+  //已完成任务数量
+  @Link finishTask: number
 
   build() {
     Column({ space: 20 }) {
@@ -91,6 +95,8 @@ export struct AddPage {
           })
           // 将新任务添加到任务列表中
           this.taskList.push(task)
+          // 更新任务总数量
+          this.totalTask = this.taskList.length
           // 隐藏添加任务页面
           this.displayAddPage = false
         })

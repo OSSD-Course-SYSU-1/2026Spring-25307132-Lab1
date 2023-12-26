@@ -37,9 +37,9 @@ export struct ListPage {
   //任务类型
   @State taskType: string = 'all'
   //总任务数量
-  @State totalTask: number = 0
+  @Link totalTask: number
   //己完成任务数量
-  @State finishTask: number = 0
+  @Link finishTask: number
 
   handleTaskChange() {
     //2.更新任务总数量
@@ -74,6 +74,7 @@ export struct ListPage {
   }
 
   //删除弹窗提示函数
+
   deleteTask(taskId: number) {
     // 弹出提示框
     AlertDialog.show({
@@ -173,7 +174,7 @@ export struct ListPage {
       // 任务进度卡片
       Row() {
         Text('任务进度:')
-          .fontSize(30)
+          .fontSize(24)
           .fontWeight(FontWeight.Bold)
 
         Stack() {
@@ -182,21 +183,27 @@ export struct ListPage {
             total: this.totalTask,
             type: ProgressType.Ring
           })
-            .width(100)
+            .width(70)
 
           Row() {
             Text(this.finishTask.toString())
-              .fontSize(24)
-              .fontColor('#36D')
+              .fontSize(18)
+              .fontColor($r('app.color.button_background'))
             Text('/ ' + this.totalTask.toString())
-              .fontSize(24)
+              .fontSize(18)
           }
         }
 
       }
       .card()
-      .margin({ top: 10, bottom: 10 })
+      .margin({ top: 10 })
       .justifyContent(FlexAlign.SpaceEvenly)
+
+      // 分割线
+      Text()
+        .width('90%')
+        .height(1.5)
+        .backgroundColor($r('app.color.Line_Between'))
 
       //显示任务(可滑动)
       Column({ space: 10 }) {
@@ -253,12 +260,19 @@ export struct ListPage {
           )
         }
         .width('100%')
-        .layoutWeight(1)
+        .height('53%')
         .alignListItem(ListItemAlign.Center)
 
-      }
-      .margin({ top: 70 })
+        // .layoutWeight(1)
 
+      }
+      .margin({ top: 5 ,bottom: 5})
+
+      // 分割线
+      Text()
+        .width('90%')
+        .height(1.5)
+        .backgroundColor($r('app.color.Line_Between'))
 
       //新增任务按钮
       Column() {

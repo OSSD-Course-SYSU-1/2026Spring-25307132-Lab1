@@ -16,6 +16,10 @@ import { TaskModel } from './TaskModel'
 struct Index {
   @State displayAddPage: boolean = false
   @State @Watch('saveTaskList') taskList: Array<TaskModel> = []
+  //总任务数量
+  @State totalTask: number = 0
+  //己完成任务数量
+  @State finishTask: number = 0
 
   saveTaskList() {
     TaskHelper.saveTaskList(this.taskList)
@@ -29,13 +33,17 @@ struct Index {
     if (this.displayAddPage) {
       AddPage({
         displayAddPage: $displayAddPage,
-        taskList: $taskList
+        taskList: $taskList,
+        totalTask: $totalTask,
+        finishTask: $finishTask
       })
 
     } else {
       ListPage({
         displayAddPage: $displayAddPage,
-        taskList: $taskList
+        taskList: $taskList,
+        totalTask: $totalTask,
+        finishTask: $finishTask
       })
 
     }
