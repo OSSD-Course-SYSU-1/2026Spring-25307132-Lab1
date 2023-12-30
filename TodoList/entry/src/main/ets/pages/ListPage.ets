@@ -156,6 +156,8 @@ deleteTask(taskId: number) {
             .checked(this.taskType == 'todo' ? true : false)
         }
 
+        //
+
         Column() {
           Text($r('app.string.finish'))
           Radio({ value: 'finish', group: 'taskType' })
