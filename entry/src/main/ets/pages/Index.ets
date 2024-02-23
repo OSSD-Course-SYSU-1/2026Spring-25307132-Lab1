@@ -1,12 +1,12 @@
-import basicCom from '../bean/basicCom'
-import infoCom from '../bean/infoCom'
-import inputCom from '../bean/inputCom'
-import funcCom from '../bean/funcCom'
-import containCom from '../bean/containCom'
-import dialogCom from '../bean/dialogCom'
+import general from '../bean/pagesPath/general'
+import dataDisplay from '../bean/pagesPath/dataDisplay'
+import dataEntry from '../bean/pagesPath/dataEntry'
+import functional from '../bean/pagesPath/functional'
+import contain from '../bean/pagesPath/contain'
+import dialog from '../bean/pagesPath/dialog'
 import ListTitle from '../component/list/ListTitle'
 import ListItemCustom from '../component/list/ListItemCustom'
-import { NameAddressObj } from '../bean/NameAddressObj'
+import { PagesPathModel } from '../bean/common/PagesPathModel'
 
 @Entry
 @Component
@@ -32,7 +32,7 @@ struct Index {
           ListTitle({ title: '基础组件' })
         }
 
-        ForEach(basicCom, (item: NameAddressObj) => {
+        ForEach(general, (item: PagesPathModel) => {
           ListItem() {
             ListItemCustom({ name: item.name as string, address: item.address as string })
           }
@@ -43,7 +43,7 @@ struct Index {
           ListTitle({ title: '信息展示' })
         }
 
-        ForEach(infoCom, (item: NameAddressObj) => {
+        ForEach(dataDisplay, (item: PagesPathModel) => {
           ListItem() {
             ListItemCustom({ name: item.name as string, address: item.address as string })
           }
@@ -54,7 +54,7 @@ struct Index {
           ListTitle({ title: '信息输入' })
         }
 
-        ForEach(inputCom, (item: NameAddressObj) => {
+        ForEach(dataEntry, (item: PagesPathModel) => {
           ListItem() {
             ListItemCustom({ name: item.name as string, address: item.address as string })
           }
@@ -65,7 +65,7 @@ struct Index {
           ListTitle({ title: '功能控件' })
         }
 
-        ForEach(funcCom, (item: NameAddressObj) => {
+        ForEach(functional, (item: PagesPathModel) => {
           ListItem() {
             ListItemCustom({ name: item.name as string, address: item.address as string })
           }
@@ -76,7 +76,7 @@ struct Index {
           ListTitle({ title: '容器' })
         }
 
-        ForEach(containCom, (item: NameAddressObj) => {
+        ForEach(contain, (item: PagesPathModel) => {
           ListItem() {
             ListItemCustom({ name: item.name as string, address: item.address as string })
           }
@@ -87,7 +87,7 @@ struct Index {
           ListTitle({ title: '弹窗' })
         }
 
-        ForEach(dialogCom, (item: NameAddressObj) => {
+        ForEach(dialog, (item: PagesPathModel) => {
           ListItem() {
             ListItemCustom({ name: item.name as string, address: item.address as string })
           }

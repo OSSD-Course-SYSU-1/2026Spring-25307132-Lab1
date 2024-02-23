@@ -1,3 +1,8 @@
+/*
+ * @author 鼓捣JIA
+ * @date 2023/12/03 23:35
+ */
+
 @Component
 export default struct SwitchCustom {
   @Prop name: string

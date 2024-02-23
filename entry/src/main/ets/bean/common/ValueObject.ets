@@ -4,6 +4,6 @@
  * @date 2024/1/31 15:51
  */
 
-export class ValueObject {
+export default class ValueObject {
   value: string = ''
 }

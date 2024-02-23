@@ -1,6 +1,11 @@
-import { NameAddressObj } from './NameAddressObj'
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
 
-const funcCom: Array<NameAddressObj> = [
+import { PagesPathModel } from '../common/PagesPathModel'
+
+const functional: Array<PagesPathModel> = [
   {
     name: 'Menu 菜单',
     address: 'pages/basic/MenuPage'
@@ -32,10 +37,4 @@ const funcCom: Array<NameAddressObj> = [
   },
 ]
 
-
-export class FuncComItem {
-  name: string = ''
-  address: string = ''
-}
-
-export default funcCom
+export default functional

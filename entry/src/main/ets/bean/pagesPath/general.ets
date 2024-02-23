@@ -1,6 +1,11 @@
-import { NameAddressObj } from './NameAddressObj'
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
 
-const basicCom: Array<NameAddressObj> = [
+import { PagesPathModel } from '../common/PagesPathModel'
+
+const general: Array<PagesPathModel> = [
   {
     name: 'Button 按钮',
     address: 'pages/basic/ButtonPage'
@@ -17,9 +22,4 @@ const basicCom: Array<NameAddressObj> = [
   },
 ]
 
-export class BasicComItem {
-  name: string = ''
-  address: string = ''
-}
-
-export default basicCom
+export default general

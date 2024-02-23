@@ -1,6 +1,11 @@
-import { NameAddressObj } from './NameAddressObj'
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
 
-const infoCom: Array<NameAddressObj> = [
+import { PagesPathModel } from '../common/PagesPathModel'
+
+const dataDisplay: Array<PagesPathModel> = [
   {
     name: 'Image 图片',
     address: 'pages/basic/ImagePage'
@@ -47,9 +52,4 @@ const infoCom: Array<NameAddressObj> = [
   },
 ]
 
-export class InfoComItem {
-  name: string = ''
-  address: string = ''
-}
-
-export default infoCom
+export default dataDisplay

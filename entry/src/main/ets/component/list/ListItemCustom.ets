@@ -1,3 +1,8 @@
+/*
+ * @author 鼓捣JIA
+ * @date 2023/12/15 22:04
+ */
+
 import router from '@ohos.router'
 
 @Component

@@ -1,6 +1,11 @@
-import { NameAddressObj } from './NameAddressObj'
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
 
-const inputCom: Array<NameAddressObj> = [
+import { PagesPathModel } from '../common/PagesPathModel'
+
+const dataEntry: Array<PagesPathModel> = [
   {
     name: 'TextInput 单行文本输入',
     address: 'pages/basic/TextInputPage'
@@ -62,9 +67,4 @@ const inputCom: Array<NameAddressObj> = [
   },
 ]
 
-export class InputComItem {
-  name: string = ''
-  address: string = ''
-}
-
-export default inputCom
+export default dataEntry

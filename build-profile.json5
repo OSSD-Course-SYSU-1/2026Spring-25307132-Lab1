@@ -1,27 +1,15 @@
 {
   "app": {
-    "signingConfigs": [
-      {
-        "name": "default",
-        "type": "HarmonyOS",
-        "material": {
-          "certpath": "/Users/edy/.ohos/config/default_ArkUI_Component_hmGBPwC2hkuZjCyjmot0ixzQg3dRymRT9gE2XAWCLnI=.cer",
-          "storePassword": "0000001BFD2C34B0F97898368AA1A279BB828B4CB6CBA8215686BC0568DED36B22C6BC9020C85AF55E682A",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001BC91023CB57E6F04FFB2316AD0E5AC55EB04C9554C16AA20E58C46E3B88AA3C84279CE5B52800B5",
-          "profile": "/Users/edy/.ohos/config/default_ArkUI_Component_hmGBPwC2hkuZjCyjmot0ixzQg3dRymRT9gE2XAWCLnI=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "/Users/edy/.ohos/config/default_ArkUI_Component_hmGBPwC2hkuZjCyjmot0ixzQg3dRymRT9gE2XAWCLnI=.p12"
-        }
-      }
-    ],
+    "signingConfigs": [ ],
+    // API 9 ------
+    "compileSdkVersion": 9,
+    "compatibleSdkVersion": 9,
+    // ------------
+
     "products": [
       {
         "name": "default",
-        "signingConfig": "default",
-        "compileSdkVersion": "4.1.0(11)",
-        "compatibleSdkVersion": "4.1.0(11)",
-        "runtimeOS": "HarmonyOS",
+        "signingConfig": "default"
       }
     ]
   },

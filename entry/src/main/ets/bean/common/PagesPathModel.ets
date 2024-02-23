@@ -4,7 +4,7 @@
  * @date 2024/1/31 16:04
  */
 
-export class NameAddressObj {
+export class PagesPathModel {
     name: string = ''
     address: string = ''
 }

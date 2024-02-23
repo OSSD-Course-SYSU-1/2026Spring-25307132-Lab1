@@ -1,3 +1,8 @@
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
+
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
 import SwitchCustom from '../../component/controller/SwitchCustom'
@@ -33,7 +38,8 @@ struct DatePickerPage {
           Column() {
             DatePicker()
               .lunar(this.lunar)
-              .onDateChange(value => {
+              // todo 解决问题
+              .onChange(value => {
                 this.changeHandle(value)
               })
               .width(this.widthValue)
@@ -83,9 +89,8 @@ struct DatePickerPage {
     .backgroundColor($r('app.color.background_grey'))
   }
 
-  changeHandle(value: Date) {
-
-    this.date = `${value.getFullYear()}年${value.getMonth()  + 1}月${value.getDay()}日`
+  changeHandle(value: DatePickerResult) {
+    this.date = `${value.year}年${value.month  + 1}月${value.day}日`
   }
 }
 

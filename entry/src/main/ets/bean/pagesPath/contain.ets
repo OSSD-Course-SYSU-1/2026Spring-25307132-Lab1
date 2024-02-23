@@ -1,6 +1,11 @@
-import { NameAddressObj } from './NameAddressObj'
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
 
-const containCom: Array<NameAddressObj> = [
+import { PagesPathModel } from '../common/PagesPathModel'
+
+const contain: Array<PagesPathModel> = [
   {
     name: 'Column 垂直容器',
     address: 'pages/container/ColumnPage'
@@ -67,9 +72,4 @@ const containCom: Array<NameAddressObj> = [
   },
 ]
 
-export class ContainComItem {
-  name: string = ''
-  address: string = ''
-}
-
-export default containCom
+export default contain

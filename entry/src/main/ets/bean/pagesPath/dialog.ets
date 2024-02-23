@@ -1,6 +1,11 @@
-import { NameAddressObj } from './NameAddressObj'
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
 
-const dialogCom: Array<NameAddressObj> = [
+import { PagesPathModel } from '../common/PagesPathModel'
+
+const dialog: Array<PagesPathModel> = [
   { name: 'AlertDialog 警告弹窗',
     address: 'pages/dialog/AlertDialogPage' },
 
@@ -20,9 +25,4 @@ const dialogCom: Array<NameAddressObj> = [
     address: 'pages/dialog/TextPickerDialogPage' },
 ]
 
-
-export class DialogComItem {
-  name: string = ''
-  address: string = ''
-}
-export default dialogCom
+export default dialog

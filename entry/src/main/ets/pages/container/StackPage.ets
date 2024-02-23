@@ -1,8 +1,13 @@
+/*
+ * @author 鼓捣JIA
+ * @date 2024/2/23 12:47
+ */
+
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
 import SliderCustom from '../../component/controller/SliderCustom'
 import SelectCustom from '../../component/controller/SelectCustom'
-import { ValueObject } from '../basic/ButtonPage'
+import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
 @Component
