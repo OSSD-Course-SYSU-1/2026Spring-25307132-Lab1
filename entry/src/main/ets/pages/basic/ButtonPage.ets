@@ -14,25 +14,27 @@ import ValueObject from '../../bean/common/ValueObject'
 @Component
 struct ButtonPage {
   @State selectTab: number = 1
-  //type
+  //type Button 样式
   @State type: ButtonType = ButtonType.Capsule
   @State typeArr: ButtonType[] = [
-    ButtonType.Capsule,
-    ButtonType.Circle,
-    ButtonType.Normal
+    ButtonType.Capsule, // 胶囊型按钮（圆角默认为高度的一半）
+    ButtonType.Circle,  // 圆形按钮
+    ButtonType.Normal   // 普通按钮（默认不带圆角的矩形）
   ]
   @State typeValueArr: Array<ValueObject> = [
     { value: 'Capsule' },
     { value: 'Circle' },
     { value: 'Normal' }
   ]
-  //stateEffect
+
+  //stateEffect 按钮按下是否开启按压态效果
   @State stateEffect: boolean = true
-  //width
+
+  //width 通用宽度属性
   @State widthValue: number = 80
-  //height
+  //height 通用高度属性
   @State heightValue: number = 50
-  //fontSize
+  //fontSize 字体大小
   @State sizeValue: number = 14
 
   @Builder
