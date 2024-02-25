@@ -5,6 +5,10 @@
       "value": "#FFFFFF"
     },
     {
+      "name": "background_white",
+      "value": "#FFFFFF"
+    },
+    {
       "name": "background_grey",
       "value": "#f1f1f1"
     },
@@ -18,7 +22,11 @@
     },
     {
       "name": "brand",
-      "value": "#0a59f7"
+      "value": "#0055FF"
+    },
+    {
+      "name": "brand_light",
+      "value": "#190055FF"
     },
     {
       "name": "font_main",

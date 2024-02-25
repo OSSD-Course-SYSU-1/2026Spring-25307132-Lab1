@@ -13,8 +13,9 @@ export default struct Title {
     Stack(){
       Row() {
         Text(this.pageTitle)
+          .fontColor($r('app.color.font_main'))
           .fontSize(18)
-          .fontWeight(FontWeight.Medium)
+          .fontWeight(700)
       }
       .justifyContent(FlexAlign.Center)
       .alignItems(VerticalAlign.Center)
@@ -24,6 +25,7 @@ export default struct Title {
         Row(){
           Image($r('app.media.ic_public_arrow_left_filled'))
             .height(32)
+            .fillColor($r('app.color.font_main'))
         }
         .width(48)
         .justifyContent(FlexAlign.Center)
@@ -33,6 +35,7 @@ export default struct Title {
       }
       .width('100%')
     }
+    .backgroundColor($r('app.color.background_white'))
   }
 
 }
