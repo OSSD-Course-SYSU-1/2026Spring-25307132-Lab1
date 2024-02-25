@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -133,14 +133,14 @@ struct BadgePage {
 
             // tab 0
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'position',
                 selectItem: $badgePosition,
                 itemsList: $badgePositionList,
                 valuesList: $badgePositionValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'color',
                 selectItem: $color,
                 itemsList: $colorList,
@@ -151,7 +151,7 @@ struct BadgePage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({ name: 'badgeSize', value: $badgeSize, min: 8, max: 32 })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'badgeColor',
                 selectItem: $badgeColor,
                 itemsList: $badgeColorList,

@@ -5,7 +5,7 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -56,7 +56,7 @@ struct DatePickerDialogPage {
           Blank()
 
           Column() {
-            SwitchCustom({ name: 'lunar', isOn: $lunar })
+            CustomSwitch({ name: 'lunar', isOn: $lunar })
           }
           .padding({ left: 12, right: 12 })
           .backgroundColor($r('app.color.start_window_background'))

@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -73,7 +73,7 @@ struct TextTimerPage {
 
             // tab 0
             Column() {
-              SwitchCustom({name:'isCountDown',isOn:$isCountDown})
+              CustomSwitch({name:'isCountDown',isOn:$isCountDown})
               Divider()
                 .color($r('app.color.line_grey'))
               SliderCustom({name:'count',value:$count,min:3000,max:9000})

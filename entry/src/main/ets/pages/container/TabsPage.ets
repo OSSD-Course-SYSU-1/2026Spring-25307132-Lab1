@@ -5,9 +5,9 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -121,7 +121,7 @@ struct TabsPage {
 
             // tab 0
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'barPosition',
                 selectItem: $barPosition,
                 itemsList: $barPositionList,
@@ -132,13 +132,13 @@ struct TabsPage {
 
             // tab 1
             Column() {
-              SwitchCustom({name:'vertical',isOn:$vertical})
+              CustomSwitch({name:'vertical',isOn:$vertical})
               Divider()
                 .color($r('app.color.line_grey'))
-              SwitchCustom({name:'scrollable',isOn:$scrollable})
+              CustomSwitch({name:'scrollable',isOn:$scrollable})
               Divider()
                 .color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'barMode',
                 selectItem: $barMode,
                 itemsList: $barModeList,

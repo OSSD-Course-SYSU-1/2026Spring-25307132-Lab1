@@ -5,9 +5,9 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -110,7 +110,7 @@ struct CirclePage {
 
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name:'fill',
                 selectItem:$fill,
                 itemsList:$fillList,
@@ -119,7 +119,7 @@ struct CirclePage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({name:'fillOpacity',value:$fillOpacity,min:0,max:1,step:0.1})
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name:'stroke',
                 selectItem:$stroke,
                 itemsList:$strokeList,

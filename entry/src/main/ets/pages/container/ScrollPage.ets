@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -127,7 +127,7 @@ struct ScrollPage {
 
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name:'scrollBarColor',
                 selectItem:$scrollBarColor,
                 itemsList:$scrollBarColorList,
@@ -138,7 +138,7 @@ struct ScrollPage {
               SliderCustom({name:'scrollBarWidth',value:$scrollBarWidth,min:1,max:20})
               Divider()
                 .color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name:'edgeEffect',
                 selectItem:$edgeEffect,
                 itemsList:$edgeEffectList,

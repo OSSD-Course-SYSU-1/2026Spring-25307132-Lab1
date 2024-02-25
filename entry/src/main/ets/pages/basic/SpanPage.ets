@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -99,14 +99,14 @@ struct SpanPage {
 
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'decoration-type',
                 selectItem: $type,
                 itemsList: $typeList,
                 valuesList: $typeValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'decoration-color',
                 selectItem: $color,
                 itemsList: $colorList,
@@ -115,7 +115,7 @@ struct SpanPage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({ name: 'letterSpacing', value: $letterSpacing, min: -10, max: 20 })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'textCase',
                 selectItem: $textCase,
                 itemsList: $textCaseList,

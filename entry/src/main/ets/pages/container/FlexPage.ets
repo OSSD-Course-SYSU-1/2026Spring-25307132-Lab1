@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -144,35 +144,35 @@ struct FlexPage {
 
             // tab 0
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'direction',
                 selectItem: $direct,
                 itemsList: $directList,
                 valuesList: $directValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'wrap',
                 selectItem: $wrap,
                 itemsList: $wrapList,
                 valuesList: $wrapValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'justifyContent',
                 selectItem: $justifyContent,
                 itemsList: $justifyContentList,
                 valuesList: $justifyContentValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'alignItems',
                 selectItem: $alignItems,
                 itemsList: $alignItemsList,
                 valuesList: $alignItemsValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'alignContent',
                 selectItem: $alignContent,
                 itemsList: $alignContentList,

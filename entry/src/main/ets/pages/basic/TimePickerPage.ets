@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -61,7 +61,7 @@ struct TimePickerPage {
 
             // tab 1
             Column() {
-              SwitchCustom({ name: 'useMilitaryTime', isOn: $useMilitaryTime })
+              CustomSwitch({ name: 'useMilitaryTime', isOn: $useMilitaryTime })
 
             }
             .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)

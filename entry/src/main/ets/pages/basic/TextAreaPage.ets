@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -127,7 +127,7 @@ struct TextAreaPage {
 
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'placeholderColor',
                 selectItem: $placeholderColor,
                 itemsList: $placeholderColorList,
@@ -136,13 +136,13 @@ struct TextAreaPage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({ name: 'Font', value: $placeholderFont, min: 10, max: 40 })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'textAlign',
                 selectItem: $textAlign,
                 itemsList: $textAlignList,
                 valuesList: $textAlignValueList
               })
-              SelectCustom({
+              CustomSelect({
                 name: 'caretColor',
                 selectItem: $caretColor,
                 itemsList: $caretColorList,

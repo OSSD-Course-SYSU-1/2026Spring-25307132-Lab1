@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -100,22 +100,22 @@ struct SwiperPage {
 
             // tab 1
             Column() {
-              SwitchCustom({name:'autoPlay',isOn:$autoPlay})
+              CustomSwitch({name:'autoPlay',isOn:$autoPlay})
               Divider()
                 .color($r('app.color.line_grey'))
               SliderCustom({name:'interval',value:$interval,min:1000,max:4000})
               Divider()
                 .color($r('app.color.line_grey'))
-              SwitchCustom({name:'indicator',isOn:$indicator})
+              CustomSwitch({name:'indicator',isOn:$indicator})
               Divider()
                 .color($r('app.color.line_grey'))
-              SwitchCustom({name:'loop',isOn:$loop})
+              CustomSwitch({name:'loop',isOn:$loop})
               Divider()
                 .color($r('app.color.line_grey'))
-              SwitchCustom({name:'vertical',isOn:$vertical})
+              CustomSwitch({name:'vertical',isOn:$vertical})
               Divider()
                 .color($r('app.color.line_grey'))
-              SwitchCustom({name:'disableSwipe',isOn:$disableSwipe})
+              CustomSwitch({name:'disableSwipe',isOn:$disableSwipe})
             }
             .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
 

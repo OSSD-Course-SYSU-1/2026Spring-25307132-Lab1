@@ -5,9 +5,9 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -168,14 +168,14 @@ struct TextInputPage {
 
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'type',
                 selectItem: $type,
                 itemsList: $typeList,
                 valuesList: $typeValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'placeholderColor',
                 selectItem: $placeholderColor,
                 itemsList: $placeholderColorList,
@@ -184,14 +184,14 @@ struct TextInputPage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({ name: 'Font', value: $placeholderFont, min: 10, max: 40 })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'enterKeyType',
                 selectItem: $enterKeyType,
                 itemsList: $enterKeyTypeList,
                 valuesList: $enterKeyTypeValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'caretColor',
                 selectItem: $caretColor,
                 itemsList: $caretColorList,
@@ -200,16 +200,16 @@ struct TextInputPage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({ name: 'maxLength', value: $maxLength, min: 4, max: 20 })
               Divider().color($r('app.color.line_grey'))
-              SwitchCustom({name:'showPasswordIcon',isOn:$showPasswordIcon})
+              CustomSwitch({name:'showPasswordIcon',isOn:$showPasswordIcon})
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name:'style',
                 selectItem:$style,
                 itemsList:$styleList,
                 valuesList:$styleValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'textAlign',
                 selectItem: $textAlign,
                 itemsList: $textAlignList,

@@ -5,7 +5,7 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -57,7 +57,7 @@ struct TimePickerDialogPage {
           Blank()
 
           Column() {
-            SwitchCustom({ name: 'useMilitaryTime', isOn: $useMilitaryTime })
+            CustomSwitch({ name: 'useMilitaryTime', isOn: $useMilitaryTime })
           }
           .padding({ left: 12, right: 12 })
           .backgroundColor($r('app.color.start_window_background'))

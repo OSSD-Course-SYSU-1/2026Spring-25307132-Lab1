@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -127,7 +127,7 @@ struct ProgressPage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({name:'total',value:$total,min:200,max:400})
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name:'type',
                 selectItem:$selectType,
                 itemsList:$typeList,
@@ -139,14 +139,14 @@ struct ProgressPage {
             //tab 1
             Column() {
 
-              SelectCustom({
+              CustomSelect({
                 name: 'color',
                 valuesList: $colorValueList,
                 itemsList: $colorList,
                 selectItem: $selectColor
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name:'backgroundColor',
                 valuesList:$backgroundColorValueList,
                 itemsList:$backgroundColorList,

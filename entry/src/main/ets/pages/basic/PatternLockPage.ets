@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -161,28 +161,28 @@ struct PatternLockPage {
               Divider().color($r('app.color.line_grey'))
               SliderCustom({ name: 'circleRadius', value: $circleRadius, min: 5, max: 15 })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'regularColor',
                 selectItem: $selectRegularColor,
                 itemsList: $selectedColorList,
                 valuesList: $selectedColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'selectedColor',
                 selectItem: $selectSelectedColor,
                 itemsList: $selectedColorList,
                 valuesList: $selectedColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'activeColor',
                 selectItem: $selectActiveColor,
                 itemsList: $activeColorList,
                 valuesList: $activeColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'pathColor',
                 selectItem: $selectPathColor,
                 itemsList: $pathColorList,
@@ -197,7 +197,7 @@ struct PatternLockPage {
 
             //tab 2
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'backgroundColor',
                 valuesList: $backgroundValueColorList,
                 itemsList: $backgroundColorList,

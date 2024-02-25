@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -101,7 +101,7 @@ struct TogglePage {
 
             // tab 0
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'type',
                 selectItem: $type,
                 itemsList: $typeList,
@@ -112,13 +112,13 @@ struct TogglePage {
 
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'selectedColor',
                 selectItem: $selectedColor,
                 itemsList: $selectedColorList,
                 valuesList: $selectedColorValueList
               })
-              SelectCustom({
+              CustomSelect({
                 name: 'switchPointColor',
                 selectItem: $switchPointColor,
                 itemsList: $switchPointColorList,

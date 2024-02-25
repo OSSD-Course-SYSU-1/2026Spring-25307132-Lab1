@@ -1,13 +1,13 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 12:00
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
+import CustomSlider from '../../component/controller/CustomSlider'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -15,7 +15,7 @@ import ValueObject from '../../bean/common/ValueObject'
 struct ImageAnimatorPage {
   @State selectTab: number = 1
 
-  //images
+  // images 设置图片帧信息集合
   private images: ImageFrameInfo[] = [
     { src: $r('app.media.stack01') },
     { src: $r('app.media.stack02') },
@@ -31,7 +31,7 @@ struct ImageAnimatorPage {
     { src: $r('app.media.stack12') }
   ]
 
-  //state
+  // state 默认为初始状态，用于控制播放状态
   @State selectState: AnimationStatus = AnimationStatus.Initial
   @State stateList: AnimationStatus[] = [
   AnimationStatus.Initial,
@@ -46,13 +46,13 @@ struct ImageAnimatorPage {
     { value: 'Stopped' }
   ]
 
-  //duration
+  // duration 动画播放时长
   @State duration: number = 1000
 
-  //reverse
+  // reverse 播放顺序
   @State reverse: boolean = false
 
-  //fillMode
+  // fillMode 开始前和结束后的状态
   @State selectFillMode: FillMode = FillMode.None
   @State fillModeList: FillMode[] = [
   FillMode.None,
@@ -67,100 +67,84 @@ struct ImageAnimatorPage {
     { value: 'Both' }
   ]
 
-  //iterations
+  // iterations 播放次数，-1时无限次播放
   @State iterations: number = 1
 
-  //width
+  // width 通用宽度属性
   @State widthValue: number = 300
 
-  //height
+  // height 通用高度属性
   @State heightValue: number = 300
 
-  @Builder pageTitle() {
-    Column() {
-      Title({ pageTitle: 'ImageAnimator 帧动画' })
-      TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
-
   build() {
-    Column() {
-      Navigation() {
-        Column() {
-          Blank()
-          Column() {
-            ImageAnimator()
-              .images(this.images)
-              .width(this.widthValue)
-              .height(this.heightValue)
-              .state(this.selectState)
-              .duration(this.duration)
-              .reverse(this.reverse)
-              .fillMode(this.selectFillMode)
-              .iterations(this.iterations)
-          }
+    Column(){
+      // 导航栏---------------------------------------------------------------------
+      Column(){
+        Title({ pageTitle: 'ImageAnimator 帧动画' })
+        TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
+      }
 
+      // 组件预览区 ---------------------------------------------------------------------
+      Blank()
+      Column() {
+        ImageAnimator()
+          .images(this.images)
+          .width(this.widthValue)
+          .height(this.heightValue)
+          .state(this.selectState)
+          .duration(this.duration)
+          .reverse(this.reverse)
+          .fillMode(this.selectFillMode)
+          .iterations(this.iterations)
+      }
 
-          Blank()
-          Column() {
+      Blank()
+      Column() {
 
-            // tab 1
-            Column(){
-              SelectCustom({
-                name: 'state',
-                selectItem: $selectState,
-                itemsList: $stateList,
-                valuesList: $stateValueList
-              })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SliderCustom({ name: 'duration', min: 100, max: 4000, value: $duration })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SwitchCustom({ name: 'reverse', isOn: $reverse })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SelectCustom({
-                name: 'fillMode',
-                selectItem: $selectFillMode,
-                itemsList: $fillModeList,
-                valuesList: $fillModeValueList
-              })
-              SliderCustom({ name: 'iterations', value: $iterations, min: -1, max: 3 })
-            }
-            .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
-
-
-            // tab 2
-            Column() {
-              SliderCustom({ value: $widthValue, name: 'width', min: 100, max: 300 })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SliderCustom({ value: $heightValue, name: 'height', min: 100, max: 300 })
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-          }
-          .padding({ left: 12, right: 12 })
-          .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
-
+        // 组件属性 tab
+        Column(){
+          CustomSelect({
+            name: 'state',
+            selectItem: $selectState,
+            itemsList: $stateList,
+            valuesList: $stateValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'duration', min: 100, max: 4000, value: $duration })
+          Divider().color($r('app.color.line_grey'))
+          CustomSwitch({ name: 'reverse', isOn: $reverse })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'fillMode',
+            selectItem: $selectFillMode,
+            itemsList: $fillModeList,
+            valuesList: $fillModeValueList
+          })
+          CustomSlider({ name: 'iterations', value: $iterations, min: -1, max: 3 })
         }
-        .height('100%')
-        .width('100%')
+        .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
+
+
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ value: $widthValue, name: 'width', min: 100, max: 300 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ value: $heightValue, name: 'height', min: 100, max: 300 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
 
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
 
     }
-    .height('100%')
     .width('100%')
+    .height('100%')
     .backgroundColor($r('app.color.background_grey'))
+
   }
+
 }
+

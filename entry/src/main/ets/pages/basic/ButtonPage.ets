@@ -1,19 +1,21 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 12:00
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
-import SliderCustom from '../../component/controller/SliderCustom'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
+import CustomSlider from '../../component/controller/CustomSlider'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
 @Component
 struct ButtonPage {
+
   @State selectTab: number = 1
+
   //type Button 样式
   @State type: ButtonType = ButtonType.Capsule
   @State typeArr: ButtonType[] = [
@@ -43,10 +45,7 @@ struct ButtonPage {
       // 导航栏---------------------------------------------------------------------
       Column(){
         Title({pageTitle:'Button 按钮'})
-        TitleTab({selectTab:$selectTab,
-          interface:false,
-          property:true,
-          common:true
+        TitleTab({selectTab:$selectTab, interface:false, property:true, common:true
         })
       }
 
@@ -66,21 +65,21 @@ struct ButtonPage {
 
       // 操作面版---------------------------------------------------------------------
       Column() {
-        //属性 tab-------------------------------
+        //组件属性 tab-------------------------------
         Column() {
-          SelectCustom({ name: 'type', valuesList: $typeValueArr, itemsList: $typeArr, selectItem: $type })
+          CustomSelect({ name: 'type', valuesList: $typeValueArr, itemsList: $typeArr, selectItem: $type })
           Divider().color($r('app.color.line_grey'))
-          SwitchCustom({ name: 'stateEffect', isOn: $stateEffect })
+          CustomSwitch({ name: 'stateEffect', isOn: $stateEffect })
         }
         .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
 
-        //通用 tab-------------------------------
+        //通用通用 tab-------------------------------
         Column() {
-          SliderCustom({ name: 'width', value: $widthValue, min: 50, max: 180 })
+          CustomSlider({ name: 'width', value: $widthValue, min: 50, max: 180 })
           Divider().color($r('app.color.line_grey'))
-          SliderCustom({ name: 'height', value: $heightValue, min: 20, max: 120 })
+          CustomSlider({ name: 'height', value: $heightValue, min: 20, max: 120 })
           Divider().color($r('app.color.line_grey'))
-          SliderCustom({ name: 'fontSize', value: $sizeValue, min: 10, max: 40 })
+          CustomSlider({ name: 'fontSize', value: $sizeValue, min: 10, max: 40 })
         }
         .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
       }
@@ -95,8 +94,6 @@ struct ButtonPage {
     .backgroundColor($r('app.color.background_grey'))
 
   }
-
-
 
 }
 

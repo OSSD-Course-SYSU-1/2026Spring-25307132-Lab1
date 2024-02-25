@@ -1,13 +1,13 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 12:00
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
+import CustomSlider from '../../component/controller/CustomSlider'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -15,10 +15,10 @@ import ValueObject from '../../bean/common/ValueObject'
 struct DividerPage {
   @State selectTab: number = 1
 
-  //vertical
+  // vertical 是否竖向展示
   @State vertical: boolean = false
 
-  //color
+  // color 分割线颜色
   @State selectColor: Color = Color.Black
   @State colorList: Color[] = [Color.Black, Color.Blue, Color.Brown, Color.Green, Color.Orange, Color.Grey]
   @State colorValueList: Array<ValueObject> = [
@@ -30,103 +30,86 @@ struct DividerPage {
     { value: 'Grey' }
   ]
 
-  //strokeWidth
+  // strokeWidth 分割线宽度
   @State strokeWidth: number = 1
 
-  //lineCap
+  // lineCap 分割线的端点样式
   @State selectLineCap: LineCapStyle = LineCapStyle.Butt
   @State lineCapList: LineCapStyle[] = [LineCapStyle.Butt, LineCapStyle.Round, LineCapStyle.Square]
   @State lineCapValueList: Array<ValueObject> = [{ value: 'Butt' }, { value: 'Round' }, { value: 'Square' }]
 
-  //width
+  // width 通用宽度属性
   @State widthValue: number = 200
 
-  //height
+  // height 通用高度属性
   @State heightValue: number = 200
 
-  @Builder pageTitle() {
-    Column() {
-      Title({ pageTitle: 'Divider 分隔器' })
-      TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
-
   build() {
-    Column() {
-      Navigation() {
+    Column(){
+      // 导航栏---------------------------------------------------------------------
+      Column(){
+        Title({ pageTitle: 'Divider 分隔器' })
+        TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
+      }
+
+      // 组件预览区 ---------------------------------------------------------------------
+      Blank()
+      Column() {
+        Divider()
+          .width(this.widthValue)
+          .height(this.heightValue)
+          .vertical(this.vertical)
+          .color(this.selectColor)
+          .strokeWidth(this.strokeWidth)
+          .lineCap(this.selectLineCap)
+      }
+
+      Blank()
+
+      Column() {
+
+        // 组件属性 tab
         Column() {
-          Blank()
-          Column() {
-            Divider()
-              .width(this.widthValue)
-              .height(this.heightValue)
-              .vertical(this.vertical)
-              .color(this.selectColor)
-              .strokeWidth(this.strokeWidth)
-              .lineCap(this.selectLineCap)
-          }
-
-          Blank()
-
-          Column() {
-
-            // tab 1
-            Column() {
-              SwitchCustom({ name: 'vertical', isOn: $vertical })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SelectCustom({
-                name: 'color',
-                valuesList: $colorValueList,
-                itemsList: $colorList,
-                selectItem: $selectColor
-              })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SliderCustom({ name: 'strokeWidth', value: $strokeWidth, min: 1, max: 10 })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SelectCustom({
-                name: 'lineCap',
-                valuesList: $lineCapValueList,
-                itemsList: $lineCapList,
-                selectItem: $selectLineCap
-              })
-
-            }
-            .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
-
-            // tab 2
-            Column() {
-              SliderCustom({ value: $widthValue, name: 'width', min: 100, max: 350 })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SliderCustom({ value: $heightValue, name: 'height', min: 100, max: 350 })
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-
-          }
-          .padding({ left: 12, right: 12 })
-          .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
+          CustomSwitch({ name: 'vertical', isOn: $vertical })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'color',
+            valuesList: $colorValueList,
+            itemsList: $colorList,
+            selectItem: $selectColor
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'strokeWidth', value: $strokeWidth, min: 1, max: 10 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'lineCap',
+            valuesList: $lineCapValueList,
+            itemsList: $lineCapList,
+            selectItem: $selectLineCap
+          })
 
         }
-        .height('100%')
-        .width('100%')
+        .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
+
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ value: $widthValue, name: 'width', min: 100, max: 350 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ value: $heightValue, name: 'height', min: 100, max: 350 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
 
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
 
     }
-    .height('100%')
     .width('100%')
+    .height('100%')
     .backgroundColor($r('app.color.background_grey'))
   }
+
 }
+

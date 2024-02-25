@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -95,7 +95,7 @@ struct ImagePage {
 
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'objectFit',
                 itemsList: $objectFitList,
                 valuesList: $objectFitValueList,
@@ -103,7 +103,7 @@ struct ImagePage {
               })
               Divider()
                 .color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'objectRepeat',
                 itemsList: $objectRepeatList,
                 valuesList: $objectRepeatValueList,
@@ -111,7 +111,7 @@ struct ImagePage {
               })
               Divider()
                 .color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'renderMode',
                 itemsList: $renderModeList,
                 valuesList: $renderModeValueList,

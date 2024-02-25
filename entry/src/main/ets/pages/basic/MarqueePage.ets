@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -71,7 +71,7 @@ struct MarqueePage {
 
             // tab 0
             Column() {
-              SwitchCustom({ name: 'start', isOn: $start })
+              CustomSwitch({ name: 'start', isOn: $start })
               Divider()
                 .color($r('app.color.line_grey'))
               SliderCustom({ name: 'step', value: $step, min: 0, max: 40 })
@@ -80,14 +80,14 @@ struct MarqueePage {
               SliderCustom({ name: 'loop', value: $loop, min: -1, max: 3 })
               Divider()
                 .color($r('app.color.line_grey'))
-              SwitchCustom({ name: 'fromStart', isOn: $fromStart })
+              CustomSwitch({ name: 'fromStart', isOn: $fromStart })
             }
             .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
 
 
             // tab 1
             Column() {
-              SwitchCustom({ name: 'allowScale', isOn: $allowScale })
+              CustomSwitch({ name: 'allowScale', isOn: $allowScale })
             }
             .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
 

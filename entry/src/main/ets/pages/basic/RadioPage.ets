@@ -5,7 +5,7 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry

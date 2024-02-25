@@ -4,7 +4,7 @@
  */
 
 @Component
-export default struct SwitchCustom {
+export default struct CustomSwitch {
   @Prop name: string
   @Link isOn: boolean
 

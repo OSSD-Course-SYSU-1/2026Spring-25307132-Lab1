@@ -5,7 +5,7 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -32,7 +32,7 @@ struct PanelPage {
           Blank()
           Column() {
 
-            SwitchCustom({ name: 'show', isOn: $show })
+            CustomSwitch({ name: 'show', isOn: $show })
               .width(100)
 
             Panel(this.show) {

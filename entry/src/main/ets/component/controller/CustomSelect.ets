@@ -6,7 +6,7 @@
 import ValueObject from '../../bean/common/ValueObject'
 
 @Component
-export default struct SelectCustom {
+export default struct CustomSelect {
   @Prop name: string
   @Link valuesList: Array<ValueObject>
   @Link itemsList: Array<Object>

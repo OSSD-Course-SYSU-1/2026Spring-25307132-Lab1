@@ -5,9 +5,9 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
-import SliderCustom from '../../component/controller/SliderCustom'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
+import SliderCustom from '../../component/controller/CustomSlider'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -103,9 +103,9 @@ struct ActionSheetPage {
           Column() {
             //tab 1
             Column() {
-              SwitchCustom({ name: 'autoCancel', isOn: $autoCancel })
+              CustomSwitch({ name: 'autoCancel', isOn: $autoCancel })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'alignment',
                 selectItem: $alignment,
                 itemsList: $alignmentList,

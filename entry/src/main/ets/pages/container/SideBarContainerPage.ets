@@ -5,9 +5,9 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -115,7 +115,7 @@ struct SideBarContainerPage {
 
                 Column() {
                   Column() {
-                    SelectCustom({
+                    CustomSelect({
                       name: 'type',
                       selectItem: $type,
                       itemsList: $typeList,
@@ -125,16 +125,16 @@ struct SideBarContainerPage {
 
 
                   Column() {
-                    SwitchCustom({ name: 'showSideBar', isOn: $showSideBar })
+                    CustomSwitch({ name: 'showSideBar', isOn: $showSideBar })
                     Divider()
                       .color($r('app.color.line_grey'))
-                    SwitchCustom({ name: 'showControlButton', isOn: $showControlButton })
+                    CustomSwitch({ name: 'showControlButton', isOn: $showControlButton })
                     Divider()
                       .color($r('app.color.line_grey'))
                     SliderCustom({ name: 'sideBarWidth', value: $sideBarWidth, min: 50, max: 100 })
                     Divider()
                       .color($r('app.color.line_grey'))
-                    SelectCustom({
+                    CustomSelect({
                       name: 'sideBarPosition',
                       selectItem: $sideBarPosition,
                       itemsList: $sideBarPositionList,

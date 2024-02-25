@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 
 @Entry
 @Component
@@ -60,7 +60,7 @@ struct RatingPage {
 
             //tab 0
             Column() {
-              SwitchCustom({ name: 'indicator', isOn: $indicator })
+              CustomSwitch({ name: 'indicator', isOn: $indicator })
             }
             .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
 

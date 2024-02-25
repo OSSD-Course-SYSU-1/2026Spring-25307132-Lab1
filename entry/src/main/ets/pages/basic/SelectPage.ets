@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -167,35 +167,35 @@ struct SelectPage {
 
             //tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'fontColor',
                 selectItem: $fontColor,
                 itemsList: $fontColorList,
                 valuesList: $fontColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'selectedOptionBgColor',
                 selectItem: $selectedOptionBgColor,
                 itemsList: $selectedOptionBgColorList,
                 valuesList: $selectedOptionBgColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'optionFontColor',
                 selectItem: $optionFontColor,
                 itemsList: $optionFontColorList,
                 valuesList: $optionFontColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'selectedOptionFontColor',
                 selectItem: $selectedOptionFontColor,
                 itemsList: $selectedOptionFontColorList,
                 valuesList: $selectedOptionFontColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'optionBgColor',
                 selectItem: $optionBgColor,
                 itemsList: $optionBgColorList,

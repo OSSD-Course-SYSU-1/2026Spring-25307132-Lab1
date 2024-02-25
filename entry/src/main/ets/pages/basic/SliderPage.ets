@@ -5,9 +5,9 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/SliderCustom'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SwitchCustom from '../../component/controller/SwitchCustom'
+import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSelect from '../../component/controller/CustomSelect'
+import CustomSwitch from '../../component/controller/CustomSwitch'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -166,50 +166,50 @@ struct SliderPage {
             Column() {
               SliderCustom({ name: 'step', value: $step, min: 1, max: 10 })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'style',
                 selectItem: $style,
                 itemsList: $styleList,
                 valuesList: $styleValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'direction',
                 selectItem: $direct,
                 itemsList: $directList,
                 valuesList: $directValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SwitchCustom({ name: 'reverse', isOn: $reverse })
+              CustomSwitch({ name: 'reverse', isOn: $reverse })
             }
             .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
 
             //tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 name: 'blockColor',
                 selectItem: $blockColor,
                 itemsList: $blockColorList,
                 valuesList: $blockColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'trackColor',
                 selectItem: $trackColor,
                 itemsList: $trackColorList,
                 valuesList: $trackColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SelectCustom({
+              CustomSelect({
                 name: 'selectedColor',
                 selectItem: $selectedColor,
                 itemsList: $selectedColorList,
                 valuesList: $selectedColorValueList
               })
               Divider().color($r('app.color.line_grey'))
-              SwitchCustom({ name: 'showSteps', isOn: $showSteps })
+              CustomSwitch({ name: 'showSteps', isOn: $showSteps })
               Divider().color($r('app.color.line_grey'))
-              SwitchCustom({ name: 'showTips', isOn: $showTips })
+              CustomSwitch({ name: 'showTips', isOn: $showTips })
               Divider().color($r('app.color.line_grey'))
               SliderCustom({ name: 'trackThickness', value: $trackThickness, min: 1, max: 20 })
             }

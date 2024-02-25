@@ -4,7 +4,7 @@
  */
 
 @Component
-export default struct SelectCustom {
+export default struct CustomSlider {
   @Prop name: string
   @Link value: number
   @Prop min: number

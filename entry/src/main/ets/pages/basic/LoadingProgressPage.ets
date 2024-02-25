@@ -5,8 +5,8 @@
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SelectCustom from '../../component/controller/SelectCustom'
-import SliderCustom from '../../component/controller/SliderCustom'
+import CustomSelect from '../../component/controller/CustomSelect'
+import SliderCustom from '../../component/controller/CustomSlider'
 import ValueObject from '../../bean/common/ValueObject'
 
 @Entry
@@ -57,7 +57,7 @@ struct LoadingProgressPage {
           Column() {
             // tab 1
             Column() {
-              SelectCustom({
+              CustomSelect({
                 valuesList: $colorValueList,
                 itemsList: $colorList,
                 selectItem: $selectColor,

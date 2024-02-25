@@ -4,7 +4,7 @@
  */
 
 @Component
-export default struct ButtonCustom {
+export default struct CustomButton {
   @Prop name: string
 
   build() {
