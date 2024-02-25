@@ -45,9 +45,9 @@ struct DividerPage {
   @State heightValue: number = 200
 
   build() {
-    Column(){
+    Column() {
       // 导航栏---------------------------------------------------------------------
-      Column(){
+      Column() {
         Title({ pageTitle: 'Divider 分隔器' })
         TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
       }
@@ -65,9 +65,8 @@ struct DividerPage {
       }
 
       Blank()
-
+      // 组件配置区---------------------------------------------------------------------
       Column() {
-
         // 组件属性 tab
         Column() {
           CustomSwitch({ name: 'vertical', isOn: $vertical })
@@ -110,6 +109,5 @@ struct DividerPage {
     .height('100%')
     .backgroundColor($r('app.color.background_grey'))
   }
-
 }
 

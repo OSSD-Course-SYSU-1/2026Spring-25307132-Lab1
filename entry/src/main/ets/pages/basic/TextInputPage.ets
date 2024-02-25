@@ -1,11 +1,11 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 15:57
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSlider from '../../component/controller/CustomSlider'
 import CustomSelect from '../../component/controller/CustomSelect'
 import CustomSwitch from '../../component/controller/CustomSwitch'
 import ValueObject from '../../bean/common/ValueObject'
@@ -17,7 +17,7 @@ struct TextInputPage {
   @State text: string = ''
   controller: TextAreaController = new TextAreaController()
 
-  //type
+  // type 输入框类型
   @State type: InputType = InputType.Normal
   @State typeList: InputType[] = [
   InputType.Normal,
@@ -34,7 +34,7 @@ struct TextInputPage {
     { value: 'Password' }
   ]
 
-  //placeholderColor
+  // placeholderColor placeholder文本颜色
   @State placeholderColor: Color = Color.Grey
   @State placeholderColorList: Color[] = [
   Color.Grey,
@@ -53,10 +53,10 @@ struct TextInputPage {
     { value: 'Orange' }
   ]
 
-  //placeholderFont
+  //placeholderFont placeholder字体大小
   @State placeholderFont: number = 16
 
-  //enterKeyType
+  //enterKeyType 输入法回车键类型
   @State enterKeyType: EnterKeyType = EnterKeyType.Go
   @State enterKeyTypeList: EnterKeyType[] = [
   EnterKeyType.Go,
@@ -73,7 +73,7 @@ struct TextInputPage {
     { value: 'Done' }
   ]
 
-  //caretColor
+  // caretColor 光标颜色
   @State caretColor: Color = Color.Blue
   @State caretColorList: Color[] = [
   Color.Blue,
@@ -92,13 +92,13 @@ struct TextInputPage {
     { value: 'Grey' }
   ]
 
-  //maxLength
+  // maxLength 文本的最大输入字符数
   @State maxLength: number = 11
 
-  //showPasswordIcon
+  //showPasswordIcon 密码输入模式时，输入框末尾的图标是否显示
   @State showPasswordIcon: boolean = true
 
-  //style
+  // style 输入框为默认风格或内联输入风格
   @State style: TextInputStyle = TextInputStyle.Default
   @State styleList: TextInputStyle[] = [
   TextInputStyle.Default,
@@ -109,7 +109,7 @@ struct TextInputPage {
     { value: 'Inline' }
   ]
 
-  //textAlign
+  // textAlign 输入文本在输入框中的对齐方式
   @State textAlign: TextAlign = TextAlign.Center
   @State textAlignList: TextAlign[] = [
   TextAlign.Center,
@@ -123,124 +123,107 @@ struct TextInputPage {
   ]
 
 
-  //width
+  // width 通用宽度属性
   @State widthValue: number = 300
 
-  //height
+  // height 通用高度属性
   @State heightValue: number = 300
 
-  //fontSize
+  // fontSize 字体大小
   @State fontSize: number = 16
-
-  @Builder pageTitle() {
-    Column() {
-      Title({ pageTitle: 'TextInput 单行文本' })
-      TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
 
   build() {
     Column() {
-      Navigation() {
+      // 导航栏---------------------------------------------------------------------
+      Column() {
+        Title({ pageTitle: 'TextInput 单行文本' })
+        TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
+      }
+      // 组件预览区---------------------------------------------------------------------
+      Blank()
+      Column() {
+        TextInput({ text: this.text, placeholder: 'input your word...', controller: this.controller })
+          .type(this.type)
+          .placeholderColor(this.placeholderColor)
+          .placeholderFont({ size: this.placeholderFont })
+          .enterKeyType(this.enterKeyType)
+          .caretColor(this.caretColor)
+          .maxLength(this.maxLength)
+          .showPasswordIcon(this.showPasswordIcon)
+          .style(this.style)
+          .textAlign(this.textAlign)
+          .width(this.widthValue)
+          .onChange((value: string) => {
+            this.text = value
+          })
+      }
+
+      Blank()
+      // 组件配置区---------------------------------------------------------------------
+      Column() {
+        // 组件属性 tab
         Column() {
-          Blank()
-          Column() {
-            TextInput({ text: this.text, placeholder: 'input your word...', controller: this.controller })
-              .type(this.type)
-              .placeholderColor(this.placeholderColor)
-              .placeholderFont({ size: this.placeholderFont })
-              .enterKeyType(this.enterKeyType)
-              .caretColor(this.caretColor)
-              .maxLength(this.maxLength)
-              .showPasswordIcon(this.showPasswordIcon)
-              .style(this.style)
-              .textAlign(this.textAlign)
-              .width(this.widthValue)
-              .onChange((value: string) => {
-                this.text = value
-              })
-          }
-
-          Blank()
-          Column() {
-
-            // tab 1
-            Column() {
-              CustomSelect({
-                name: 'type',
-                selectItem: $type,
-                itemsList: $typeList,
-                valuesList: $typeValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name: 'placeholderColor',
-                selectItem: $placeholderColor,
-                itemsList: $placeholderColorList,
-                valuesList: $placeholderColorValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({ name: 'Font', value: $placeholderFont, min: 10, max: 40 })
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name: 'enterKeyType',
-                selectItem: $enterKeyType,
-                itemsList: $enterKeyTypeList,
-                valuesList: $enterKeyTypeValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name: 'caretColor',
-                selectItem: $caretColor,
-                itemsList: $caretColorList,
-                valuesList: $caretColorValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({ name: 'maxLength', value: $maxLength, min: 4, max: 20 })
-              Divider().color($r('app.color.line_grey'))
-              CustomSwitch({name:'showPasswordIcon',isOn:$showPasswordIcon})
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name:'style',
-                selectItem:$style,
-                itemsList:$styleList,
-                valuesList:$styleValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name: 'textAlign',
-                selectItem: $textAlign,
-                itemsList: $textAlignList,
-                valuesList: $textAlignValueList
-              })
-
-            }
-            .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
-
-            // tab 2
-            Column() {
-              SliderCustom({ value: $widthValue, name: 'width', min: 100, max: 300 })
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-          }
-          .padding({ left: 12, right: 12 })
-          .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
+          CustomSelect({
+            name: 'type',
+            selectItem: $type,
+            itemsList: $typeList,
+            valuesList: $typeValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'placeholderColor',
+            selectItem: $placeholderColor,
+            itemsList: $placeholderColorList,
+            valuesList: $placeholderColorValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'Font', value: $placeholderFont, min: 10, max: 40 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'enterKeyType',
+            selectItem: $enterKeyType,
+            itemsList: $enterKeyTypeList,
+            valuesList: $enterKeyTypeValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'caretColor',
+            selectItem: $caretColor,
+            itemsList: $caretColorList,
+            valuesList: $caretColorValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'maxLength', value: $maxLength, min: 4, max: 20 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSwitch({ name: 'showPasswordIcon', isOn: $showPasswordIcon })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'style',
+            selectItem: $style,
+            itemsList: $styleList,
+            valuesList: $styleValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'textAlign',
+            selectItem: $textAlign,
+            itemsList: $textAlignList,
+            valuesList: $textAlignValueList
+          })
 
         }
-        .height('100%')
-        .width('100%')
+        .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
 
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ value: $widthValue, name: 'width', min: 100, max: 300 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
-
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
     }
     .height('100%')
     .width('100%')

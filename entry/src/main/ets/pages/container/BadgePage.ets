@@ -1,11 +1,11 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 15:57
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSlider from '../../component/controller/CustomSlider'
 import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
@@ -13,6 +13,8 @@ import ValueObject from '../../bean/common/ValueObject'
 @Component
 struct BadgePage {
   @State selectTab: number = 0
+
+  // 提醒消息数
   private count: number = 1
   private value: string = '标记文本'
   @State badgePosition: BadgePosition = BadgePosition.RightTop
@@ -27,7 +29,7 @@ struct BadgePage {
     { value: 'Left' }
   ]
 
-  //color
+  // Badge 组件文字颜色
   @State color: Color = Color.White
   @State colorList: Color[] = [
   Color.White,
@@ -48,13 +50,13 @@ struct BadgePage {
     { value: 'Grey' }
   ]
 
-  //fontSize
+  // Badge 组件文字大小
   @State fontSize: number = 10
 
-  //badgeSize
+  // Badge 组件文字大小
   @State badgeSize: number = 16
 
-  //badgeColor
+  // Badge 组件背景颜色
   @State badgeColor: Color = Color.Red
   @State badgeColorList: Color[] = [
   Color.Red,
@@ -75,112 +77,96 @@ struct BadgePage {
     { value: 'Grey' }
   ]
 
-  //width
+  // width 宽度通用属性
   @State widthValue: number = 115
-
-  @Builder pageTitle() {
-    Column() {
-      Title({ pageTitle: 'Badge 信息标记' })
-      TitleTab({ selectTab: $selectTab, interface: true, property: false, common: true })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
 
   build() {
     Column() {
-      Navigation() {
-        Column() {
-          Blank()
+      // 导航栏---------------------------------------------------------------------
+      Column() {
+        Title({ pageTitle: 'Badge 信息标记' })
+        TitleTab({ selectTab: $selectTab, interface: true, property: false, common: true })
+      }
+      // 组件预览区---------------------------------------------------------------------
+      Blank()
+      Column() {
+        Badge({ count: this.count, position: this.badgePosition, style: {
+          color: this.color,
+          fontSize: this.fontSize,
+          badgeSize: this.badgeSize,
+          badgeColor: this.badgeColor
+        } }) {
           Column() {
-            Badge({ count: this.count, position: this.badgePosition, style: {
-              color: this.color,
-              fontSize: this.fontSize,
-              badgeSize: this.badgeSize,
-              badgeColor: this.badgeColor
-            } }) {
-              Column() {
-                Text('容器内文本')
-                  .fontColor($r('app.color.font_normal'))
-              }
-              .backgroundColor($r('app.color.start_window_background'))
-              .padding({ top: 8, bottom: 8, right: 16, left: 16 })
-              .borderRadius(4)
-            }
-            .width(this.widthValue)
-            .margin({ bottom: 20 })
-
-            Badge({ value: this.value, position: this.badgePosition, style: {
-              color: this.color,
-              fontSize: this.fontSize,
-              badgeSize: this.badgeSize,
-              badgeColor: this.badgeColor
-            } }) {
-              Column() {
-                Text('容器内文本')
-              }
-              .backgroundColor($r('app.color.start_window_background'))
-              .padding({ top: 8, bottom: 8, right: 16, left: 16 })
-              .borderRadius(4)
-            }
-            .width(this.widthValue)
-
+            Text('容器内文本')
+              .fontColor($r('app.color.font_normal'))
           }
-
-
-          Blank()
-          Column() {
-
-            // tab 0
-            Column() {
-              CustomSelect({
-                name: 'position',
-                selectItem: $badgePosition,
-                itemsList: $badgePositionList,
-                valuesList: $badgePositionValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name: 'color',
-                selectItem: $color,
-                itemsList: $colorList,
-                valuesList: $colorValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({ name: 'fontSize', value: $fontSize, min: 6, max: 32 })
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({ name: 'badgeSize', value: $badgeSize, min: 8, max: 32 })
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name: 'badgeColor',
-                selectItem: $badgeColor,
-                itemsList: $badgeColorList,
-                valuesList: $badgeColorValueList
-              })
-            }
-            .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
-
-            // tab 2
-            Column() {
-              SliderCustom({ value: $widthValue, name: 'width', min: 20, max: 300 })
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-          }
-          .padding({ left: 12, right: 12 })
           .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
-
+          .padding({ top: 8, bottom: 8, right: 16, left: 16 })
+          .borderRadius(4)
         }
-        .height('100%')
-        .width('100%')
+        .width(this.widthValue)
+        .margin({ bottom: 20 })
+
+        Badge({ value: this.value, position: this.badgePosition, style: {
+          color: this.color,
+          fontSize: this.fontSize,
+          badgeSize: this.badgeSize,
+          badgeColor: this.badgeColor
+        } }) {
+          Column() {
+            Text('容器内文本')
+          }
+          .backgroundColor($r('app.color.start_window_background'))
+          .padding({ top: 8, bottom: 8, right: 16, left: 16 })
+          .borderRadius(4)
+        }
+        .width(this.widthValue)
 
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
+
+      Blank()
+      // 组件配置区---------------------------------------------------------------------
+      Column() {
+        // 接口参数 tab
+        Column() {
+          CustomSelect({
+            name: 'position',
+            selectItem: $badgePosition,
+            itemsList: $badgePositionList,
+            valuesList: $badgePositionValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'color',
+            selectItem: $color,
+            itemsList: $colorList,
+            valuesList: $colorValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'fontSize', value: $fontSize, min: 6, max: 32 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'badgeSize', value: $badgeSize, min: 8, max: 32 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'badgeColor',
+            selectItem: $badgeColor,
+            itemsList: $badgeColorList,
+            valuesList: $badgeColorValueList
+          })
+        }
+        .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
+
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ value: $widthValue, name: 'width', min: 20, max: 300 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
+
+      }
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
 
     }
     .height('100%')

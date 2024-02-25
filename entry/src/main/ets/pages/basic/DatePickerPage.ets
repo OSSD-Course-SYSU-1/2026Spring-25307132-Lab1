@@ -12,7 +12,6 @@ import CustomSlider from '../../component/controller/CustomSlider'
 @Component
 struct DatePickerPage {
   @State selectTab: number = 1
-
   @State date: string = '选择日期'
 
   // lunar 是否为农历
@@ -24,11 +23,10 @@ struct DatePickerPage {
   // height 通用高度属性
   @State heightValue: number = 200
 
-
   build() {
-    Column(){
+    Column() {
       // 导航栏---------------------------------------------------------------------
-      Column(){
+      Column() {
         Title({ pageTitle: 'DatePicker 日期选择' })
         TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
       }
@@ -49,7 +47,7 @@ struct DatePickerPage {
       }
 
       Blank()
-
+      // 组件配置区---------------------------------------------------------------------
       Column() {
         // 组件属性 tab
         Column() {
@@ -80,8 +78,7 @@ struct DatePickerPage {
   }
 
   changeHandle(value: DatePickerResult) {
-    this.date = `${value.year}年${value.month  + 1}月${value.day}日`
+    this.date = `${value.year}年${value.month + 1}月${value.day}日`
   }
-
 }
 

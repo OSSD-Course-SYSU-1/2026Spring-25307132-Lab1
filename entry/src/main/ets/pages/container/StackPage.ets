@@ -1,11 +1,11 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 15:57
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSlider from '../../component/controller/CustomSlider'
 import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
@@ -13,18 +13,18 @@ import ValueObject from '../../bean/common/ValueObject'
 @Component
 struct StackPage {
   @State selectTab: number = 1
-  //alignContent
+  // alignContent 子组件在容器内的对齐方式
   @State alignContent: Alignment = Alignment.Center
   @State alignContentList: Alignment[] = [
-    Alignment.Center,
-    Alignment.Start,
-    Alignment.End,
-    Alignment.TopStart,
-    Alignment.Top,
-    Alignment.TopEnd,
-    Alignment.BottomStart,
-    Alignment.Bottom,
-    Alignment.BottomEnd
+  Alignment.Center,
+  Alignment.Start,
+  Alignment.End,
+  Alignment.TopStart,
+  Alignment.Top,
+  Alignment.TopEnd,
+  Alignment.BottomStart,
+  Alignment.Bottom,
+  Alignment.BottomEnd
   ]
   @State alignContentValueList: Array<ValueObject> = [
     { value: 'Center' },
@@ -37,83 +37,65 @@ struct StackPage {
     { value: 'Bottom' },
     { value: 'BottomEnd' },
   ]
-  //width
+  // width 宽度通用属性
   @State widthValue: number = 200
-  //height
+  // height 高度通用属性
   @State heightValue: number = 200
-
-  @Builder
-  pageTitle() {
-    Column() {
-      Title({ pageTitle: 'Stack 堆叠容器' })
-      TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
 
   build() {
     Column() {
-      Navigation() {
-        Column() {
-          Blank()
+      // 导航栏---------------------------------------------------------------------
+      Column() {
+        Title({ pageTitle: 'Stack 堆叠容器' })
+        TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
+      }
+      // 组件预览区---------------------------------------------------------------------
+      Blank()
+      Column() {
+        Stack({ alignContent: this.alignContent }) {
           Column() {
-            Stack({ alignContent: this.alignContent }) {
-              Column() {
-              }
-              .width('90%')
-              .height('100%')
-              .backgroundColor($r('app.color.start_window_background'))
-
-              Column() {
-              }
-              .width('50%')
-              .height('50%')
-              .backgroundColor($r('app.color.brand'))
-            }
-            .width(this.widthValue)
-            .height(this.heightValue)
           }
-
-          Blank()
-          Column() {
-
-            // tab 1
-            Column() {
-              CustomSelect({
-                name: 'alignContent',
-                selectItem: $alignContent,
-                itemsList: $alignContentList,
-                valuesList: $alignContentValueList
-              })
-            }
-            .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
-
-            // tab 2
-            Column() {
-              SliderCustom({ value: $widthValue, name: 'width', min: 10, max: 300 })
-              Divider()
-                .color($r('app.color.line_grey'))
-              SliderCustom({ value: $heightValue, name: 'height', min: 10, max: 300 })
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-          }
-          .padding({ left: 12, right: 12 })
+          .width('90%')
+          .height('100%')
           .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
 
+          Column() {
+          }
+          .width('50%')
+          .height('50%')
+          .backgroundColor($r('app.color.brand'))
         }
-        .height('100%')
-        .width('100%')
+        .width(this.widthValue)
+        .height(this.heightValue)
+      }
+
+      Blank()
+      // 组件配置区---------------------------------------------------------------------
+      Column() {
+        // 组件属性 tab
+        Column() {
+          CustomSelect({
+            name: 'alignContent',
+            selectItem: $alignContent,
+            itemsList: $alignContentList,
+            valuesList: $alignContentValueList
+          })
+        }
+        .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
+
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ value: $widthValue, name: 'width', min: 10, max: 300 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ value: $heightValue, name: 'height', min: 10, max: 300 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
 
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
-
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
     }
     .height('100%')
     .width('100%')

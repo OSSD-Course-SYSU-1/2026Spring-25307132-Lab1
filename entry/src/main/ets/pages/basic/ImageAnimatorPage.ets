@@ -77,9 +77,9 @@ struct ImageAnimatorPage {
   @State heightValue: number = 300
 
   build() {
-    Column(){
+    Column() {
       // 导航栏---------------------------------------------------------------------
-      Column(){
+      Column() {
         Title({ pageTitle: 'ImageAnimator 帧动画' })
         TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
       }
@@ -99,10 +99,10 @@ struct ImageAnimatorPage {
       }
 
       Blank()
+      // 组件配置区---------------------------------------------------------------------
       Column() {
-
         // 组件属性 tab
-        Column(){
+        Column() {
           CustomSelect({
             name: 'state',
             selectItem: $selectState,
@@ -145,6 +145,5 @@ struct ImageAnimatorPage {
     .backgroundColor($r('app.color.background_grey'))
 
   }
-
 }
 

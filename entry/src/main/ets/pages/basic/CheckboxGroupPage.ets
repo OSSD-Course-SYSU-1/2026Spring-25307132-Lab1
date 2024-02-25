@@ -36,11 +36,10 @@ struct CheckboxGroupPage {
   // width 通用宽度属性
   @State widthValue: number = 24
 
-
   build() {
-    Column(){
+    Column() {
       // 导航栏---------------------------------------------------------------------
-      Column(){
+      Column() {
         Title({ pageTitle: 'CheckBoxGroup 多选框组' })
         TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
       }
@@ -84,9 +83,9 @@ struct CheckboxGroupPage {
       .alignItems(HorizontalAlign.Start)
 
       Blank()
-
+      // 组件配置区---------------------------------------------------------------------
       Column() {
-        // 组件属性 tab-------------------------------
+        // 组件属性 tab
         Column() {
           CustomSelect({
             valuesList: $colorValueList,
@@ -96,8 +95,8 @@ struct CheckboxGroupPage {
           })
         }
         .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
-        // 通用属性 tab-------------------------------
-        Column(){
+        // 通用属性 tab
+        Column() {
           CustomSlider({ name: 'width', value: $widthValue, min: 12, max: 48 })
         }
         .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
@@ -114,8 +113,5 @@ struct CheckboxGroupPage {
     .backgroundColor($r('app.color.background_grey'))
 
   }
-
-
-
 }
 

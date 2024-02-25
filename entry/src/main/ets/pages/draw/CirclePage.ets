@@ -1,11 +1,11 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 15:57
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSlider from '../../component/controller/CustomSlider'
 import CustomSelect from '../../component/controller/CustomSelect'
 import CustomSwitch from '../../component/controller/CustomSwitch'
 import ValueObject from '../../bean/common/ValueObject'
@@ -15,10 +15,7 @@ import ValueObject from '../../bean/common/ValueObject'
 struct CirclePage {
   @State selectTab: number = 0
 
-  @State widthValue : number = 200
-  @State heightValue : number = 200
-
-  //fill
+  // fill 填充区域颜色
   @State fill: Color = Color.White
   @State fillList: Color[] = [
   Color.White,
@@ -39,11 +36,11 @@ struct CirclePage {
     { value: 'Grey' }
   ]
 
-  //fillOpacity
-  @State fillOpacity : number = 1
+  // fillOpacity 填充区域透明度
+  @State fillOpacity: number = 1
 
 
-  //stroke
+  // stroke 设置边框颜色，不设置时，默认没有边框
   @State stroke: Color = Color.White
   @State strokeList: Color[] = [
   Color.White,
@@ -64,96 +61,96 @@ struct CirclePage {
     { value: 'Grey' }
   ]
 
-  //strokeOpacity
-  @State strokeOpacity : number = 1
+  // strokeOpacity 边框透明度
+  @State strokeOpacity: number = 1
 
-  //strokeWidth
-  @State strokeWidth : number = 2
+  //strokeWidth 边框宽度
+  @State strokeWidth: number = 2
 
+  // 宽度通用属性
+  @State widthValue: number = 200
 
-
-  @Builder pageTitle() {
-    Column() {
-      Title({ pageTitle: 'Circle 圆形' })
-      TitleTab({ selectTab: $selectTab, interface: true, property: true, common: false })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
+  // 高度通用属性
+  @State heightValue: number = 200
 
   build() {
     Column() {
-      Navigation() {
+      // 导航栏---------------------------------------------------------------------
+      Column() {
+        Title({ pageTitle: 'Circle 圆形' })
+        TitleTab({ selectTab: $selectTab, interface: true, property: true, common: true })
+      }
+      // 组件预览区---------------------------------------------------------------------
+      Blank()
+      Column() {
+        Circle({ width: this.widthValue, height: this.heightValue })
+          .fill(this.fill)
+          .stroke(this.stroke)
+          .fillOpacity(this.fillOpacity)
+          .strokeOpacity(this.strokeOpacity)
+          .strokeWidth(this.strokeWidth)
+      }
+      Blank()
+      // 组件配置区---------------------------------------------------------------------
+      Column() {
+        // 接口参数 tab
         Column() {
-          Blank()
+          CustomSlider({ name: 'width', value: $widthValue, min: 100, max: 200 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'height', value: $heightValue, min: 100, max: 200 })
+        }
+        .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
 
-          Column() {
-            Circle({width:this.widthValue,height:this.heightValue})
-              .fill(this.fill)
-              .stroke(this.stroke)
-              .fillOpacity(this.fillOpacity)
-              .strokeOpacity(this.strokeOpacity)
-              .strokeWidth(this.strokeWidth)
-          }
-
-
-          Blank()
-          Column() {
-
-            // tab 0
-            Column() {
-              SliderCustom({name:'width',value:$widthValue,min:100,max:200})
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({name:'height',value:$heightValue,min:100,max:200})
-            }
-            .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
-
-            // tab 1
-            Column() {
-              CustomSelect({
-                name:'fill',
-                selectItem:$fill,
-                itemsList:$fillList,
-                valuesList:$fillValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({name:'fillOpacity',value:$fillOpacity,min:0,max:1,step:0.1})
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name:'stroke',
-                selectItem:$stroke,
-                itemsList:$strokeList,
-                valuesList:$strokeValueList
-              })
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({name:'strokeOpacity',value:$strokeOpacity,min:0,max:1,step:0.1})
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({name:'strokeWidth',value:$strokeWidth,min:1,max:10})
-
-            }
-            .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
-
-            // tab 2
-            Column() {
-
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-          }
-          .padding({ left: 12, right: 12 })
-          .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
+        // 组件属性tab
+        Column() {
+          CustomSelect({
+            name: 'fill',
+            selectItem: $fill,
+            itemsList: $fillList,
+            valuesList: $fillValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({
+            name: 'fillOpacity',
+            value: $fillOpacity,
+            min: 0,
+            max: 1,
+            step: 0.1
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'stroke',
+            selectItem: $stroke,
+            itemsList: $strokeList,
+            valuesList: $strokeValueList
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({
+            name: 'strokeOpacity',
+            value: $strokeOpacity,
+            min: 0,
+            max: 1,
+            step: 0.1
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'strokeWidth', value: $strokeWidth, min: 1, max: 10 })
 
         }
-        .height('100%')
-        .width('100%')
+        .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
+
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ name: 'width', value: $widthValue, min: 100, max: 200 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ name: 'height', value: $heightValue, min: 100, max: 200 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
 
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
 
     }
     .height('100%')

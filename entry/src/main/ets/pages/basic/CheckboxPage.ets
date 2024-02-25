@@ -35,11 +35,10 @@ struct CheckboxPage {
   // width 通用宽度属性
   @State widthValue: number = 24
 
-
   build() {
-    Column(){
+    Column() {
       // 导航栏---------------------------------------------------------------------
-      Column(){
+      Column() {
         Title({ pageTitle: 'CheckBox 多选框' })
         TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
       }
@@ -73,9 +72,9 @@ struct CheckboxPage {
       }
 
       Blank()
-
+      // 组件配置区---------------------------------------------------------------------
       Column() {
-        // 组件属性 tab-------------------------------
+        // 组件属性 tab
         Column() {
           CustomSelect({
             valuesList: $colorValueList,
@@ -86,7 +85,7 @@ struct CheckboxPage {
         }
         .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
 
-        // 通用属性 tab-------------------------------
+        // 通用属性 tab
         Column() {
           CustomSlider({ name: 'width', value: $widthValue, min: 12, max: 48 })
         }
@@ -104,6 +103,5 @@ struct CheckboxPage {
     .backgroundColor($r('app.color.background_grey'))
 
   }
-
 }
 

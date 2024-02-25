@@ -35,11 +35,10 @@ struct DataPanelPage {
   // height 高度通用属性
   @State heightValue: number = 300
 
-
   build() {
-    Column(){
+    Column() {
       // 导航栏---------------------------------------------------------------------
-      Column(){
+      Column() {
         Title({ pageTitle: 'DataPanel 数据面板' })
         TitleTab({ selectTab: $selectTab, interface: true, property: true, common: true })
       }
@@ -62,8 +61,9 @@ struct DataPanelPage {
       }
 
       Blank()
+      // 组件配置区---------------------------------------------------------------------
       Column() {
-        // 接口 tab-------------------------------
+        // 接口 tab
         Column() {
           CustomSlider({ value: $max, name: 'max', min: 50, max: 300 })
           Divider().color($r('app.color.line_grey'))
@@ -71,13 +71,13 @@ struct DataPanelPage {
         }
         .visibility(this.selectTab === 0 ? Visibility.Visible : Visibility.None)
 
-        // 组件属性 tab-------------------------------
+        // 组件属性 tab
         Column() {
           CustomSwitch({ name: 'closeEffect', isOn: $closeEffect })
         }
         .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
 
-        // 通用属性 tab-------------------------------
+        // 通用属性 tab
         Column() {
           CustomSlider({ value: $widthValue, name: 'width', min: 200, max: 350 })
           Divider().color($r('app.color.line_grey'))
@@ -103,6 +103,5 @@ struct DataPanelPage {
       this.panelData[index] = Math.floor(Math.random() * 18)
     }
   }
-
 }
 

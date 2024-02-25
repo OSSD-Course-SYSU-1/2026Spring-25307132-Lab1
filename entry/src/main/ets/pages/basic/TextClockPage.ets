@@ -1,11 +1,11 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 15:57
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSlider from '../../component/controller/CustomSlider'
 
 @Entry
 @Component
@@ -14,80 +14,63 @@ struct TextClockPage {
   @State accumulateTime: number = 0
   controller: TextClockController = new TextClockController()
 
-  //width
+  // width 通用宽度属性
   @State widthValue: number = 300
 
-  //height
+  // height 通用高度属性
   @State heightValue: number = 300
 
-  //fontSize
+  // fontSize 字体大小
   @State fontSize: number = 32
 
-  @Builder pageTitle() {
-    Column() {
-      Title({ pageTitle: 'TextClock 系统时间' })
-      TitleTab({ selectTab: $selectTab, interface: false, property: false, common: true })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
-
   build() {
+    // 导航栏---------------------------------------------------------------------
     Column() {
-      Navigation() {
-        Column() {
-          Blank()
-          Column() {
-            Text(`${this.accumulateTime}`)
-              .fontColor($r('app.color.font_light'))
-              .margin({ bottom: 15 })
-            TextClock({ controller: this.controller })
-              .format('hms')
-              .fontSize(this.fontSize)
-              .onDateChange((value: number) => {
-                this.accumulateTime = value
-              })
-            Button('start')
-              .onClick(() => {
-                this.controller.start()
-              })
-              .backgroundColor($r('app.color.brand'))
-              .height(32)
-              .margin(30)
-
-            Button('stop')
-              .onClick(() => {
-                this.controller.stop()
-              })
-              .backgroundColor($r('app.color.brand'))
-              .height(32)
-
-          }
-
-          Blank()
-          Column() {
-
-            // tab 2
-            Column() {
-              SliderCustom({ name: 'fontSize', value: $fontSize, min: 14, max: 80 })
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-          }
-          .padding({ left: 12, right: 12 })
-          .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
-
-        }
-        .height('100%')
-        .width('100%')
-
+      Column() {
+        Title({ pageTitle: 'TextClock 系统时间' })
+        TitleTab({ selectTab: $selectTab, interface: false, property: false, common: true })
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
+      // 组件预览区---------------------------------------------------------------------
+      Blank()
+      Column() {
+        Text(`${this.accumulateTime}`)
+          .fontColor($r('app.color.font_light'))
+          .margin({ bottom: 15 })
+        TextClock({ controller: this.controller })
+          .format('hms')
+          .fontSize(this.fontSize)
+          .onDateChange((value: number) => {
+            this.accumulateTime = value
+          })
+        Button('start')
+          .onClick(() => {
+            this.controller.start()
+          })
+          .backgroundColor($r('app.color.brand'))
+          .height(32)
+          .margin(30)
+
+        Button('stop')
+          .onClick(() => {
+            this.controller.stop()
+          })
+          .backgroundColor($r('app.color.brand'))
+          .height(32)
+      }
+
+      Blank()
+      // 组件配置区---------------------------------------------------------------------
+      Column() {
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ name: 'fontSize', value: $fontSize, min: 14, max: 80 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
+      }
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
 
     }
     .height('100%')

@@ -1,11 +1,11 @@
 /*
  * @author 鼓捣JIA
- * @date 2024/2/23 12:47
+ * @date 2024/2/25 12:00
  */
 
 import TitleTab from '../../component/title/TitleTab'
 import Title from '../../component/title/Title'
-import SliderCustom from '../../component/controller/CustomSlider'
+import CustomSlider from '../../component/controller/CustomSlider'
 import CustomSelect from '../../component/controller/CustomSelect'
 import ValueObject from '../../bean/common/ValueObject'
 
@@ -14,10 +14,10 @@ import ValueObject from '../../bean/common/ValueObject'
 struct QRCodePage {
   @State selectTab: number = 1
 
-  //value
-  @State value : string = '二维码原始数据字符串'
+  // value 二维码内容字符串
+  @State value: string = '二维码原始数据字符串'
 
-  //color
+  // color 二维码颜色
   @State selectColor: Color = Color.Black
   @State colorList: Color[] = [
   Color.Black,
@@ -36,7 +36,7 @@ struct QRCodePage {
     { value: 'Grey' }
   ]
 
-  //backgroundColor
+  // backgroundColor 二维码背景颜色
   @State selectBackgroundColor: Color = Color.White
   @State backgroundColorList: Color[] = [
   Color.White,
@@ -57,80 +57,63 @@ struct QRCodePage {
     { value: 'Orange' }
   ]
 
-  //width
+  // width 通用宽度属性
   @State widthValue: number = 200
 
-  //height
+  // height 通用高度属性
   @State heightValue: number = 200
-
-  @Builder pageTitle() {
-    Column() {
-      Title({ pageTitle: 'QRCode 二维码' })
-      TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
-    }
-    .width('100%')
-    .backgroundColor($r('app.color.start_window_background'))
-  }
 
   build() {
     Column() {
-      Navigation() {
+      // 导航栏---------------------------------------------------------------------
+      Column() {
+        Title({ pageTitle: 'QRCode 二维码' })
+        TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true })
+      }
+      // 组件预览区---------------------------------------------------------------------
+      Blank()
+      Column() {
+        QRCode(this.value)
+          .width(this.widthValue)
+          .height(this.heightValue)
+          .color(this.selectColor)
+          .backgroundColor(this.selectBackgroundColor)
+      }
+
+      Blank()
+      // 组件配置区---------------------------------------------------------------------
+      Column() {
+        // 组件属性 tab
         Column() {
-          Blank()
-          Column() {
-            QRCode(this.value)
-              .width(this.widthValue)
-              .height(this.heightValue)
-              .color(this.selectColor)
-              .backgroundColor(this.selectBackgroundColor)
-          }
-
-          Blank()
-
-          Column() {
-
-            //tab 1
-            Column() {
-              CustomSelect({
-                name: 'color',
-                valuesList: $colorValueList,
-                itemsList: $colorList,
-                selectItem: $selectColor
-              })
-              Divider().color($r('app.color.line_grey'))
-              CustomSelect({
-                name:'backgroundColor',
-                valuesList:$backgroundColorValueList,
-                itemsList:$backgroundColorList,
-                selectItem:$selectBackgroundColor
-              })
-            }
-            .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
-
-            //tab 2
-            Column() {
-              SliderCustom({ value: $widthValue, name: 'width', min: 100, max: 350 })
-              Divider().color($r('app.color.line_grey'))
-              SliderCustom({ value: $heightValue, name: 'height', min: 100, max: 350 })
-            }
-            .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
-
-
-          }
-          .padding({ left: 12, right: 12 })
-          .backgroundColor($r('app.color.start_window_background'))
-          .margin({ left: 20, right: 20, top: 16, bottom: 16 })
-          .borderRadius(16)
-
+          CustomSelect({
+            name: 'color',
+            valuesList: $colorValueList,
+            itemsList: $colorList,
+            selectItem: $selectColor
+          })
+          Divider().color($r('app.color.line_grey'))
+          CustomSelect({
+            name: 'backgroundColor',
+            valuesList: $backgroundColorValueList,
+            itemsList: $backgroundColorList,
+            selectItem: $selectBackgroundColor
+          })
         }
-        .height('100%')
-        .width('100%')
+        .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
+
+        // 通用属性 tab
+        Column() {
+          CustomSlider({ value: $widthValue, name: 'width', min: 100, max: 350 })
+          Divider().color($r('app.color.line_grey'))
+          CustomSlider({ value: $heightValue, name: 'height', min: 100, max: 350 })
+        }
+        .visibility(this.selectTab === 2 ? Visibility.Visible : Visibility.None)
 
       }
-      .height('100%')
-      .width('100%')
-      .title(this.pageTitle())
-      .hideBackButton(false)
+      .padding({ left: 12, right: 12 })
+      .backgroundColor($r('app.color.start_window_background'))
+      .margin({ left: 20, right: 20, top: 16, bottom: 16 })
+      .borderRadius(16)
 
     }
     .height('100%')

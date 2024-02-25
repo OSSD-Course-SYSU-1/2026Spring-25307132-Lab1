@@ -13,15 +13,14 @@ import ValueObject from '../../bean/common/ValueObject'
 @Entry
 @Component
 struct ButtonPage {
-
   @State selectTab: number = 1
 
   //type Button 样式
   @State type: ButtonType = ButtonType.Capsule
   @State typeArr: ButtonType[] = [
   ButtonType.Capsule, // 胶囊型按钮（圆角默认为高度的一半）
-  ButtonType.Circle,  // 圆形按钮
-  ButtonType.Normal   // 普通按钮（默认不带圆角的矩形）
+  ButtonType.Circle, // 圆形按钮
+  ButtonType.Normal // 普通按钮（默认不带圆角的矩形）
   ]
   @State typeValueArr: Array<ValueObject> = [
     { value: 'Capsule' },
@@ -39,13 +38,12 @@ struct ButtonPage {
   //fontSize 字体大小
   @State sizeValue: number = 14
 
-
   build() {
-    Column(){
+    Column() {
       // 导航栏---------------------------------------------------------------------
-      Column(){
-        Title({pageTitle:'Button 按钮'})
-        TitleTab({selectTab:$selectTab, interface:false, property:true, common:true
+      Column() {
+        Title({ pageTitle: 'Button 按钮' })
+        TitleTab({ selectTab: $selectTab, interface: false, property: true, common: true
         })
       }
 
@@ -63,9 +61,9 @@ struct ButtonPage {
 
       Blank()
 
-      // 操作面版---------------------------------------------------------------------
+      // 组件配置区---------------------------------------------------------------------
       Column() {
-        //组件属性 tab-------------------------------
+        //组件属性 tab
         Column() {
           CustomSelect({ name: 'type', valuesList: $typeValueArr, itemsList: $typeArr, selectItem: $type })
           Divider().color($r('app.color.line_grey'))
@@ -73,7 +71,7 @@ struct ButtonPage {
         }
         .visibility(this.selectTab === 1 ? Visibility.Visible : Visibility.None)
 
-        //通用通用 tab-------------------------------
+        //通用通用 tab
         Column() {
           CustomSlider({ name: 'width', value: $widthValue, min: 50, max: 180 })
           Divider().color($r('app.color.line_grey'))
@@ -94,6 +92,5 @@ struct ButtonPage {
     .backgroundColor($r('app.color.background_grey'))
 
   }
-
 }
 
