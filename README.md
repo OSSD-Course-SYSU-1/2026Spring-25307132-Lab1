@@ -51,12 +51,12 @@
 
 随着鸿蒙系统的日益普及，开发一款高效、实用的待办清单APP变得至关重要。本项目将详细介绍《待办清单2.0》鸿蒙APP的开发过程，从需求分析、UI设计、业务逻辑到本地存储等方面进行阐述，旨在帮助开发者更好地理解和应用鸿蒙系统的开发框架。
 
-# 项目源码
+# 博客地址
 
-https://gitee.com/bananana-ice/harmonyos-todolist.git
+[#星计划# 『江鸟中原』鸿蒙——待办清单2.0-鸿蒙开发者社区-51CTO.COM](https://ost.51cto.com/posts/28238)
 
 #  捐助
 
 ToDoList是一个免费开源的项目，它目前所有功能都不依赖于网络。它的开发也需要投入大量精力， 如果您愿意赞助该项目或为我买一杯咖啡，那将会是对本项目最好的支持！
 
-
+![PixPin_20240320_145725.png](https://dl-harmonyos.51cto.com/images/202403/52dddce88f78d5a76e280925896e318246b7c8.png?x-oss-process=image/resize,w_200,h_200)![PixPin_20240320_145549.png](https://dl-harmonyos.51cto.com/images/202403/75e5ebb93bc57655e2761446d7dc3d6d77feac.png?x-oss-process=image/resize,w_200,h_200)
