@@ -9,11 +9,13 @@
 ## 软件要求
 
 • [DevEco Studio](https://developer.harmonyos.com/cn/develop/deveco-studio#download)版本：DevEco Studio 3.1 Release。
+
 • [HarmonyOS SDK](https://developer.harmonyos.com/cn/develop/harmonyos-sdk)版本：API version 9。
 
 ## 硬件要求
 
 • 设备类型：华为手机或运行在DevEco Studio上的华为手机设备模拟器。
+
 • HarmonyOS系统：3.1.0 Developer Release。
 
 ## 环境搭建
@@ -58,5 +60,7 @@ https://gitee.com/bananana-ice/harmonyos-todolist.git
 #  捐助
 
 ToDoList是一个免费开源的项目，它目前所有功能都不依赖于网络。它的开发也需要投入大量精力， 如果您愿意赞助该项目或为我买一杯咖啡，那将会是对本项目最好的支持！
+![输入图片说明](PixPin_2024-03-20_14-57-25.png)
+![输入图片说明](PixPin_2024-03-20_14-55-49.png)
 
 
