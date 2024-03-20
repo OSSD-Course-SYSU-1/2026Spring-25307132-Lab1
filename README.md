@@ -28,12 +28,12 @@
 
 # 项目结构
 
-<img src="https://dl-harmonyos.51cto.com/images/202312/27b0d2464808b7b9f8d541c4805ce93ef36eb2.png?x-oss-process=image/resize,w_754,h_1203" alt="PixPin_20231226_104900.png" style="zoom:50%;" />
+<img src="https://dl-harmonyos.51cto.com/images/202312/27b0d2464808b7b9f8d541c4805ce93ef36eb2.png?x-oss-process=image/resize,w_754,h_1203" alt="PixPin_20231226_104900.png" style="zoom: 25%;" />
 
 # 项目展示
 
 《待办清单》APP展示
-<img src="https://dl-harmonyos.51cto.com/images/202312/94c1a7670a457b2cbc84038b43bfc6b0c3d4bd.gif" alt="PixPin_20231226_143409.gif" style="zoom: 50%;" />
+<img src="https://dl-harmonyos.51cto.com/images/202312/94c1a7670a457b2cbc84038b43bfc6b0c3d4bd.gif" alt="PixPin_20231226_143409.gif" style="zoom: 33%;" />
 
 # 项目截图
 
@@ -59,6 +59,4 @@ https://gitee.com/bananana-ice/harmonyos-todolist.git
 
 ToDoList是一个免费开源的项目，它目前所有功能都不依赖于网络。它的开发也需要投入大量精力， 如果您愿意赞助该项目或为我买一杯咖啡，那将会是对本项目最好的支持！
 
-<img src="C:\Users\Liu\Desktop\PixPin_2024-03-20_14-57-25.png" alt="PixPin_2024-03-20_14-57-25" style="zoom: 25%;" />
 
-<img src="C:\Users\Liu\Desktop\PixPin_2024-03-20_14-55-49.png" alt="PixPin_2024-03-20_14-55-49" style="zoom:20%;" />
