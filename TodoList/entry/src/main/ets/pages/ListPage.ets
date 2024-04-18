@@ -50,59 +50,59 @@ export struct ListPage {
 
   }
 
-//获取任务列表
-getTaskList(): Array<TaskModel> {
-  // 如果任务类型为all，则返回任务列表
-  if (this.taskType == 'all') {
-    return this.taskList
-    // 如果任务类型为todo，则返回未完成的任务列表
-  } else if (this.taskType == 'todo') {
-    return this.taskList.filter((item) => {
-      // 如果任务未完成，则返回true
-      if (!item.isCompleted) {
-        return true
-      }
-    })
-    // 如果任务类型为finish，则返回已完成的任务列表
-  } else if (this.taskType == 'finish') {
-    return this.taskList.filter((item) => {
-      // 如果任务已完成，则返回true
-      if (item.isCompleted) {
-        return true
+  //获取任务列表
+  getTaskList(): Array<TaskModel> {
+    // 如果任务类型为all，则返回任务列表
+    if (this.taskType == 'all') {
+      return this.taskList
+      // 如果任务类型为todo，则返回未完成的任务列表
+    } else if (this.taskType == 'todo') {
+      return this.taskList.filter((item) => {
+        // 如果任务未完成，则返回true
+        if (!item.isCompleted) {
+          return true
+        }
+      })
+      // 如果任务类型为finish，则返回已完成的任务列表
+    } else if (this.taskType == 'finish') {
+      return this.taskList.filter((item) => {
+        // 如果任务已完成，则返回true
+        if (item.isCompleted) {
+          return true
+        }
+      })
+    }
+  }
+
+  //删除弹窗提示函数
+  deleteTask(taskId: number) {
+    // 弹出提示框
+    AlertDialog.show({
+      title: $r('app.string.delete'),
+      message: $r('app.string.sure_delete'),
+      autoCancel: true,
+      alignment: DialogAlignment.Bottom,
+      // 偏移量
+      offset: { dx: 0, dy: -20 },
+      // 主要按钮
+      primaryButton: {
+        value: $r('app.string.no'),
+        action: () => {
+        }
+      },
+      // 次要按钮
+      secondaryButton: {
+        value: $r('app.string.yes'),
+        action: () => {
+          // 根据任务id获取任务索引
+          let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, taskId)
+          // 从任务列表中删除任务
+          this.taskList.splice(taskIndex, 1)
+          this.handleTaskChange()
+        }
       }
     })
   }
-}
-
-//删除弹窗提示函数
-deleteTask(taskId: number) {
-  // 弹出提示框
-  AlertDialog.show({
-    title: $r('app.string.delete'),
-    message: $r('app.string.sure_delete'),
-    autoCancel: true,
-    alignment: DialogAlignment.Bottom,
-    // 偏移量
-    offset: { dx: 0, dy: -20 },
-    // 主要按钮
-    primaryButton: {
-      value: $r('app.string.no'),
-      action: () => {
-      }
-    },
-    // 次要按钮
-    secondaryButton: {
-      value: $r('app.string.yes'),
-      action: () => {
-        // 根据任务id获取任务索引
-        let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, taskId)
-        // 从任务列表中删除任务
-        this.taskList.splice(taskIndex, 1)
-        this.handleTaskChange()
-      }
-    }
-  })
-}
 
   @Builder
   deleteButton(taskId: number) {
@@ -172,33 +172,33 @@ deleteTask(taskId: number) {
       .width('100%')
       .justifyContent(FlexAlign.SpaceAround)
 
-// 任务进度卡片
-Row() {
-  Text('任务进度:')
-    .fontSize(24)
-    .fontWeight(FontWeight.Bold)
+      // 任务进度卡片
+      Row() {
+        Text('任务进度:')
+          .fontSize(24)
+          .fontWeight(FontWeight.Bold)
 
-  Stack() {
-    Progress({
-      value: this.finishTask,
-      total: this.totalTask,
-      type: ProgressType.Ring
-    })
-      .width(70)
+        Stack() {
+          Progress({
+            value: this.finishTask,
+            total: this.totalTask,
+            type: ProgressType.Ring
+          })
+            .width(70)
 
-    Row() {
-      Text(this.finishTask.toString())
-        .fontSize(18)
-        .fontColor($r('app.color.button_background'))
-      Text('/ ' + this.totalTask.toString())
-        .fontSize(18)
-    }
-  }
+          Row() {
+            Text(this.finishTask.toString())
+              .fontSize(18)
+              .fontColor($r('app.color.button_background'))
+            Text('/ ' + this.totalTask.toString())
+              .fontSize(18)
+          }
+        }
 
-}
-.card()
-.margin({ top: 10 })
-.justifyContent(FlexAlign.SpaceEvenly)
+      }
+      .card()
+      .margin({ top: 10 })
+      .justifyContent(FlexAlign.SpaceEvenly)
 
       // 分割线
       Text()

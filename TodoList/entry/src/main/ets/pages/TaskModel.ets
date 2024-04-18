@@ -4,7 +4,7 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:36
- * @Description:  任务类
+ * @Description: 任务类
  **/
 export class TaskModel {
   // 任务id
