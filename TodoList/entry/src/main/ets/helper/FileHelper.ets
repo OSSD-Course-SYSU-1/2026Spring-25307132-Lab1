@@ -35,6 +35,7 @@ export class FileHelper {
       console.log(`write file error ${e}`);
     }
   }
+
   // 读取Json数据
   static readJsonData(fileName: string): any {
     // 获取应用文件路径
