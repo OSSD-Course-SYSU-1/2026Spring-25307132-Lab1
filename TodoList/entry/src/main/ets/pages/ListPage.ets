@@ -15,7 +15,6 @@ import { TaskModel } from './TaskModel'
 function card() {
   .width('95%')
   .padding(20)
-  .backgroundColor(Color.White)
   .borderRadius(15)
   .shadow({ radius: 6, color: '#1F000000', offsetX: 2, offsetY: 4 })
 }
@@ -198,6 +197,7 @@ export struct ListPage {
 
       }
       .card()
+      .backgroundColor(Color.White)
       .margin({ top: 10 })
       .justifyContent(FlexAlign.SpaceEvenly)
 
@@ -242,6 +242,7 @@ export struct ListPage {
                         let newTask = new TaskModel(
                           item.taskId,
                           oldTask.taskContent,
+                          oldTask.taskColor,
                           value
                         )
                         // 将新的任务模型替换任务列表中对应任务id的任务
@@ -254,6 +255,7 @@ export struct ListPage {
                       })
                   }
                   .card()
+                  .backgroundColor(item.taskColor)
                   .justifyContent(FlexAlign.SpaceBetween)
                 }
                 .swipeAction({ end: this.deleteButton(item.taskId) })
@@ -288,7 +290,7 @@ export struct ListPage {
           })
         }
         .width('100%')
-        .margin({ top : 130})
+        .margin({ top: 130 })
         .alignItems(HorizontalAlign.End)
 
       }

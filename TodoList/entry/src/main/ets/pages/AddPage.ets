@@ -18,6 +18,8 @@ export struct AddPage {
   @Link displayAddPage: boolean
   // 用户输入的任务内容
   @State taskContent: string = ''
+  // 任务颜色
+  @State taskColor: string = '#FFFFFF'
   // 任务列表
   @Link taskList: Array<TaskModel>
   //总任务数量
@@ -57,6 +59,80 @@ export struct AddPage {
         .onChange((value) => {
           this.taskContent = value;
         })
+
+      // 任务颜色
+      Row({ space: 10 }) {
+        Text('重要程度：')
+
+        // 红色
+        Column() {
+          Radio({ value: 'Red', group: 'taskColor' })
+            .radioStyle({
+              checkedBackgroundColor: Color.Red,
+              indicatorColor: Color.Transparent,
+            })
+            .onChange((isSelect) => {
+              if (isSelect) {
+                this.taskColor = Color.Red.toString()
+              }
+            })
+            .checked(this.taskColor == Color.Red.toString() ? true : false)
+          Text('Rad')
+        }
+
+        // 橙色
+        Column() {
+          Radio({ value: 'Orange', group: 'taskColor' })
+            .radioStyle({
+              checkedBackgroundColor: Color.Orange,
+              indicatorColor: Color.Transparent,
+            })
+            .onChange((isSelect) => {
+              if (isSelect) {
+                this.taskColor = Color.Orange.toString()
+              }
+            })
+            .checked(this.taskColor == Color.Orange.toString() ? true : false)
+          Text('Orange')
+
+        }
+
+        // 黄色
+        Column() {
+          Radio({ value: 'Yellow', group: 'taskColor' })
+            .radioStyle({
+              checkedBackgroundColor: Color.Yellow,
+              indicatorColor: Color.Transparent,
+
+            })
+            .onChange((isSelect) => {
+              if (isSelect) {
+                this.taskColor = Color.Yellow.toString()
+              }
+            })
+            .checked(this.taskColor == Color.Yellow.toString() ? true : false)
+          Text('Yellow')
+
+        }
+
+        // 绿色
+        Column() {
+          Radio({ value: 'Green', group: 'taskColor' })
+            .radioStyle({
+              checkedBackgroundColor: Color.Green,
+              indicatorColor: Color.Transparent,
+
+            })
+            .onChange((isSelect) => {
+              if (isSelect) {
+                this.taskColor = Color.Green.toString()
+              }
+            })
+            .checked(this.taskColor == Color.Green.toString() ? true : false)
+          Text('Green')
+        }
+      }
+
       //提交按钮
       Button({
         stateEffect: true,
@@ -92,6 +168,8 @@ export struct AddPage {
             currentTime,
             // 任务内容为输入框内容
             this.taskContent,
+            // 任务颜色
+            this.taskColor,
             // 任务状态初始化为未完成
             false
           )
