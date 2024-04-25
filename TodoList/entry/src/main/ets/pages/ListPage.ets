@@ -52,16 +52,13 @@ export struct ListPage {
 
   //获取任务列表
   getTaskList(): Array<TaskModel> {
-    // 如果任务类型为all，则返回任务列表
-    if (this.taskType == 'all') {
-      return this.taskList
-      // 如果任务类型为todo，则返回未完成的任务列表
-    } else if (this.taskType == 'todo') {
+    if (this.taskType == 'todo') {
       return this.taskList.filter((item) => {
         // 如果任务未完成，则返回true
         if (!item.isCompleted) {
           return true
         }
+        return false
       })
       // 如果任务类型为finish，则返回已完成的任务列表
     } else if (this.taskType == 'finish') {
@@ -70,8 +67,12 @@ export struct ListPage {
         if (item.isCompleted) {
           return true
         }
+        return false;
       })
     }
+    // 如果任务类型为all，则返回任务列表
+    return this.taskList
+    // 如果任务类型为todo，则返回未完成的任务列表
   }
 
   //删除弹窗提示函数
@@ -174,7 +175,7 @@ export struct ListPage {
 
       // 任务进度卡片
       Row() {
-        Text('任务进度:')
+        Text($r('app.string.task_progress' + ':'))
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
 
@@ -236,11 +237,12 @@ export struct ListPage {
                       // 获取任务列表中对应任务id的任务
                       let oldTask = this.taskList[taskIndex]
                       // 创建新的任务模型
-                      let newTask = new TaskModel({
-                        taskId: item.taskId,
-                        taskContent: oldTask.taskContent,
-                        isCompleted: value
-                      })
+                      let newTask = new TaskModel(
+                        item.taskId,
+                        // @ts-ignore
+                        oldTask.taskContent,
+                        value
+                      )
                       // 将新的任务模型替换任务列表中对应任务id的任务
                       this.taskList[taskIndex] = newTask
 
@@ -253,7 +255,6 @@ export struct ListPage {
                 .card()
                 .justifyContent(FlexAlign.SpaceBetween)
               }
-              // @ts-ignore
               .swipeAction({ end: this.deleteButton(item.taskId) })
             }
           )

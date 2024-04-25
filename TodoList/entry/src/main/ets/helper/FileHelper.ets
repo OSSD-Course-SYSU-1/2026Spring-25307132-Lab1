@@ -9,12 +9,13 @@
 
 import fs from '@ohos.file.fs'
 import common from '@ohos.app.ability.common'
+import { TaskModel } from '../pages/TaskModel'
 
 export class FileHelper {
   // 保存Json数据
-  static saveJsonData(jsonObj: any, fileName: string) {
+  static saveJsonData(jsonObj: Array<TaskModel>, fileName: string) {
     // 获取应用文件路径
-    let context = getContext(this) as common.UIAbilityContext
+    let context = getContext() as common.UIAbilityContext
     let filesDir = context.filesDir // 获取应用的文件夹路径
     let filePath = `${filesDir}/${fileName}` // 将文件名与文件夹路径连接起来，得到完整的文件路径
     // 新建并打开文件
@@ -37,15 +38,16 @@ export class FileHelper {
   }
 
   // 读取Json数据
-  static readJsonData(fileName: string): any {
+  static readJsonData(fileName: string):string {
     // 获取应用文件路径
-    let context = getContext(this) as common.UIAbilityContext
+    let context = getContext() as common.UIAbilityContext
     let filesDir = context.filesDir // 获取应用的文件夹路径
     let filePath = `${filesDir}/${fileName}` // 将文件名与文件夹路径连接起来，得到完整的文件路径
-    var userStr = ""
+    let userStr = ""
     try {
       // 从文件路径中读取内容并将其存储在userStr变量中
       userStr = fs.readTextSync(filePath)
+
     } catch (e) {
       console.log(`read file error ${e}`);
     }
@@ -53,7 +55,7 @@ export class FileHelper {
       console.log(userStr); // 输出userStr
       return JSON.parse(userStr); // 将userStr解析为JSON对象并返回
     }
-    return {}
+    return "[]";
   }
 }
 

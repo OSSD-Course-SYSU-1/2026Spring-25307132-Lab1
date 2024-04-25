@@ -14,7 +14,7 @@ export class TaskModel {
   // 任务是否完成
   isCompleted: boolean = false
 
-  constructor({ taskId:taskId, taskContent:taskContent, isCompleted:isCompleted}) {
+  constructor(taskId: number, taskContent: string, isCompleted: boolean) {
     this.taskId = taskId
     this.taskContent = taskContent
     this.isCompleted = isCompleted

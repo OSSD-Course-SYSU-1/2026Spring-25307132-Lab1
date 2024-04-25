@@ -10,7 +10,7 @@
     },
     {
       "name": "EntryAbility_label",
-      "value": "TodoList0.2"
+      "value": "TodoList"
     },
     {
       "name": "Add_task",
@@ -59,6 +59,10 @@
     {
       "name": "submit",
       "value": "Submit"
+    },
+    {
+      "name": "task_progress",
+      "value": "Task Progress"
     }
   ]
 }

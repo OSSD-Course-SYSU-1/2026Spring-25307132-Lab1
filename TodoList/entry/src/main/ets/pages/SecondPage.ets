@@ -13,7 +13,7 @@ import { TaskModel } from './TaskModel'
 
 @Entry
 @Component
-export struct SecondPage {
+struct SecondPage {
   // 是否显示添加页面
   @State displayAddPage: boolean = false
   // 任务列表

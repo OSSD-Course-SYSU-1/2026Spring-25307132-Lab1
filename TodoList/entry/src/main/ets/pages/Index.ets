@@ -12,7 +12,7 @@ import Prompt from '@system.prompt'
 
 @Entry
 @Component
-export struct Index {
+struct Index {
   @State message: string = '待办清单，让生活简单些~'
   @State isVisibility: boolean = false;
 
@@ -53,12 +53,12 @@ export struct Index {
           LoadingProgress()
             .width(50)
             .height(50)
-            .margin({top: 50})
+            .margin({ top: 50 })
         } else {
           Text()
             .width(50)
             .height(50)
-            .margin({top: 50})
+            .margin({ top: 50 })
         }
 
       }

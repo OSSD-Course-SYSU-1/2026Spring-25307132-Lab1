@@ -19,7 +19,7 @@ export struct AddPage {
   // 用户输入的任务内容
   @State taskContent: string = ''
   // 任务列表
-  @Link taskList: [TaskModel]
+  @Link taskList: Array<TaskModel>
   //总任务数量
   @Link totalTask: number
   //已完成任务数量
@@ -86,14 +86,15 @@ export struct AddPage {
         // 获取当前时间
         systemDateTime.getCurrentTime(true).then((currentTime) => {
           // 创建一个新的任务模型
-          let task = new TaskModel({
+          let task = new TaskModel(
             // 任务ID为当前时间
-            taskId: currentTime,
+            currentTime,
             // 任务内容为输入框内容
-            taskContent: this.taskContent,
+            // @ts-ignore
+            this.taskContent,
             // 任务状态初始化为未完成
-            isCompleted: false
-          })
+            false
+          )
           // 将新任务添加到任务列表中
           this.taskList.push(task)
           // 更新任务总数量
