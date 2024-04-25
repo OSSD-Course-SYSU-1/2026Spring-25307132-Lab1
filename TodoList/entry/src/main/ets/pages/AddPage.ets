@@ -42,7 +42,7 @@ export struct AddPage {
 
         // 标题
         Text($r('app.string.Add_task'))
-          .fontSize(20)
+          .fontSize(23)
           .fontWeight(FontWeight.Bold)
       }
 
@@ -51,6 +51,7 @@ export struct AddPage {
         .backgroundColor(Color.White)
         .width(315)
         .height(201)
+        .fontSize(20)
         .borderRadius(9)
         .borderColor(Color.Gray)
         .onChange((value) => {
@@ -90,7 +91,6 @@ export struct AddPage {
             // 任务ID为当前时间
             currentTime,
             // 任务内容为输入框内容
-            // @ts-ignore
             this.taskContent,
             // 任务状态初始化为未完成
             false

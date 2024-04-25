@@ -7,8 +7,8 @@
  * @Description: 入场动画
  **/
 import router from '@ohos.router'
-import { when } from '@ohos/hypium'
 import Prompt from '@system.prompt'
+import { promptAction } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -35,9 +35,11 @@ struct Index {
           .height(60)
           .onClick(() => {
             this.isVisibility = true
-            Prompt.showToast({
-              // @ts-ignore
-              message: $r('app.string.welcome')
+            // Prompt.showToast({
+            //   message: $r('app.string.welcome')
+            // })
+            promptAction.showToast({
+              message: $r('app.string.welcome'),
             })
             // 延时跳转页面
             setTimeout(() => {

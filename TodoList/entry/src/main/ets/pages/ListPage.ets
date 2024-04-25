@@ -128,7 +128,7 @@ export struct ListPage {
     Column({ space: 10 }) {
       //标题
       Text($r('app.string.my_task'))
-        .fontSize(20)
+        .fontSize(23)
         .fontWeight(FontWeight.Bold)
 
       //三个按钮可选项
@@ -207,87 +207,91 @@ export struct ListPage {
         .height(1.5)
         .backgroundColor($r('app.color.Line_Between'))
 
-      //显示任务(可滑动)
-      Column({ space: 10 }) {
-        List({ space: 10 }) {
-          ForEach(
-            this.getTaskList(),
-            (item: TaskModel, index) => {
-              ListItem() {
-                Row() {
-                  //完成待办后的样式
-                  Text(item.taskContent)// 设置左边距
-                    .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
-                    .decoration({
-                      type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
-                    })// 设置宽度
-                    .width('70%')// 设置行数
-                    .maxLines(1)// 设置文本溢出时的样式
-                    .textOverflow({ overflow: TextOverflow.Ellipsis })
+      Stack() {
+        //显示任务
+        Column({ space: 10 }) {
+          List({ space: 10 }) {
+            ForEach(
+              this.getTaskList(),
+              (item: TaskModel, index) => {
+                ListItem() {
+                  Row() {
+                    //完成待办后的样式
+                    Text(item.taskContent)// 设置左边距
+                      .fontSize(20)// 设置字体大小
+                      .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
+                      .decoration({
+                        type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
+                      })// 设置宽度
+                      .width('70%')// 设置行数
+                      .maxLines(1)// 设置文本溢出时的样式
+                      .textOverflow({ overflow: TextOverflow.Ellipsis })
 
-                  // 添加一个空行
-                  Blank()
+                    // 添加一个空行
+                    Blank()
 
-                  // 创建复选框
-                  Checkbox()// 设置复选框的值
-                    .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
-                    .onChange((value) => {
-                      // 获取任务id在任务列表中的索引
-                      let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
-                      // 获取任务列表中对应任务id的任务
-                      let oldTask = this.taskList[taskIndex]
-                      // 创建新的任务模型
-                      let newTask = new TaskModel(
-                        item.taskId,
-                        // @ts-ignore
-                        oldTask.taskContent,
-                        value
-                      )
-                      // 将新的任务模型替换任务列表中对应任务id的任务
-                      this.taskList[taskIndex] = newTask
+                    // 创建复选框
+                    Checkbox()// 设置复选框的值
+                      .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
+                      .onChange((value) => {
+                        // 获取任务id在任务列表中的索引
+                        let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
+                        // 获取任务列表中对应任务id的任务
+                        let oldTask = this.taskList[taskIndex]
+                        // 创建新的任务模型
+                        let newTask = new TaskModel(
+                          item.taskId,
+                          oldTask.taskContent,
+                          value
+                        )
+                        // 将新的任务模型替换任务列表中对应任务id的任务
+                        this.taskList[taskIndex] = newTask
 
-                      // 更新任务状态
-                      item.isCompleted = value
-                      // 更新任务数量
-                      this.handleTaskChange()
-                    })
+                        // 更新任务状态
+                        item.isCompleted = value
+                        // 更新任务数量
+                        this.handleTaskChange()
+                      })
+                  }
+                  .card()
+                  .justifyContent(FlexAlign.SpaceBetween)
                 }
-                .card()
-                .justifyContent(FlexAlign.SpaceBetween)
+                .swipeAction({ end: this.deleteButton(item.taskId) })
               }
-              .swipeAction({ end: this.deleteButton(item.taskId) })
-            }
-          )
+            )
+          }
+          .width('100%')
+          .height('70%')
+          .alignListItem(ListItemAlign.Center)
+        }
+        .margin({ top: 5, bottom: 5 })
+
+        //新增任务按钮
+        Column() {
+          Button({
+            // 设置按钮类型
+            type: ButtonType.Circle,
+            // 设置按钮状态
+            stateEffect: true
+          }) {
+            Text('+')
+              .fontSize(50)
+              .fontColor(Color.White)
+          }
+          .width(60)
+          .height(60)
+          .borderColor($r('app.color.button_background'))
+          .onClick(() => {
+            // 显示添加页面
+            this.displayAddPage = true
+            this.handleTaskChange()
+          })
         }
         .width('100%')
-        .height('53%')
-        .alignListItem(ListItemAlign.Center)
-      }
-      .margin({ top: 5, bottom: 5 })
+        .margin({ top : 130})
+        .alignItems(HorizontalAlign.End)
 
-      //新增任务按钮
-      Column() {
-        Button({
-          // 设置按钮类型
-          type: ButtonType.Circle,
-          // 设置按钮状态
-          stateEffect: true
-        }) {
-          Text('+')
-            .fontSize(50)
-            .fontColor(Color.White)
-        }
-        .width(60)
-        .height(60)
-        .borderColor($r('app.color.button_background'))
-        .onClick(() => {
-          // 显示添加页面
-          this.displayAddPage = true
-          this.handleTaskChange()
-        })
       }
-      .width('100%')
-      .alignItems(HorizontalAlign.End)
     }
     .width('100%')
     .height('100%')
