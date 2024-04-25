@@ -63,6 +63,14 @@
     {
       "name": "task_progress",
       "value": "Task Progress"
+    },
+    {
+      "name": "welcome",
+      "value": "Welcome to TodoList~"
+    },
+    {
+      "name": "Advertisement",
+      "value": "TodoList,Make life easy ~"
     }
   ]
 }

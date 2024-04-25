@@ -63,6 +63,13 @@
     {
       "name": "task_progress",
       "value": "任务进度"
+    },
+    {
+      "name": "welcome",
+      "value": "欢迎使用待办清单~"
+    },{
+      "name" : "Advertisement",
+      "value": "待办清单，让生活简单点~"
     }
   ]
 }

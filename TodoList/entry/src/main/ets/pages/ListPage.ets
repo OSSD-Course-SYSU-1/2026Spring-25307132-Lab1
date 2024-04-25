@@ -175,7 +175,7 @@ export struct ListPage {
 
       // 任务进度卡片
       Row() {
-        Text($r('app.string.task_progress' + ':'))
+        Text($r('app.string.task_progress'))
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
 

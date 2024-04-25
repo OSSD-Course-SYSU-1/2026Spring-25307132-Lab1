@@ -13,7 +13,6 @@ import Prompt from '@system.prompt'
 @Entry
 @Component
 struct Index {
-  @State message: string = '待办清单，让生活简单些~'
   @State isVisibility: boolean = false;
 
   build() {
@@ -22,7 +21,7 @@ struct Index {
         Image($r('app.media.logo'))
           .width(100)
           .height(100)
-        Text(this.message)
+        Text($r('app.string.welcome'))
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
           .fontStyle(FontStyle.Italic)
@@ -36,11 +35,10 @@ struct Index {
           .height(60)
           .onClick(() => {
             this.isVisibility = true
-            Prompt.showToast(
-              {
-                message: '欢迎来到待办清单~',
-              }
-            )
+            Prompt.showToast({
+              // @ts-ignore
+              message: $r('app.string.welcome')
+            })
             // 延时跳转页面
             setTimeout(() => {
               router.replaceUrl({
