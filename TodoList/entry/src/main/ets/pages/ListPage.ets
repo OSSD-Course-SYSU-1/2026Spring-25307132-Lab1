@@ -265,6 +265,7 @@ export struct ListPage {
           .width('100%')
           .height('70%')
           .alignListItem(ListItemAlign.Center)
+          .scrollBarColor(Color.Transparent)
         }
         .margin({ top: 5, bottom: 5 })
 

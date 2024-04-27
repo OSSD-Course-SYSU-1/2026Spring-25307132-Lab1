@@ -62,75 +62,137 @@ export struct AddPage {
 
       // 任务颜色
       Row({ space: 10 }) {
-        Text('重要程度：')
+        Column({ space: 5 }) {
+          Text('重要')
+          Text('程度')
+        }
+        .width('20%')
+        .alignItems(HorizontalAlign.Start)
 
-        // 红色
-        Column() {
-          Radio({ value: 'Red', group: 'taskColor' })
-            .radioStyle({
-              checkedBackgroundColor: Color.Red,
-              indicatorColor: Color.Transparent,
-            })
-            .onChange((isSelect) => {
-              if (isSelect) {
-                this.taskColor = Color.Red.toString()
-              }
-            })
-            .checked(this.taskColor == Color.Red.toString() ? true : false)
-          Text('Rad')
+        Column({ space: 5 }) {
+          Row({ space: 10 }) { // 白色
+            Column() {
+              Radio({ value: 'White', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: Color.White,
+                  indicatorColor: Color.White
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#FFFFFF'
+                  }
+                })
+                .checked(this.taskColor == '#FFFFFF' ? true : false)
+            }
+
+            // 红色
+            Column() {
+              Radio({ value: 'Red', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: $r('app.color.button_red'),
+                  indicatorColor: $r('app.color.button_red'),
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#ff8280'
+                  }
+                })
+                .checked(this.taskColor == '#ff8280' ? true : false)
+            }
+
+            // 橙色
+            Column() {
+              Radio({ value: 'Orange', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: $r('app.color.button_orange'),
+                  indicatorColor: $r('app.color.button_orange'),
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#ffb978'
+                  }
+                })
+                .checked(this.taskColor == '#ffb978' ? true : false)
+            }
+
+            // 黄色
+            Column() {
+              Radio({ value: 'Yellow', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: $r('app.color.button_yellow'),
+                  indicatorColor: $r('app.color.button_yellow'),
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#f0eb6e'
+                  }
+                })
+                .checked(this.taskColor == '#f0eb6e' ? true : false)
+            }
+          }
+
+          Row({ space: 10 }) { // 绿色
+            Column() {
+              Radio({ value: 'Green', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: $r('app.color.button_green'),
+                  indicatorColor: $r('app.color.button_green'),
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#85ff85'
+                  }
+                })
+                .checked(this.taskColor == '#85ff85' ? true : false)
+            }
+
+            // 青色
+            Column() {
+              Radio({ value: 'Cyan', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: $r('app.color.button_cyan'),
+                  indicatorColor: $r('app.color.button_cyan'),
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#89f1f5'
+                  }
+                })
+                .checked(this.taskColor == '#89f1f5' ? true : false)
+            }
+
+            // 蓝色
+            Column() {
+              Radio({ value: 'Blue', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: $r('app.color.button_blue'),
+                  indicatorColor: $r('app.color.button_blue'),
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#8c9dff'
+                  }
+                })
+                .checked(this.taskColor == '#8c9dff' ? true : false)
+            }
+
+            //紫色
+            Column() {
+              Radio({ value: 'Purple', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: $r('app.color.button_purple'),
+                  indicatorColor: $r('app.color.button_purple'),
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#c39cff'
+                  }
+                })
+                .checked(this.taskColor == '#c39cff' ? true : false)
+            }
+          }
         }
 
-        // 橙色
-        Column() {
-          Radio({ value: 'Orange', group: 'taskColor' })
-            .radioStyle({
-              checkedBackgroundColor: Color.Orange,
-              indicatorColor: Color.Transparent,
-            })
-            .onChange((isSelect) => {
-              if (isSelect) {
-                this.taskColor = Color.Orange.toString()
-              }
-            })
-            .checked(this.taskColor == Color.Orange.toString() ? true : false)
-          Text('Orange')
-
-        }
-
-        // 黄色
-        Column() {
-          Radio({ value: 'Yellow', group: 'taskColor' })
-            .radioStyle({
-              checkedBackgroundColor: Color.Yellow,
-              indicatorColor: Color.Transparent,
-
-            })
-            .onChange((isSelect) => {
-              if (isSelect) {
-                this.taskColor = Color.Yellow.toString()
-              }
-            })
-            .checked(this.taskColor == Color.Yellow.toString() ? true : false)
-          Text('Yellow')
-
-        }
-
-        // 绿色
-        Column() {
-          Radio({ value: 'Green', group: 'taskColor' })
-            .radioStyle({
-              checkedBackgroundColor: Color.Green,
-              indicatorColor: Color.Transparent,
-
-            })
-            .onChange((isSelect) => {
-              if (isSelect) {
-                this.taskColor = Color.Green.toString()
-              }
-            })
-            .checked(this.taskColor == Color.Green.toString() ? true : false)
-          Text('Green')
-        }
       }
 
       //提交按钮
