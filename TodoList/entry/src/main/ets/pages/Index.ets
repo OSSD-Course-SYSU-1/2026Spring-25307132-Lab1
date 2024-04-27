@@ -35,9 +35,6 @@ struct Index {
           .height(60)
           .onClick(() => {
             this.isVisibility = true
-            // Prompt.showToast({
-            //   message: $r('app.string.welcome')
-            // })
             promptAction.showToast({
               message: $r('app.string.welcome'),
             })

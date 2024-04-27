@@ -15,11 +15,14 @@ export class TaskModel {
   taskColor: string = ''
   // 任务是否完成
   isCompleted: boolean = false
+  // 任务时间
+  taskTime: string = ''
 
-  constructor(taskId: number, taskContent: string, taskColor: string, isCompleted: boolean) {
+  constructor(taskId: number, taskContent: string, taskColor: string, isCompleted: boolean, taskTime: string) {
     this.taskId = taskId
     this.taskContent = taskContent
     this.taskColor = taskColor
     this.isCompleted = isCompleted
+    this.taskTime = taskTime
   }
 }

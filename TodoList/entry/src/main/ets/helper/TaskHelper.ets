@@ -7,7 +7,7 @@
  * @Description:
  **/
 
-import { TaskModel } from '../pages/TaskModel';
+import { TaskModel } from '../model/TaskModel';
 import { FileHelper } from './FileHelper';
 
 export class TaskHelper {

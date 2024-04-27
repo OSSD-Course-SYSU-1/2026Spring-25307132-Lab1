@@ -9,7 +9,7 @@
 
 import fs from '@ohos.file.fs'
 import common from '@ohos.app.ability.common'
-import { TaskModel } from '../pages/TaskModel'
+import { TaskModel } from '../model/TaskModel'
 
 export class FileHelper {
   // 保存Json数据

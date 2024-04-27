@@ -9,7 +9,8 @@
 
 import systemDateTime from '@ohos.systemDateTime'
 import promptAction from '@ohos.promptAction'
-import { TaskModel } from './TaskModel'
+import { TaskModel } from '../model/TaskModel'
+
 
 @Preview
 @Component
@@ -20,6 +21,8 @@ export struct AddPage {
   @State taskContent: string = ''
   // 任务颜色
   @State taskColor: string = '#FFFFFF'
+  // 任务时间
+  @State taskTime: string = new Date().toLocaleString()
   // 任务列表
   @Link taskList: Array<TaskModel>
   //总任务数量
@@ -70,21 +73,7 @@ export struct AddPage {
         .alignItems(HorizontalAlign.Start)
 
         Column({ space: 5 }) {
-          Row({ space: 10 }) { // 白色
-            Column() {
-              Radio({ value: 'White', group: 'taskColor' })
-                .radioStyle({
-                  checkedBackgroundColor: Color.White,
-                  indicatorColor: Color.White
-                })
-                .onChange((isSelect) => {
-                  if (isSelect) {
-                    this.taskColor = '#FFFFFF'
-                  }
-                })
-                .checked(this.taskColor == '#FFFFFF' ? true : false)
-            }
-
+          Row({ space: 10 }) {
             // 红色
             Column() {
               Radio({ value: 'Red', group: 'taskColor' })
@@ -129,9 +118,8 @@ export struct AddPage {
                 })
                 .checked(this.taskColor == '#f0eb6e' ? true : false)
             }
-          }
 
-          Row({ space: 10 }) { // 绿色
+            // 绿色
             Column() {
               Radio({ value: 'Green', group: 'taskColor' })
                 .radioStyle({
@@ -145,6 +133,10 @@ export struct AddPage {
                 })
                 .checked(this.taskColor == '#85ff85' ? true : false)
             }
+          }
+
+          Row({ space: 10 }) {
+
 
             // 青色
             Column() {
@@ -190,6 +182,21 @@ export struct AddPage {
                 })
                 .checked(this.taskColor == '#c39cff' ? true : false)
             }
+
+            // 白色
+            Column() {
+              Radio({ value: 'White', group: 'taskColor' })
+                .radioStyle({
+                  checkedBackgroundColor: Color.White,
+                  indicatorColor: Color.White
+                })
+                .onChange((isSelect) => {
+                  if (isSelect) {
+                    this.taskColor = '#FFFFFF'
+                  }
+                })
+                .checked(this.taskColor == '#FFFFFF' ? true : false)
+            }
           }
         }
 
@@ -224,6 +231,7 @@ export struct AddPage {
         }
         // 获取当前时间
         systemDateTime.getCurrentTime(true).then((currentTime) => {
+          let date = new Date(2021, 8, 17, 13, 4, 0);
           // 创建一个新的任务模型
           let task = new TaskModel(
             // 任务ID为当前时间
@@ -233,7 +241,9 @@ export struct AddPage {
             // 任务颜色
             this.taskColor,
             // 任务状态初始化为未完成
-            false
+            false,
+            // 任务创建时间为当前时间
+            this.taskTime,
           )
           // 将新任务添加到任务列表中
           this.taskList.push(task)

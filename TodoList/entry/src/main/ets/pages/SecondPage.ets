@@ -9,7 +9,7 @@
 import { TaskHelper } from '../helper/TaskHelper'
 import { AddPage } from './AddPage'
 import { ListPage } from './ListPage'
-import { TaskModel } from './TaskModel'
+import { TaskModel } from '../model/TaskModel'
 
 @Entry
 @Component

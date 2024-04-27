@@ -8,7 +8,7 @@
  **/
 
 import { TaskHelper } from '../helper/TaskHelper'
-import { TaskModel } from './TaskModel'
+import { TaskModel } from '../model/TaskModel'
 
 //统一的卡片样式
 @Styles
@@ -26,6 +26,83 @@ function finishedTask() {
   .fontColor('#B1B2B1')
 }
 
+@CustomDialog
+struct CustomDialogShow {
+  @Link textContent: string
+  @Link inputValue: string
+  @Link textTime: string
+  controller?: CustomDialogController
+  dialogController: CustomDialogController | null = new CustomDialogController({
+    builder: CustomDialogModify({
+      textContent: $textContent,
+      inputValue: $inputValue,
+      textTime: $textTime
+    }),
+    alignment: DialogAlignment.Center,
+    offset: { dx: 0, dy: -25 }
+  })
+
+  build() {
+    Column() {
+        Text('任务内容：' + this.textContent)
+          .fontSize(20)
+          .margin({ top: 10, bottom: 10 })
+        Text('创建时间：')
+          .fontSize(20)
+          .margin({ top: 10, bottom: 10 })
+      Text(this.textTime)
+          .fontSize(20)
+          .margin({ top: 10, bottom: 10 })
+
+      Button('点击修改')
+        .onClick(() => {
+          if (this.dialogController != null) {
+            this.dialogController.open()
+          }
+        })
+        .margin(20)
+    }.borderRadius(10)
+    .card()
+  }
+}
+
+@CustomDialog
+struct CustomDialogModify {
+  controllerTwo?: CustomDialogController
+  @Link textContent: string
+  @Link inputValue: string
+  @Link textTime: string
+
+  build() {
+    Column() {
+      Text('更改文本').fontSize(20).margin({ top: 10, bottom: 10 })
+      TextInput({ placeholder: '', text: this.textContent }).height(60).width('90%')
+        .onChange((value: string) => {
+          this.textContent = value
+        })
+      Text('是否更改文本？').fontSize(16).margin({ bottom: 10 })
+      Flex({ justifyContent: FlexAlign.SpaceAround }) {
+        Button('取消')
+          .onClick(() => {
+            if (this.controllerTwo != undefined) {
+              this.controllerTwo.close()
+              console.info('cancel')
+            }
+          }).backgroundColor(0xffffff).fontColor(Color.Black)
+        Button('确定')
+          .onClick(() => {
+            if (this.controllerTwo != undefined) {
+              this.inputValue = this.textContent
+              this.controllerTwo.close()
+              console.info('confirm')
+            }
+          }).backgroundColor(0xffffff).fontColor(Color.Red)
+      }.margin({ bottom: 10 })
+    }.borderRadius(10)
+  }
+}
+
+
 @Preview
 @Component
 export struct ListPage {
@@ -39,6 +116,9 @@ export struct ListPage {
   @Link totalTask: number
   //己完成任务数量
   @Link finishTask: number
+  @State textContent: string = ''
+  @State inputValue: string = ''
+  @State textTime: string = ''
 
   // 处理任务更改
   handleTaskChange() {
@@ -120,6 +200,29 @@ export struct ListPage {
     .onClick(() => {
       this.deleteTask(taskId)
     })
+  }
+
+  dialogController: CustomDialogController | null = new CustomDialogController({
+    builder: CustomDialogShow({
+      textContent: $textContent,
+      inputValue: $inputValue,
+      textTime: $textTime
+    }),
+    cancel: this.exitApp,
+    autoCancel: true,
+    alignment: DialogAlignment.Center,
+    offset: { dx: 0, dy: -20 },
+    gridCount: 4,
+    customStyle: false,
+    cornerRadius: 10,
+  })
+
+  aboutToDisappear() {
+    this.dialogController = null
+  }
+
+  exitApp() {
+    console.info('单击空白区域中的回调')
   }
 
   //构建函数
@@ -226,10 +329,8 @@ export struct ListPage {
                       .width('70%')// 设置行数
                       .maxLines(1)// 设置文本溢出时的样式
                       .textOverflow({ overflow: TextOverflow.Ellipsis })
-
                     // 添加一个空行
                     Blank()
-
                     // 创建复选框
                     Checkbox()// 设置复选框的值
                       .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
@@ -243,7 +344,8 @@ export struct ListPage {
                           item.taskId,
                           oldTask.taskContent,
                           oldTask.taskColor,
-                          value
+                          value,
+                          oldTask.taskTime
                         )
                         // 将新的任务模型替换任务列表中对应任务id的任务
                         this.taskList[taskIndex] = newTask
@@ -257,6 +359,14 @@ export struct ListPage {
                   .card()
                   .backgroundColor(item.taskColor)
                   .justifyContent(FlexAlign.SpaceBetween)
+                  .onClick(() => {
+                    this.textContent = item.taskContent
+                    this.textTime = item.taskTime
+                    //展示详情弹窗
+                    if (this.dialogController != null) {
+                      this.dialogController.open()
+                    }
+                  })
                 }
                 .swipeAction({ end: this.deleteButton(item.taskId) })
               }
