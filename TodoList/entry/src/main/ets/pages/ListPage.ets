@@ -9,6 +9,7 @@
 
 import { TaskHelper } from '../helper/TaskHelper'
 import { TaskModel } from '../model/TaskModel'
+import { Prompt, promptAction } from '@kit.ArkUI'
 
 //统一的卡片样式
 @Styles
@@ -44,15 +45,20 @@ struct CustomDialogShow {
 
   build() {
     Column() {
-        Text('任务内容：' + this.textContent)
-          .fontSize(20)
-          .margin({ top: 10, bottom: 10 })
-        Text('创建时间：')
-          .fontSize(20)
-          .margin({ top: 10, bottom: 10 })
+      Text('任务内容：')
+        .fontSize(15)
+        .margin({ top: 10, bottom: 10 })
+      Text(this.textContent)
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+        .margin({ top: 10, bottom: 10 })
+      Text('创建时间：')
+        .fontSize(15)
+        .margin({ top: 10, bottom: 10 })
       Text(this.textTime)
-          .fontSize(20)
-          .margin({ top: 10, bottom: 10 })
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+        .margin({ top: 10, bottom: 10 })
 
       Button('点击修改')
         .onClick(() => {
@@ -87,6 +93,9 @@ struct CustomDialogModify {
             if (this.controllerTwo != undefined) {
               this.controllerTwo.close()
               console.info('cancel')
+              promptAction.showToast({
+                message: '取消更改'
+              })
             }
           }).backgroundColor(0xffffff).fontColor(Color.Black)
         Button('确定')
@@ -95,6 +104,9 @@ struct CustomDialogModify {
               this.inputValue = this.textContent
               this.controllerTwo.close()
               console.info('confirm')
+              promptAction.showToast({
+                message: '更改成功'
+              })
             }
           }).backgroundColor(0xffffff).fontColor(Color.Red)
       }.margin({ bottom: 10 })
@@ -232,11 +244,13 @@ export struct ListPage {
       Text($r('app.string.my_task'))
         .fontSize(23)
         .fontWeight(FontWeight.Bold)
+        .margin({ bottom: 10 })
 
       //三个按钮可选项
       Row() {
         Column() {
           Text($r('app.string.all'))
+            .fontSize(18)
           // 单选框，组为taskType
           Radio({ value: 'all', group: 'taskType' })
             .onChange((isSelect) => {
@@ -250,6 +264,7 @@ export struct ListPage {
 
         Column() {
           Text($r('app.string.todo'))
+            .fontSize(18)
           Radio({ value: 'todo', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {
@@ -258,11 +273,9 @@ export struct ListPage {
             })
             .checked(this.taskType == 'todo' ? true : false)
         }
-
-        //
-
         Column() {
           Text($r('app.string.finish'))
+            .fontSize(18)
           Radio({ value: 'finish', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {
@@ -304,78 +317,83 @@ export struct ListPage {
       .margin({ top: 10 })
       .justifyContent(FlexAlign.SpaceEvenly)
 
-      // 分割线
-      Text()
-        .width('90%')
-        .height(1.5)
-        .backgroundColor($r('app.color.Line_Between'))
-
       Stack() {
         //显示任务
         Column({ space: 10 }) {
-          List({ space: 10 }) {
-            ForEach(
-              this.getTaskList(),
-              (item: TaskModel, index) => {
-                ListItem() {
-                  Row() {
-                    //完成待办后的样式
-                    Text(item.taskContent)// 设置左边距
-                      .fontSize(20)// 设置字体大小
-                      .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
-                      .decoration({
-                        type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
-                      })// 设置宽度
-                      .width('70%')// 设置行数
-                      .maxLines(1)// 设置文本溢出时的样式
-                      .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    // 添加一个空行
-                    Blank()
-                    // 创建复选框
-                    Checkbox()// 设置复选框的值
-                      .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
-                      .onChange((value) => {
-                        // 获取任务id在任务列表中的索引
-                        let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
-                        // 获取任务列表中对应任务id的任务
-                        let oldTask = this.taskList[taskIndex]
-                        // 创建新的任务模型
-                        let newTask = new TaskModel(
-                          item.taskId,
-                          oldTask.taskContent,
-                          oldTask.taskColor,
-                          value,
-                          oldTask.taskTime
-                        )
-                        // 将新的任务模型替换任务列表中对应任务id的任务
-                        this.taskList[taskIndex] = newTask
+          // 如果任务列表为空，则显示提示信息
+          if (this.taskList.length == 0) {
+            Text($r('app.string.no_task'))
+              .height('50%')
+              .fontSize(20)
+              .fontColor(Color.Black)
+              .fontWeight(FontWeight.Bold)
+              .margin({ top: 20, bottom: 150 })
+          } else {
+            List({ space: 10 }) {
+              ForEach(
+                this.getTaskList(),
+                (item: TaskModel, index) => {
+                  ListItem() {
+                    Row() {
+                      //完成待办后的样式
+                      Text(item.taskContent)// 设置左边距
+                        .fontSize(20)// 设置字体大小
+                        .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
+                        .decoration({
+                          type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
+                        })// 设置宽度
+                        .width('70%')// 设置行数
+                        .maxLines(1)// 设置文本溢出时的样式
+                        .textOverflow({ overflow: TextOverflow.MARQUEE })
+                      // 添加一个空行
+                      Blank()
+                      // 创建复选框
+                      Checkbox()// 设置复选框的值
+                        .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
+                        .onChange((value) => {
+                          // 获取任务id在任务列表中的索引
+                          let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
+                          // 获取任务列表中对应任务id的任务
+                          let oldTask = this.taskList[taskIndex]
+                          // 创建新的任务模型
+                          let newTask = new TaskModel(
+                            item.taskId,
+                            oldTask.taskContent,
+                            oldTask.taskColor,
+                            value,
+                            oldTask.taskTime
+                          )
+                          // 将新的任务模型替换任务列表中对应任务id的任务
+                          this.taskList[taskIndex] = newTask
 
-                        // 更新任务状态
-                        item.isCompleted = value
-                        // 更新任务数量
-                        this.handleTaskChange()
-                      })
-                  }
-                  .card()
-                  .backgroundColor(item.taskColor)
-                  .justifyContent(FlexAlign.SpaceBetween)
-                  .onClick(() => {
-                    this.textContent = item.taskContent
-                    this.textTime = item.taskTime
-                    //展示详情弹窗
-                    if (this.dialogController != null) {
-                      this.dialogController.open()
+                          // 更新任务状态
+                          item.isCompleted = value
+                          // 更新任务数量
+                          this.handleTaskChange()
+                        })
                     }
-                  })
+                    .card()
+                    .backgroundColor(item.taskColor)
+                    .justifyContent(FlexAlign.SpaceBetween)
+                    .onClick(() => {
+                      this.textContent = item.taskContent
+                      this.textTime = item.taskTime
+                      //展示详情弹窗
+                      if (this.dialogController != null) {
+                        this.dialogController.open()
+                      }
+                    })
+                  }
+                  .swipeAction({ end: this.deleteButton(item.taskId) })
                 }
-                .swipeAction({ end: this.deleteButton(item.taskId) })
-              }
-            )
+              )
+            }
+            .width('100%')
+            .height('70%')
+            .alignListItem(ListItemAlign.Center)
+            .scrollBarColor(Color.Transparent)
           }
-          .width('100%')
-          .height('70%')
-          .alignListItem(ListItemAlign.Center)
-          .scrollBarColor(Color.Transparent)
+
         }
         .margin({ top: 5, bottom: 5 })
 
@@ -403,7 +421,6 @@ export struct ListPage {
         .width('100%')
         .margin({ top: 130 })
         .alignItems(HorizontalAlign.End)
-
       }
     }
     .width('100%')

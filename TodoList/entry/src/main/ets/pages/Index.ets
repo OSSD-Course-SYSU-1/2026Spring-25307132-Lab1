@@ -17,47 +17,59 @@ struct Index {
 
   build() {
     Row() {
-      Column({ space: 30 }) {
-        Image($r('app.media.logo'))
-          .width(100)
-          .height(100)
-        Text($r('app.string.welcome'))
-          .fontSize(20)
-          .fontWeight(FontWeight.Bold)
-          .fontStyle(FontStyle.Italic)
+      Column({ space: 50 }) {
+        // logo
+        Row() {
+          Image($r('app.media.logo'))
+            .width(100)
+            .height(100)
+        }
+        .margin({ top: 30 })
 
+        // welcome
+        Column({ space: 20 }) {
+          Text($r('app.string.welcome'))
+            .fontSize(25)
+            .fontWeight(FontWeight.Bold)
+            .fontStyle(FontStyle.Italic)
+          Text($r('app.string.Advertisement'))
+            .fontSize(25)
+            .fontWeight(FontWeight.Bold)
+            .fontStyle(FontStyle.Italic)
+        }
 
-        Button('👉', { type: ButtonType.Normal, stateEffect: true })
-          .fontSize(20)
-          .borderRadius(20)
-          .backgroundColor(0x317aff)
-          .width(60)
-          .height(60)
-          .onClick(() => {
-            this.isVisibility = true
-            promptAction.showToast({
-              message: $r('app.string.welcome'),
-            })
-            // 延时跳转页面
-            setTimeout(() => {
-              router.replaceUrl({
-                url: 'pages/SecondPage',
+        // button
+        Row() {
+          Button('👉', { type: ButtonType.Normal, stateEffect: true })
+            .fontSize(25)
+            .borderRadius(20)
+            .backgroundColor($r('app.color.button_background'))
+            .width(70)
+            .height(70)
+            .onClick(() => {
+              this.isVisibility = true
+              promptAction.showToast({
+                message: $r('app.string.welcome'),
               })
-            }, 2000)
-          })
+              // 延时跳转页面
+              setTimeout(() => {
+                router.replaceUrl({
+                  url: 'pages/SecondPage',
+                })
+              }, 2000)
+            })
+        }
 
+        // loading
         if (this.isVisibility) {
           LoadingProgress()
             .width(50)
             .height(50)
-            .margin({ top: 50 })
         } else {
           Text()
             .width(50)
             .height(50)
-            .margin({ top: 50 })
         }
-
       }
       .width('100%')
     }

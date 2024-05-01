@@ -66,11 +66,15 @@
     },
     {
       "name": "welcome",
-      "value": "Welcome to TodoList~"
+      "value": "Welcome to TodoList"
     },
     {
       "name": "Advertisement",
       "value": "TodoList,Make life easy ~"
+    },
+    {
+      "name": "no_task",
+      "value": "No task, Please add the first ！"
     }
   ]
 }

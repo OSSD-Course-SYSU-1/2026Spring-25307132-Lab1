@@ -54,10 +54,13 @@ export struct AddPage {
       //用户自定义任务名
       TextArea({ text: this.taskContent, placeholder: $r('app.string.enter_task_content') })
         .backgroundColor(Color.White)
-        .width(315)
-        .height(201)
+        .placeholderFont({size : 18})
+        .width('95%')
+        .height('25%')
         .fontSize(20)
         .borderRadius(9)
+        .maxLength(150)
+        .copyOption(CopyOptions.None)
         .borderColor(Color.Gray)
         .onChange((value) => {
           this.taskContent = value;
@@ -67,7 +70,9 @@ export struct AddPage {
       Row({ space: 10 }) {
         Column({ space: 5 }) {
           Text('重要')
+            .fontSize(19)
           Text('程度')
+            .fontSize(19)
         }
         .width('20%')
         .alignItems(HorizontalAlign.Start)

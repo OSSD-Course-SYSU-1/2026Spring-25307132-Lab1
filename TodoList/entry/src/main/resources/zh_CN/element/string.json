@@ -66,10 +66,14 @@
     },
     {
       "name": "welcome",
-      "value": "欢迎使用待办清单~"
+      "value": "欢迎使用待办清单"
     },{
       "name" : "Advertisement",
       "value": "待办清单，让生活简单点~"
+    },
+    {
+      "name": "no_task",
+      "value": "暂无任务，请添加"
     }
   ]
 }
