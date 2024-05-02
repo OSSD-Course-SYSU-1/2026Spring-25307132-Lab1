@@ -1,6 +1,6 @@
 /**
  * @Project:
- * @File: Index.ets
+ * @File: MainPage.ets
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:34
@@ -13,7 +13,7 @@ import { TaskModel } from '../model/TaskModel'
 
 @Entry
 @Component
-struct SecondPage {
+struct MainPage {
   // 是否显示添加页面
   @State displayAddPage: boolean = false
   // 任务列表

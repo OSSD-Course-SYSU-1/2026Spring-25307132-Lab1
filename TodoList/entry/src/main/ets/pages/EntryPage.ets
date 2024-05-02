@@ -1,6 +1,6 @@
 /**
  * @Project: MyApplication
- * @File: SecondPage.ets
+ * @File: Index.ets
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2024/4/18 16:57
