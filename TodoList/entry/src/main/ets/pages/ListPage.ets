@@ -11,109 +11,6 @@ import { TaskHelper } from '../helper/TaskHelper'
 import { TaskModel } from '../model/TaskModel'
 import { Prompt, promptAction } from '@kit.ArkUI'
 
-//统一的卡片样式
-@Styles
-function card() {
-  .width('95%')
-  .padding(20)
-  .borderRadius(15)
-  .shadow({ radius: 6, color: '#1F000000', offsetX: 2, offsetY: 4 })
-}
-
-// 任务完成样式
-@Extend(Text)
-function finishedTask() {
-  .decoration({ type: TextDecorationType.LineThrough })
-  .fontColor('#B1B2B1')
-}
-
-@CustomDialog
-struct CustomDialogShow {
-  @Link textContent: string
-  @Link inputValue: string
-  @Link textTime: string
-  controller?: CustomDialogController
-  dialogController: CustomDialogController | null = new CustomDialogController({
-    builder: CustomDialogModify({
-      textContent: $textContent,
-      inputValue: $inputValue,
-      textTime: $textTime
-    }),
-    alignment: DialogAlignment.Center,
-    offset: { dx: 0, dy: -25 }
-  })
-
-  build() {
-    Column() {
-      Text('任务内容：')
-        .fontSize(15)
-        .margin({ top: 10, bottom: 10 })
-      Text(this.textContent)
-        .fontSize(20)
-        .fontWeight(FontWeight.Bold)
-        .margin({ top: 10, bottom: 10 })
-      Text('创建时间：')
-        .fontSize(15)
-        .margin({ top: 10, bottom: 10 })
-      Text(this.textTime)
-        .fontSize(20)
-        .fontWeight(FontWeight.Bold)
-        .margin({ top: 10, bottom: 10 })
-
-      Button('点击修改')
-        .onClick(() => {
-          if (this.dialogController != null) {
-            this.dialogController.open()
-          }
-        })
-        .margin(20)
-    }.borderRadius(10)
-    .card()
-  }
-}
-
-@CustomDialog
-struct CustomDialogModify {
-  controllerTwo?: CustomDialogController
-  @Link textContent: string
-  @Link inputValue: string
-  @Link textTime: string
-
-  build() {
-    Column() {
-      Text('更改文本').fontSize(20).margin({ top: 10, bottom: 10 })
-      TextInput({ placeholder: '', text: this.textContent }).height(60).width('90%')
-        .onChange((value: string) => {
-          this.textContent = value
-        })
-      Text('是否更改文本？').fontSize(16).margin({ bottom: 10 })
-      Flex({ justifyContent: FlexAlign.SpaceAround }) {
-        Button('取消')
-          .onClick(() => {
-            if (this.controllerTwo != undefined) {
-              this.controllerTwo.close()
-              console.info('cancel')
-              promptAction.showToast({
-                message: '取消更改'
-              })
-            }
-          }).backgroundColor(0xffffff).fontColor(Color.Black)
-        Button('确定')
-          .onClick(() => {
-            if (this.controllerTwo != undefined) {
-              this.inputValue = this.textContent
-              this.controllerTwo.close()
-              console.info('confirm')
-              promptAction.showToast({
-                message: '更改成功'
-              })
-            }
-          }).backgroundColor(0xffffff).fontColor(Color.Red)
-      }.margin({ bottom: 10 })
-    }.borderRadius(10)
-  }
-}
-
 
 @Preview
 @Component
@@ -175,7 +72,7 @@ export struct ListPage {
       autoCancel: true,
       alignment: DialogAlignment.Bottom,
       // 偏移量
-      offset: { dx: 0, dy: -20 },
+      offset: { dx: 0, dy: -30 },
       // 主要按钮
       primaryButton: {
         value: $r('app.string.no'),
@@ -194,6 +91,7 @@ export struct ListPage {
         }
       }
     })
+
   }
 
   @Builder
@@ -273,6 +171,7 @@ export struct ListPage {
             })
             .checked(this.taskType == 'todo' ? true : false)
         }
+
         Column() {
           Text($r('app.string.finish'))
             .fontSize(18)
@@ -429,3 +328,107 @@ export struct ListPage {
     .padding({ top: 20, left: 20, right: 20, bottom: 20 })
   }
 }
+
+//统一的卡片样式
+@Styles
+function card() {
+  .width('95%')
+  .padding(20)
+  .borderRadius(15)
+  .shadow({ radius: 6, color: '#1F000000', offsetX: 2, offsetY: 4 })
+}
+
+// 任务完成样式
+@Extend(Text)
+function finishedTask() {
+  .decoration({ type: TextDecorationType.LineThrough })
+  .fontColor('#B1B2B1')
+}
+
+@CustomDialog
+struct CustomDialogShow {
+  @Link textContent: string
+  @Link inputValue: string
+  @Link textTime: string
+  controller?: CustomDialogController
+  dialogController: CustomDialogController | null = new CustomDialogController({
+    builder: CustomDialogModify({
+      textContent: $textContent,
+      inputValue: $inputValue,
+      textTime: $textTime
+    }),
+    alignment: DialogAlignment.Center,
+    offset: { dx: 0, dy: -25 }
+  })
+
+  build() {
+    Column() {
+      Text('任务内容：')
+        .fontSize(15)
+        .margin({ top: 10, bottom: 10 })
+      Text(this.textContent)
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+        .margin({ top: 10, bottom: 10 })
+      Text('创建时间：')
+        .fontSize(15)
+        .margin({ top: 10, bottom: 10 })
+      Text(this.textTime)
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+        .margin({ top: 10, bottom: 10 })
+
+      Button('点击修改')
+        .onClick(() => {
+          if (this.dialogController != null) {
+            this.dialogController.open()
+          }
+        })
+        .margin(20)
+    }.borderRadius(10)
+    .card()
+  }
+}
+
+@CustomDialog
+struct CustomDialogModify {
+  controllerTwo?: CustomDialogController
+  @Link textContent: string
+  @Link inputValue: string
+  @Link textTime: string
+
+  build() {
+    Column() {
+      Text('更改文本').fontSize(20).margin({ top: 10, bottom: 10 })
+      TextInput({ placeholder: '', text: this.textContent }).height(60).width('90%')
+        .onChange((value: string) => {
+          this.textContent = value
+        })
+      Text('是否更改文本？').fontSize(16).margin({ bottom: 10 })
+      Flex({ justifyContent: FlexAlign.SpaceAround }) {
+        Button('取消')
+          .onClick(() => {
+            if (this.controllerTwo != undefined) {
+              this.controllerTwo.close()
+              console.info('cancel')
+              promptAction.showToast({
+                message: '取消更改'
+              })
+            }
+          }).backgroundColor(0xffffff).fontColor(Color.Black)
+        Button('确定')
+          .onClick(() => {
+            if (this.controllerTwo != undefined) {
+              this.inputValue = this.textContent
+              this.controllerTwo.close()
+              console.info('confirm')
+              promptAction.showToast({
+                message: '更改成功'
+              })
+            }
+          }).backgroundColor(0xffffff).fontColor(Color.Red)
+      }.margin({ bottom: 10 })
+    }.borderRadius(10)
+  }
+}
+
