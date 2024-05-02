@@ -10,6 +10,7 @@
 import systemDateTime from '@ohos.systemDateTime'
 import promptAction from '@ohos.promptAction'
 import { TaskModel } from '../model/TaskModel'
+import { UiDirection } from '@kit.TestKit'
 
 
 @Preview
@@ -17,6 +18,8 @@ import { TaskModel } from '../model/TaskModel'
 export struct AddPage {
   // 是否显示添加任务页面
   @Link displayAddPage: boolean
+  //任务id
+  @State taskId: number = new Date().getTime()
   // 用户输入的任务内容
   @State taskContent: string = ''
   // 任务颜色
@@ -54,7 +57,7 @@ export struct AddPage {
       //用户自定义任务名
       TextArea({ text: this.taskContent, placeholder: $r('app.string.enter_task_content') })
         .backgroundColor(Color.White)
-        .placeholderFont({size : 18})
+        .placeholderFont({ size: 18 })
         .width('95%')
         .height('25%')
         .fontSize(20)
@@ -235,12 +238,11 @@ export struct AddPage {
           return
         }
         // 获取当前时间
-        systemDateTime.getCurrentTime(true).then((currentTime) => {
-          let date = new Date(2021, 8, 17, 13, 4, 0);
+        systemDateTime.getCurrentTime(true).then(() => {
           // 创建一个新的任务模型
           let task = new TaskModel(
             // 任务ID为当前时间
-            currentTime,
+            this.taskId,
             // 任务内容为输入框内容
             this.taskContent,
             // 任务颜色
@@ -256,7 +258,15 @@ export struct AddPage {
           this.totalTask = this.taskList.length
           // 隐藏添加任务页面
           this.displayAddPage = false
+          console.info(`id : ${task.taskId}`)
+          console.info(`content : ${task.taskContent}`)
+          console.info(`color : ${task.taskColor}`)
+          console.info(`isCompleted : ${task.isCompleted}`)
+          console.info(`taskTime : ${task.taskTime}`)
         })
+
+        console.info(`taskList is ${this.taskList}`)
+        //输出任务的信息
       })
     }
     .width('100%')

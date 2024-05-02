@@ -1,6 +1,6 @@
 /**
  * @Project: MyApplication
- * @File: Index.ets
+ * @File: EntryPage.ets
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2024/4/18 16:57
@@ -12,7 +12,7 @@ import { promptAction } from '@kit.ArkUI';
 
 @Entry
 @Component
-struct Index {
+struct EntryPage {
   @State isVisibility: boolean = false;
 
   build() {
@@ -54,7 +54,7 @@ struct Index {
               // 延时跳转页面
               setTimeout(() => {
                 router.replaceUrl({
-                  url: 'pages/SecondPage',
+                  url: 'pages/MainPage',
                 })
               }, 2000)
             })
