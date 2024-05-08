@@ -229,10 +229,9 @@ export struct AddPage {
             }
           }
         }
-
       }
       .backgroundColor('#5Fffffff')
-      .borderRadius(9)
+      .borderRadius(15)
       .padding(15)
       .border({ width: 5, color: '#5Fffffff' })
 

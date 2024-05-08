@@ -6,7 +6,7 @@
     },
     {
       "name": "EntryAbility_desc",
-      "value": "description"
+      "value": "描述"
     },
     {
       "name": "EntryAbility_label",
@@ -67,13 +67,70 @@
     {
       "name": "welcome",
       "value": "欢迎使用待办清单"
-    },{
-      "name" : "Advertisement",
-      "value": "待办清单，让生活简单点~"
     },
     {
       "name": "no_task",
       "value": "暂无任务，请添加"
+    },
+    {
+      "name": "cancel_changes",
+      "value": "取消更改"
+    },
+    {
+      "name": "change_theme",
+      "value": "更换主题"
+    },
+    {
+      "name": "prompt",
+      "value": "提示"
+    },
+    {
+      "name": "sure_change_theme",
+      "value": "确认要更换主题吗？"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "confirm",
+      "value": "确认"
+    },
+    {
+      "name": "default",
+      "value": "默认"
+    },
+    {
+      "name": "pink",
+      "value": "粉色"
+    },
+    {
+      "name": "grey",
+      "value": "灰色"
+    },
+    {
+      "name": "orange",
+      "value": "橙色"
+    },
+    {
+      "name": "green",
+      "value": "绿色"
+    },
+    {
+      "name": "blue",
+      "value": "蓝色"
+    },
+    {
+      "name": "purple",
+      "value": "紫色"
+    },
+    {
+      "name": "more",
+      "value": "敬请期待..."
+    },
+    {
+      "name": "advertisement",
+      "value": "待办清单，让生活简单点~"
     }
   ]
 }

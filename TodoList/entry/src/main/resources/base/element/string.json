@@ -69,12 +69,68 @@
       "value": "Welcome to TodoList"
     },
     {
-      "name": "Advertisement",
-      "value": "TodoList,Make life easy ~"
-    },
-    {
       "name": "no_task",
       "value": "No task, Please add the first ！"
+    },
+    {
+      "name": "cancel_changes",
+      "value": "Cancel changes"
+    },
+    {
+      "name": "change_theme",
+      "value": "Change theme"
+    },
+    {
+      "name": "prompt",
+      "value": "Prompt"
+    },
+    {
+      "name": "sure_change_theme",
+      "value": "Are you sure you want to change the theme?"
+    },
+    {
+      "name": "cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "confirm",
+      "value": "Confirm"
+    },
+    {
+      "name": "default",
+      "value": "default"
+    },
+    {
+      "name": "pink",
+      "value": "pink"
+    },
+    {
+      "name": "grey",
+      "value": "grey"
+    },
+    {
+      "name": "orange",
+      "value": "orange"
+    },
+    {
+      "name": "green",
+      "value": "green"
+    },
+    {
+      "name": "blue",
+      "value": "blue"
+    },
+    {
+      "name": "purple",
+      "value": "purple"
+    },
+    {
+      "name": "more",
+      "value": "Please look forward"
+    },
+    {
+      "name": "advertisement",
+      "value": "TodoList,Make life easy ~"
     }
   ]
 }

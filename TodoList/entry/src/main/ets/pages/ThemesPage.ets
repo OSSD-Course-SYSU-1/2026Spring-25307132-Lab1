@@ -6,8 +6,7 @@
  * @Time: 2024/5/8 14:35
  * @Description:
  **/
-import { promptAction, router } from '@kit.ArkUI'
-import { dialogRequest } from '@kit.AbilityKit'
+import { promptAction } from '@kit.ArkUI'
 
 @Preview
 @Component
@@ -20,28 +19,27 @@ export struct ThemesPage {
     Column({ space: 20 }) {
       Row() {
         // 返回按钮
-        Image($r('app.media.ic_public_close'))
+        Image($r('app.media.ic_public_back'))
           .width(30)
           .fillColor(Color.Black)
-          .margin({ right: 80 })
           .onClick(() => {
             promptAction.showToast({
-              message: '取消更改',
+              message: $r('app.string.cancel_changes'),
             })
             this.displayThemesPage = false
           })
 
         // 标题
-        Text('更换主题')
+        Text($r('app.string.change_theme'))
           .fontSize(23)
-          .width('30%')
+          .width('80%')
           .fontWeight(FontWeight.Bold)
+          .textAlign(TextAlign.Center)
 
         // 确认按钮
         Image($r('app.media.ic_public_todo'))
           .width(30)
           .fillColor(Color.Black)
-          .margin({ left: 80 })
           .onClick(() => {
             // 弹出提示框
             this.confirmDialog()
@@ -50,8 +48,9 @@ export struct ThemesPage {
       .width('100%')
 
       Row({ space: 20 }) {
+        //默认
         Column() {
-          Text('默认')
+          Text($r('app.string.default'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
@@ -60,14 +59,14 @@ export struct ThemesPage {
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '默认',
+            message: $r('app.string.default'),
           })
           this.selectedColor = '#BCCEDA'
         })
 
-
+        //粉色
         Column() {
-          Text('粉色')
+          Text($r('app.string.pink'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
@@ -76,7 +75,7 @@ export struct ThemesPage {
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '粉色',
+            message: $r('app.string.pink'),
           })
           this.selectedColor = '#FFBFCD'
         })
@@ -84,8 +83,9 @@ export struct ThemesPage {
       }
 
       Row({ space: 20 }) {
+        //灰色
         Column() {
-          Text('灰色')
+          Text($r('app.string.grey'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
@@ -94,90 +94,99 @@ export struct ThemesPage {
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '灰色',
+            message: $r('app.string.grey'),
           })
           this.selectedColor = '#808080'
         })
 
+        // 橙色
         Column() {
-          Text('橙色')
+          Text($r('app.string.orange'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
         }
-        .backgroundColor('#FFA500')
+        .backgroundColor('#eccc68')
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '橙色',
+            message: $r('app.string.orange'),
           })
-          this.selectedColor = '#FFA500'
+          this.selectedColor = '#eccc68'
         })
       }
 
       Row({ space: 20 }) {
+        //绿色
         Column() {
-          Text('浅绿色')
+          Text($r('app.string.green'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
         }
-        .backgroundColor('#2ecc71')
+        .backgroundColor('#a8bf8f')
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '浅绿色',
+            message: $r('app.string.green'),
           })
-          this.selectedColor = '#2ecc71'
+          this.selectedColor = '#a8bf8f'
         })
 
+        // 蓝色
         Column() {
-          Text('紫色')
+          Text($r('app.string.blue'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
         }
-        .backgroundColor('#9b59b6')
+        .backgroundColor('#87c0ca')
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '紫色',
+            message: $r('app.string.blue'),
           })
-          this.selectedColor = '#9b59b6'
+          this.selectedColor = '#87c0ca'
         })
+
       }
 
       Row({ space: 20 }) {
+        // 紫色
         Column() {
-          Text('蓝色')
+          Text($r('app.string.purple'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
         }
-        .backgroundColor('#8D9DFF')
+        .backgroundColor('#dcc7e1')
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '蓝色',
+            message: $r('app.string.purple'),
           })
-          this.selectedColor = '#8D9DFF'
+          this.selectedColor = '#dcc7e1'
         })
 
+
+        // 更多
         Column() {
-          Text('敬请期待')
+          Text($r('app.string.more'))
             .fontColor(Color.White)
             .TextStyle()
             .textAlign(TextAlign.Center)
 
-          Image($r('app.media.ic_gallery_photoedit_more'))
-            .width('50%')
-            .height('50%')
-            .margin({ top: 20 })
+          Text('?')
+            .fontSize(50)
+            .fontColor(Color.Black)
+            .fontWeight(FontWeight.Bold)
+            .textAlign(TextAlign.Center)
+            .margin({ top: 30 })
         }
         .Item()
         .onClick(() => {
           promptAction.showToast({
-            message: '敬请期待',
+            message: $r('app.string.more'),
           })
         })
       }
@@ -192,21 +201,21 @@ export struct ThemesPage {
 
   confirmDialog() {
     AlertDialog.show({
-      title: '提示',
-      message: '确认要更换主题吗？',
+      title: $r('app.string.prompt'),
+      message: $r('app.string.sure_change_theme'),
       autoCancel: true,
       alignment: DialogAlignment.Bottom,
       // 偏移量
       offset: { dx: 0, dy: -30 },
       // 主要按钮
       primaryButton: {
-        value: '取消',
+        value: $r('app.string.cancel'),
         action: () => {
         }
       },
       // 次要按钮
       secondaryButton: {
-        value: '确认',
+        value: $r('app.string.confirm'),
         action: () => {
           this.bgColor = this.selectedColor
         }

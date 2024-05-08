@@ -9,7 +9,7 @@
 
 import { TaskHelper } from '../helper/TaskHelper'
 import { TaskModel } from '../model/TaskModel'
-import { Prompt, promptAction, router } from '@kit.ArkUI'
+import { promptAction } from '@kit.ArkUI'
 
 
 @Preview
@@ -66,7 +66,7 @@ export struct ListPage {
       Row() {
         Column() {
           Text($r('app.string.all'))
-            .fontSize(18)
+            .fontSize(20)
           // 单选框，组为taskType
           Radio({ value: 'all', group: 'taskType' })
             .onChange((isSelect) => {
@@ -80,7 +80,7 @@ export struct ListPage {
 
         Column() {
           Text($r('app.string.todo'))
-            .fontSize(18)
+            .fontSize(20)
           Radio({ value: 'todo', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {
@@ -92,7 +92,7 @@ export struct ListPage {
 
         Column() {
           Text($r('app.string.finish'))
-            .fontSize(18)
+            .fontSize(20)
           Radio({ value: 'finish', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {
@@ -102,13 +102,17 @@ export struct ListPage {
             .checked(this.taskType == 'finish' ? true : false)
         }
       }
-      .width('100%')
+      .width('95%')
       .justifyContent(FlexAlign.SpaceAround)
+      .backgroundColor('#5Fffffff')
+      .borderRadius(15)
+      .padding(15)
+      .border({ width: 5, color: '#5Fffffff' })
 
       // 任务进度卡片
       Row() {
         Text($r('app.string.task_progress'))
-          .fontSize(24)
+          .fontSize(28)
           .fontWeight(FontWeight.Bold)
 
         Stack() {
@@ -121,10 +125,10 @@ export struct ListPage {
 
           Row() {
             Text(this.finishTask.toString())
-              .fontSize(18)
+              .fontSize(20)
               .fontColor($r('app.color.button_background'))
             Text('/ ' + this.totalTask.toString())
-              .fontSize(18)
+              .fontSize(20)
           }
         }
 
@@ -141,10 +145,10 @@ export struct ListPage {
           if (this.taskList.length == 0) {
             Text($r('app.string.no_task'))
               .height('50%')
-              .fontSize(20)
+              .fontSize(28)
               .fontColor(Color.Black)
               .fontWeight(FontWeight.Bold)
-              .margin({ top: 20, bottom: 150 })
+              .margin({ top: 15, bottom: 150 })
           } else {
             List({ space: 10 }) {
               ForEach(
