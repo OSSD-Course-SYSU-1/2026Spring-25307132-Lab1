@@ -7,48 +7,47 @@
  * @Description:
  **/
 import { promptAction, router } from '@kit.ArkUI'
+import { dialogRequest } from '@kit.AbilityKit'
 
 @Preview
 @Component
 export struct ThemesPage {
   @Link bgColor: string
+  @State selectedColor: string = ''
   @Link displayThemesPage: boolean
 
   build() {
     Column({ space: 20 }) {
-      Stack() {
+      Row() {
         // 返回按钮
-        Column() {
-          Image($r('app.media.ic_public_close'))
-            .width(30)
-            .fillColor(Color.Black)
-            .onClick(() => {
-              promptAction.showToast({
-                message: '返回',
-              })
+        Image($r('app.media.ic_public_close'))
+          .width(30)
+          .fillColor(Color.Black)
+          .margin({ right: 80 })
+          .onClick(() => {
+            promptAction.showToast({
+              message: '取消更改',
             })
-        }
-        .width('100%')
-        .alignItems(HorizontalAlign.Start)
+            this.displayThemesPage = false
+          })
 
         // 标题
         Text('更换主题')
           .fontSize(23)
+          .width('30%')
           .fontWeight(FontWeight.Bold)
 
-        Column() {
-          Image($r('app.media.ic_public_todo'))
-            .width(30)
-            .fillColor(Color.Black)
-            .onClick(() => {
-              promptAction.showToast({
-                message: '确认',
-              })
-            })
-        }
-        .width('100%')
-        .alignItems(HorizontalAlign.End)
+        // 确认按钮
+        Image($r('app.media.ic_public_todo'))
+          .width(30)
+          .fillColor(Color.Black)
+          .margin({ left: 80 })
+          .onClick(() => {
+            // 弹出提示框
+            this.confirmDialog()
+          })
       }
+      .width('100%')
 
       Row({ space: 20 }) {
         Column() {
@@ -63,7 +62,7 @@ export struct ThemesPage {
           promptAction.showToast({
             message: '默认',
           })
-          this.bgColor = '#BCCEDA'
+          this.selectedColor = '#BCCEDA'
         })
 
 
@@ -79,7 +78,7 @@ export struct ThemesPage {
           promptAction.showToast({
             message: '粉色',
           })
-          this.bgColor = '#FFBFCD'
+          this.selectedColor = '#FFBFCD'
         })
 
       }
@@ -97,7 +96,7 @@ export struct ThemesPage {
           promptAction.showToast({
             message: '灰色',
           })
-          this.bgColor = '#808080'
+          this.selectedColor = '#808080'
         })
 
         Column() {
@@ -112,7 +111,7 @@ export struct ThemesPage {
           promptAction.showToast({
             message: '橙色',
           })
-          this.bgColor = '#FFA500'
+          this.selectedColor = '#FFA500'
         })
       }
 
@@ -129,7 +128,7 @@ export struct ThemesPage {
           promptAction.showToast({
             message: '浅绿色',
           })
-          this.bgColor = '#2ecc71'
+          this.selectedColor = '#2ecc71'
         })
 
         Column() {
@@ -144,7 +143,7 @@ export struct ThemesPage {
           promptAction.showToast({
             message: '紫色',
           })
-          this.bgColor = '#9b59b6'
+          this.selectedColor = '#9b59b6'
         })
       }
 
@@ -161,7 +160,7 @@ export struct ThemesPage {
           promptAction.showToast({
             message: '蓝色',
           })
-          this.bgColor = '#8D9DFF'
+          this.selectedColor = '#8D9DFF'
         })
 
         Column() {
@@ -187,6 +186,32 @@ export struct ThemesPage {
     .height('100%')
     .backgroundColor(this.bgColor)
     .padding({ top: 30, left: 20, right: 20, bottom: 20 })
+  }
+
+  //确认弹窗提示函数
+
+  confirmDialog() {
+    AlertDialog.show({
+      title: '提示',
+      message: '确认要更换主题吗？',
+      autoCancel: true,
+      alignment: DialogAlignment.Bottom,
+      // 偏移量
+      offset: { dx: 0, dy: -30 },
+      // 主要按钮
+      primaryButton: {
+        value: '取消',
+        action: () => {
+        }
+      },
+      // 次要按钮
+      secondaryButton: {
+        value: '确认',
+        action: () => {
+          this.bgColor = this.selectedColor
+        }
+      }
+    })
   }
 }
 

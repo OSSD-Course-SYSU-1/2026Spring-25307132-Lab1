@@ -178,7 +178,8 @@ export struct ListPage {
                             oldTask.taskContent,
                             oldTask.taskColor,
                             value,
-                            oldTask.taskTime
+                            oldTask.taskTime,
+                            oldTask.bgColor
                           )
                           // 将新的任务模型替换任务列表中对应任务id的任务
                           this.taskList[taskIndex] = newTask

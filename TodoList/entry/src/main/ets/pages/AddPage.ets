@@ -93,6 +93,9 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#ff8280'
                   }
+                  promptAction.showToast({
+                    message: '红色',
+                  })
                 })
                 .checked(this.taskColor == '#ff8280' ? true : false)
             }
@@ -108,6 +111,9 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#ffb978'
                   }
+                  promptAction.showToast({
+                    message: '橙色',
+                  })
                 })
                 .checked(this.taskColor == '#ffb978' ? true : false)
             }
@@ -123,6 +129,9 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#f0eb6e'
                   }
+                  promptAction.showToast({
+                    message: '黄色',
+                  })
                 })
                 .checked(this.taskColor == '#f0eb6e' ? true : false)
             }
@@ -138,14 +147,15 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#85ff85'
                   }
+                  promptAction.showToast({
+                    message: '绿色',
+                  })
                 })
                 .checked(this.taskColor == '#85ff85' ? true : false)
             }
           }
 
           Row({ space: 10 }) {
-
-
             // 青色
             Column() {
               Radio({ value: 'Cyan', group: 'taskColor' })
@@ -157,6 +167,9 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#89f1f5'
                   }
+                  promptAction.showToast({
+                    message: '青色',
+                  })
                 })
                 .checked(this.taskColor == '#89f1f5' ? true : false)
             }
@@ -172,6 +185,9 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#8c9dff'
                   }
+                  promptAction.showToast({
+                    message: '蓝色',
+                  })
                 })
                 .checked(this.taskColor == '#8c9dff' ? true : false)
             }
@@ -187,6 +203,9 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#c39cff'
                   }
+                  promptAction.showToast({
+                    message: '紫色',
+                  })
                 })
                 .checked(this.taskColor == '#c39cff' ? true : false)
             }
@@ -202,6 +221,9 @@ export struct AddPage {
                   if (isSelect) {
                     this.taskColor = '#FFFFFF'
                   }
+                  promptAction.showToast({
+                    message: '白色',
+                  })
                 })
                 .checked(this.taskColor == '#FFFFFF' ? true : false)
             }
@@ -209,6 +231,10 @@ export struct AddPage {
         }
 
       }
+      .backgroundColor('#5Fffffff')
+      .borderRadius(9)
+      .padding(15)
+      .border({ width: 5, color: '#5Fffffff' })
 
       //提交按钮
       Button({
@@ -251,6 +277,7 @@ export struct AddPage {
             false,
             // 任务创建时间为当前时间
             this.taskTime,
+            this.bgColor
           )
           // 将新任务添加到任务列表中
           this.taskList.push(task)
