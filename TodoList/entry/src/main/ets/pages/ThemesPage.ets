@@ -204,7 +204,7 @@ export struct ThemesPage {
       title: $r('app.string.prompt'),
       message: $r('app.string.sure_change_theme'),
       autoCancel: true,
-      alignment: DialogAlignment.Bottom,
+      alignment: DialogAlignment.Center,
       // 偏移量
       offset: { dx: 0, dy: -30 },
       // 主要按钮
