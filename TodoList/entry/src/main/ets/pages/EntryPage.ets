@@ -7,7 +7,6 @@
  * @Description: 入场动画
  **/
 import router from '@ohos.router'
-import Prompt from '@system.prompt'
 import { promptAction } from '@kit.ArkUI';
 
 @Entry
@@ -32,7 +31,7 @@ struct EntryPage {
             .fontSize(25)
             .fontWeight(FontWeight.Bold)
             .fontStyle(FontStyle.Italic)
-          Text($r('app.string.Advertisement'))
+          Text($r('app.string.advertisement'))
             .fontSize(25)
             .fontWeight(FontWeight.Bold)
             .fontStyle(FontStyle.Italic)
