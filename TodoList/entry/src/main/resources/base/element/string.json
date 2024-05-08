@@ -125,12 +125,56 @@
       "value": "purple"
     },
     {
+      "name": "red",
+      "value": "red"
+    },
+    {
+      "name": "yellow",
+      "value": "yellow"
+    },
+    {
+      "name": "cyan",
+      "value": "cyan"
+    },
+    {
+      "name": "white",
+      "value": "white"
+    },
+    {
       "name": "more",
-      "value": "Please look forward"
+      "value": "more..."
     },
     {
       "name": "advertisement",
       "value": "TodoList,Make life easy ~"
+    },
+    {
+      "name": "change_text",
+      "value": "Change Text"
+    },
+    {
+      "name": "sure_change_text",
+      "value": "Are you sure change text?"
+    },
+    {
+      "name": "change_succeeded",
+      "value": "Change is successful and takes effect after restart"
+    },
+    {
+      "name": "task_content",
+      "value": "Task content :"
+    },
+    {
+      "name": "create_time",
+      "value": "Create time :"
+    },
+    {
+      "name": "click_modify",
+      "value": "Click Modify"
+    },
+    {
+      "name": "importance",
+      "value": "Importance Degree "
     }
   ]
 }

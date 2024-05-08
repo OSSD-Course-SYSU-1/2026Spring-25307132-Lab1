@@ -31,6 +31,10 @@ export struct ListPage {
   @State textTime: string = ''
   @Link bgColor: string
 
+  aboutToAppear(): void {
+    TaskHelper.readTaskList()
+  }
+
   aboutToDisappear() {
     this.dialogController = null
   }
@@ -384,14 +388,14 @@ struct CustomDialogShow {
 
   build() {
     Column() {
-      Text('任务内容：')
+      Text($r('app.string.task_content'))
         .fontSize(15)
         .margin({ top: 10, bottom: 10 })
       Text(this.textContent)
         .fontSize(20)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 10, bottom: 10 })
-      Text('创建时间：')
+      Text($r('app.string.create_time'))
         .fontSize(15)
         .margin({ top: 10, bottom: 10 })
       Text(this.textTime)
@@ -399,7 +403,7 @@ struct CustomDialogShow {
         .fontWeight(FontWeight.Bold)
         .margin({ top: 10, bottom: 10 })
 
-      Button('点击修改')
+      Button($r('app.string.click_modify'))
         .onClick(() => {
           if (this.dialogController != null) {
             this.dialogController.open()
@@ -420,31 +424,31 @@ struct CustomDialogModify {
 
   build() {
     Column() {
-      Text('更改文本').fontSize(20).margin({ top: 10, bottom: 10 })
+      Text($r('app.string.change_text')).fontSize(20).margin({ top: 10, bottom: 10 })
       TextInput({ placeholder: '', text: this.textContent }).height(60).width('90%')
         .onChange((value: string) => {
           this.textContent = value
         })
-      Text('是否更改文本？').fontSize(16).margin({ bottom: 10 })
+      Text($r('app.string.sure_change_text')).fontSize(16).margin({ bottom: 10 })
       Flex({ justifyContent: FlexAlign.SpaceAround }) {
-        Button('取消')
+        Button($r('app.string.cancel'))
           .onClick(() => {
             if (this.controllerTwo != undefined) {
               this.controllerTwo.close()
               console.info('cancel')
               promptAction.showToast({
-                message: '取消更改'
+                message: $r('app.string.cancel_changes')
               })
             }
           }).backgroundColor(0xffffff).fontColor(Color.Black)
-        Button('确定')
+        Button($r('app.string.confirm'))
           .onClick(() => {
             if (this.controllerTwo != undefined) {
               this.inputValue = this.textContent
               this.controllerTwo.close()
-              console.info('confirm')
+              TaskHelper.readTaskList()
               promptAction.showToast({
-                message: '更改成功'
+                message: $r('app.string.change_succeeded')
               })
             }
           }).backgroundColor(0xffffff).fontColor(Color.Red)

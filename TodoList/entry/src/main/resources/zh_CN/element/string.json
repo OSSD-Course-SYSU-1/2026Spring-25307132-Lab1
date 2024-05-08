@@ -131,6 +131,50 @@
     {
       "name": "advertisement",
       "value": "待办清单，让生活简单点~"
+    },
+    {
+      "name": "change_text",
+      "value": "更改文本"
+    },
+    {
+      "name": "sure_change_text",
+      "value": "是否更改文本？"
+    },
+    {
+      "name": "change_succeeded",
+      "value": "更改成功，重启后生效"
+    },
+    {
+      "name": "task_content",
+      "value": "任务内容："
+    },
+    {
+      "name": "create_time",
+      "value": "创建时间："
+    },
+    {
+      "name": "click_modify",
+      "value": "点击修改"
+    },
+    {
+      "name": "importance",
+      "value": "重要程度"
+    },
+    {
+      "name": "red",
+      "value": "红色"
+    },
+    {
+      "name": "yellow",
+      "value": "黄色"
+    },
+    {
+      "name": "cyan",
+      "value": "青色"
+    },
+    {
+      "name": "white",
+      "value": "白色"
     }
   ]
 }

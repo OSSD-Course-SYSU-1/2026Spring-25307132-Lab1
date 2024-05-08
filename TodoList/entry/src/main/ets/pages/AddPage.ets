@@ -72,12 +72,12 @@ export struct AddPage {
       // 任务颜色
       Row({ space: 10 }) {
         Column({ space: 5 }) {
-          Text('重要')
-            .fontSize(19)
-          Text('程度')
-            .fontSize(19)
+          Text() {
+            Span($r('app.string.importance'))
+          }
+          .fontSize(19)
         }
-        .width('20%')
+        .width('40%')
         .alignItems(HorizontalAlign.Start)
 
         Column({ space: 5 }) {
@@ -94,7 +94,7 @@ export struct AddPage {
                     this.taskColor = '#ff8280'
                   }
                   promptAction.showToast({
-                    message: '红色',
+                    message: $r('app.string.red'),
                   })
                 })
                 .checked(this.taskColor == '#ff8280' ? true : false)
@@ -112,7 +112,7 @@ export struct AddPage {
                     this.taskColor = '#ffb978'
                   }
                   promptAction.showToast({
-                    message: '橙色',
+                    message: $r('app.string.orange'),
                   })
                 })
                 .checked(this.taskColor == '#ffb978' ? true : false)
@@ -130,7 +130,7 @@ export struct AddPage {
                     this.taskColor = '#f0eb6e'
                   }
                   promptAction.showToast({
-                    message: '黄色',
+                    message: $r('app.string.yellow'),
                   })
                 })
                 .checked(this.taskColor == '#f0eb6e' ? true : false)
@@ -148,7 +148,7 @@ export struct AddPage {
                     this.taskColor = '#85ff85'
                   }
                   promptAction.showToast({
-                    message: '绿色',
+                    message: $r('app.string.green'),
                   })
                 })
                 .checked(this.taskColor == '#85ff85' ? true : false)
@@ -168,7 +168,7 @@ export struct AddPage {
                     this.taskColor = '#89f1f5'
                   }
                   promptAction.showToast({
-                    message: '青色',
+                    message: $r('app.string.cyan'),
                   })
                 })
                 .checked(this.taskColor == '#89f1f5' ? true : false)
@@ -186,7 +186,7 @@ export struct AddPage {
                     this.taskColor = '#8c9dff'
                   }
                   promptAction.showToast({
-                    message: '蓝色',
+                    message: $r('app.string.blue'),
                   })
                 })
                 .checked(this.taskColor == '#8c9dff' ? true : false)
@@ -204,7 +204,7 @@ export struct AddPage {
                     this.taskColor = '#c39cff'
                   }
                   promptAction.showToast({
-                    message: '紫色',
+                    message: $r('app.string.purple'),
                   })
                 })
                 .checked(this.taskColor == '#c39cff' ? true : false)
@@ -222,7 +222,7 @@ export struct AddPage {
                     this.taskColor = '#FFFFFF'
                   }
                   promptAction.showToast({
-                    message: '白色',
+                    message: $r('app.string.white'),
                   })
                 })
                 .checked(this.taskColor == '#FFFFFF' ? true : false)
