@@ -9,7 +9,7 @@
 
 import { TaskHelper } from '../helper/TaskHelper'
 import { TaskModel } from '../model/TaskModel'
-import { Prompt, promptAction } from '@kit.ArkUI'
+import { Prompt, promptAction, router } from '@kit.ArkUI'
 
 
 @Preview
@@ -17,6 +17,7 @@ import { Prompt, promptAction } from '@kit.ArkUI'
 export struct ListPage {
   //显示添加页面的布尔值
   @Link displayAddPage: boolean
+  @Link displayThemesPage: boolean
   //任务列表
   @Link taskList: Array<TaskModel>
   //任务类型 默认为全部
@@ -28,104 +29,7 @@ export struct ListPage {
   @State textContent: string = ''
   @State inputValue: string = ''
   @State textTime: string = ''
-
-  // 处理任务更改
-  handleTaskChange() {
-    //2.更新任务总数量
-    this.totalTask = this.taskList.length
-    //2.更新已完成任务数量
-    this.finishTask = this.taskList.filter(item => item.isCompleted).length
-
-  }
-
-  //获取任务列表
-  getTaskList(): Array<TaskModel> {
-    if (this.taskType == 'todo') {
-      return this.taskList.filter((item) => {
-        // 如果任务未完成，则返回true
-        if (!item.isCompleted) {
-          return true
-        }
-        return false
-      })
-      // 如果任务类型为finish，则返回已完成的任务列表
-    } else if (this.taskType == 'finish') {
-      return this.taskList.filter((item) => {
-        // 如果任务已完成，则返回true
-        if (item.isCompleted) {
-          return true
-        }
-        return false;
-      })
-    }
-    // 如果任务类型为all，则返回任务列表
-    return this.taskList
-    // 如果任务类型为todo，则返回未完成的任务列表
-  }
-
-  //删除弹窗提示函数
-  deleteTask(taskId: number) {
-    // 弹出提示框
-    AlertDialog.show({
-      title: $r('app.string.delete'),
-      message: $r('app.string.sure_delete'),
-      autoCancel: true,
-      alignment: DialogAlignment.Bottom,
-      // 偏移量
-      offset: { dx: 0, dy: -30 },
-      // 主要按钮
-      primaryButton: {
-        value: $r('app.string.no'),
-        action: () => {
-        }
-      },
-      // 次要按钮
-      secondaryButton: {
-        value: $r('app.string.yes'),
-        action: () => {
-          // 根据任务id获取任务索引
-          let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, taskId)
-          // 从任务列表中删除任务
-          this.taskList.splice(taskIndex, 1)
-          this.handleTaskChange()
-        }
-      }
-    })
-
-  }
-
-  @Builder
-  deleteButton(taskId: number) {
-    //删除按钮
-    Button() {
-      Image($r('app.media.ic_public_delete_filled'))
-        .fillColor(Color.White)
-        .width(20)
-    }
-    .width(40)
-    .height(40)
-    .type(ButtonType.Circle)
-    .backgroundColor(Color.Red)
-    .margin(5)
-    .onClick(() => {
-      this.deleteTask(taskId)
-    })
-  }
-
-  dialogController: CustomDialogController | null = new CustomDialogController({
-    builder: CustomDialogShow({
-      textContent: $textContent,
-      inputValue: $inputValue,
-      textTime: $textTime
-    }),
-    cancel: this.exitApp,
-    autoCancel: true,
-    alignment: DialogAlignment.Center,
-    offset: { dx: 0, dy: -20 },
-    gridCount: 4,
-    customStyle: false,
-    cornerRadius: 10,
-  })
+  @Link bgColor: string
 
   aboutToDisappear() {
     this.dialogController = null
@@ -138,11 +42,25 @@ export struct ListPage {
   //构建函数
   build() {
     Column({ space: 10 }) {
-      //标题
-      Text($r('app.string.my_task'))
-        .fontSize(23)
-        .fontWeight(FontWeight.Bold)
-        .margin({ bottom: 10 })
+      Stack() {
+        // 标题
+        Text($r('app.string.my_task'))
+          .fontSize(23)
+          .fontWeight(FontWeight.Bold)
+        // 主题按钮
+        Column() {
+          Image($r('app.media.ic_public_themes'))
+            .width(30)
+            .fillColor(Color.Black)
+            .onClick(() => {
+              this.displayThemesPage = true
+            })
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.End)
+
+      }
+      .margin({ bottom: 10 })
 
       //三个按钮可选项
       Row() {
@@ -324,9 +242,107 @@ export struct ListPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor($r('app.color.background'))
+    .backgroundColor(this.bgColor)
     .padding({ top: 20, left: 20, right: 20, bottom: 20 })
   }
+
+  // 处理任务更改
+  handleTaskChange() {
+    //2.更新任务总数量
+    this.totalTask = this.taskList.length
+    //2.更新已完成任务数量
+    this.finishTask = this.taskList.filter(item => item.isCompleted).length
+
+  }
+
+  //获取任务列表
+  getTaskList(): Array<TaskModel> {
+    if (this.taskType == 'todo') {
+      return this.taskList.filter((item) => {
+        // 如果任务未完成，则返回true
+        if (!item.isCompleted) {
+          return true
+        }
+        return false
+      })
+      // 如果任务类型为finish，则返回已完成的任务列表
+    } else if (this.taskType == 'finish') {
+      return this.taskList.filter((item) => {
+        // 如果任务已完成，则返回true
+        if (item.isCompleted) {
+          return true
+        }
+        return false;
+      })
+    }
+    // 如果任务类型为all，则返回任务列表
+    return this.taskList
+    // 如果任务类型为todo，则返回未完成的任务列表
+  }
+
+  //删除弹窗提示函数
+  deleteTask(taskId: number) {
+    // 弹出提示框
+    AlertDialog.show({
+      title: $r('app.string.delete'),
+      message: $r('app.string.sure_delete'),
+      autoCancel: true,
+      alignment: DialogAlignment.Bottom,
+      // 偏移量
+      offset: { dx: 0, dy: -30 },
+      // 主要按钮
+      primaryButton: {
+        value: $r('app.string.no'),
+        action: () => {
+        }
+      },
+      // 次要按钮
+      secondaryButton: {
+        value: $r('app.string.yes'),
+        action: () => {
+          // 根据任务id获取任务索引
+          let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, taskId)
+          // 从任务列表中删除任务
+          this.taskList.splice(taskIndex, 1)
+          this.handleTaskChange()
+        }
+      }
+    })
+
+  }
+
+  @Builder
+  deleteButton(taskId: number) {
+    //删除按钮
+    Button() {
+      Image($r('app.media.ic_public_delete_filled'))
+        .fillColor(Color.White)
+        .width(20)
+    }
+    .width(40)
+    .height(40)
+    .type(ButtonType.Circle)
+    .backgroundColor(Color.Red)
+    .margin(5)
+    .onClick(() => {
+      this.deleteTask(taskId)
+    })
+  }
+
+  dialogController: CustomDialogController | null = new CustomDialogController({
+    builder: CustomDialogShow({
+      textContent: $textContent,
+      inputValue: $inputValue,
+      textTime: $textTime
+    }),
+    cancel: this.exitApp,
+    autoCancel: true,
+    alignment: DialogAlignment.Center,
+    offset: { dx: 0, dy: -20 },
+    gridCount: 4,
+    customStyle: false,
+    cornerRadius: 10,
+  })
 }
 
 //统一的卡片样式

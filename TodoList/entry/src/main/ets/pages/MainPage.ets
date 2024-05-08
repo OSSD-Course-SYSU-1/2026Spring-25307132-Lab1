@@ -10,18 +10,21 @@ import { TaskHelper } from '../helper/TaskHelper'
 import { AddPage } from './AddPage'
 import { ListPage } from './ListPage'
 import { TaskModel } from '../model/TaskModel'
+import { ThemesPage } from './ThemesPage'
 
 @Entry
 @Component
 struct MainPage {
   // 是否显示添加页面
   @State displayAddPage: boolean = false
+  @State displayThemesPage: boolean = false
   // 任务列表
   @State @Watch('saveTaskList') taskList: Array<TaskModel> = []
   // 总任务数量
   @State totalTask: number = 0
   // 己完成任务数量
   @State finishTask: number = 0
+  @State bgColor: string = '#BCCEDA'
 
   saveTaskList() {
     TaskHelper.saveTaskList(this.taskList)
@@ -37,14 +40,22 @@ struct MainPage {
         displayAddPage: $displayAddPage,
         taskList: $taskList,
         totalTask: $totalTask,
-        finishTask: $finishTask
+        finishTask: $finishTask,
+        bgColor: $bgColor
+      })
+    } else if (this.displayThemesPage) {
+      ThemesPage({
+        displayThemesPage: $displayThemesPage,
+        bgColor: $bgColor
       })
     } else {
       ListPage({
         displayAddPage: $displayAddPage,
+        displayThemesPage: $displayThemesPage,
         taskList: $taskList,
         totalTask: $totalTask,
-        finishTask: $finishTask
+        finishTask: $finishTask,
+        bgColor: $bgColor,
       })
     }
   }

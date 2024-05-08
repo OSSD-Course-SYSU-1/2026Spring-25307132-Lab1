@@ -31,6 +31,7 @@ export struct AddPage {
   @Link totalTask: number
   //已完成任务数量
   @Link finishTask: number
+  @Link bgColor: string
 
   build() {
     Column({ space: 20 }) {
@@ -270,7 +271,7 @@ export struct AddPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor($r('app.color.background'))
+    .backgroundColor(this.bgColor)
     .padding({ top: 30, left: 20, right: 20, bottom: 20 })
   }
 }
