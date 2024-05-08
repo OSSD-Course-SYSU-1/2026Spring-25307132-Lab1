@@ -23,9 +23,6 @@ export struct ThemesPage {
           .width(30)
           .fillColor(Color.Black)
           .onClick(() => {
-            promptAction.showToast({
-              message: $r('app.string.cancel_changes'),
-            })
             this.displayThemesPage = false
           })
 
