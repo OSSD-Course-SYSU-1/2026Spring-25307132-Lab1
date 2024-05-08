@@ -24,7 +24,7 @@ export struct AddPage {
   // 任务颜色
   @State taskColor: string = '#FFFFFF'
   // 任务时间
-  @State taskTime: string = new Date().toLocaleString()
+  @State taskTime: string = this.getCurrentTime24HourFormat()
   // 任务列表
   @Link taskList: Array<TaskModel>
   //总任务数量
@@ -299,5 +299,16 @@ export struct AddPage {
     .height('100%')
     .backgroundColor(this.bgColor)
     .padding({ top: 30, left: 20, right: 20, bottom: 20 })
+  }
+
+  getCurrentTime24HourFormat(): string {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    return `${year}/${month}/${day}  ${hours}:${minutes}:${seconds}`;
   }
 }
