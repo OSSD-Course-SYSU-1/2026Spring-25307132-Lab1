@@ -4,7 +4,7 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2024/5/8 14:35
- * @Description:
+ * @Description: 主题换肤页
  **/
 import { promptAction } from '@kit.ArkUI'
 
