@@ -9,7 +9,7 @@
 
 import systemDateTime from '@ohos.systemDateTime'
 import promptAction from '@ohos.promptAction'
-import { TaskModel } from '../model/TaskModel'
+import { TaskModel } from '../../model/TaskModel'
 
 
 @Preview

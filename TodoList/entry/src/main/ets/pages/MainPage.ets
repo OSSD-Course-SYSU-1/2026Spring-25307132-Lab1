@@ -7,14 +7,19 @@
  * @Description: Index页面 主要用来 调用页面和函数
  **/
 import { TaskHelper } from '../helper/TaskHelper'
-import { AddPage } from './AddPage'
-import { ListPage } from './ListPage'
+import { AddPage } from './main/AddPage'
+import { ListPage } from './main/ListPage'
 import { TaskModel } from '../model/TaskModel'
-import { ThemesPage } from './ThemesPage'
+import { ThemesPage } from './main/ThemesPage'
+import { CalendarPage } from './main/CalendarPage'
+import { TimePage } from './main/TimePage'
+import { UserPage } from './user/UserPage'
+import { NavBar } from '../common/component/NavBar'
 
 @Entry
 @Component
 struct MainPage {
+  @State currentIndex: number = 0
   // 是否显示添加页面
   @State displayAddPage: boolean = false
   @State displayThemesPage: boolean = false
@@ -35,28 +40,48 @@ struct MainPage {
   }
 
   build() {
-    if (this.displayAddPage) {
-      AddPage({
-        displayAddPage: $displayAddPage,
-        taskList: $taskList,
-        totalTask: $totalTask,
-        finishTask: $finishTask,
-        bgColor: $bgColor
-      })
-    } else if (this.displayThemesPage) {
-      ThemesPage({
-        displayThemesPage: $displayThemesPage,
-        bgColor: $bgColor
-      })
-    } else {
-      ListPage({
-        displayAddPage: $displayAddPage,
-        displayThemesPage: $displayThemesPage,
-        taskList: $taskList,
-        totalTask: $totalTask,
-        finishTask: $finishTask,
-        bgColor: $bgColor,
+    Column() {
+      // 页面内容
+      Scroll() {
+        if (this.currentIndex == 0) {
+          ListPage({
+            displayAddPage: $displayAddPage,
+            displayThemesPage: $displayThemesPage,
+            taskList: $taskList,
+            totalTask: $totalTask,
+            finishTask: $finishTask,
+            bgColor: $bgColor,
+          })
+          // if (this.displayAddPage) {
+          //   AddPage({
+          //     displayAddPage: $displayAddPage,
+          //     taskList: $taskList,
+          //     totalTask: $totalTask,
+          //     finishTask: $finishTask,
+          //     bgColor: $bgColor
+          //   })
+          // }
+          // if(this.displayThemesPage){
+          //   ThemesPage({
+          //     displayThemesPage: $displayThemesPage,
+          //     bgColor: $bgColor
+          //   })
+          // }
+        } else if (this.currentIndex == 1) {
+          CalendarPage()
+        } else if (this.currentIndex == 2) {
+          TimePage()
+        } else if (this.currentIndex == 3) {
+          UserPage()
+        }
+      }
+
+      // 导航栏
+      NavBar({
+        currentIndex: $currentIndex
       })
     }
+    .height('100%')
+    .justifyContent(FlexAlign.SpaceBetween)
   }
 }

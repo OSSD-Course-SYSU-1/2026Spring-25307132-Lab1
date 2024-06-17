@@ -33,12 +33,16 @@ export class TaskHelper {
   // 读取任务列表
   static readTaskList(): Array<TaskModel> {
     // 读取任务数据
-    let jsonData:string = FileHelper.readJsonData('task.data')
-    console.info("jsonData=====",jsonData);
+    let jsonData: string = FileHelper.readJsonData('task.data')
+    console.info("jsonData=====", jsonData);
     // 创建任务列表
     let taskList: Array<TaskModel> = []
     // 将json数据赋值给任务列表
-    taskList = JSON.parse(jsonData)
+    try {
+      taskList = JSON.parse(jsonData)
+    } catch (e) {
+      console.info("jsonData=====", e);
+    }
     // 返回任务列表
     return taskList
   }

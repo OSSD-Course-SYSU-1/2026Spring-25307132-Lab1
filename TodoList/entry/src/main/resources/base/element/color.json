@@ -43,6 +43,22 @@
     {
       "name": "button_purple",
       "value": "#c39cff"
+    },
+    {
+      "name": "primary_blue",
+      "value": "#1c54e3"
+    },
+    {
+      "name": "secondary_blue",
+      "value": "#EFF2FF"
+    },
+    {
+      "name": "text_gray",
+      "value": "#AAAAAA"
+    },
+    {
+      "name": "background_gray",
+      "value": "#F2F2F2"
     }
   ]
 }

@@ -1,6 +1,13 @@
 {
   "src": [
-    "pages/EntryPage",
-    "pages/MainPage"
+    "pages/Index",
+    "pages/MainPage",
+    "pages/enter/EnterPage",
+    "pages/enter/ForgetPwdPage",
+    "pages/enter/LoginPage",
+    "pages/enter/RegisterPage",
+    "pages/main/CalendarPage",
+    "pages/main/TimePage",
+    "pages/user/UserPage"
   ]
 }
