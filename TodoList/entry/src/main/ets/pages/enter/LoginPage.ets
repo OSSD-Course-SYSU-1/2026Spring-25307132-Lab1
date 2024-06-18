@@ -12,8 +12,8 @@ import { Prompt, router } from '@kit.ArkUI';
 @Entry
 @Component
 export struct LoginPage {
-  @State username: string = '123123';
-  @State password: string = '123123';
+  @State username: string = '';
+  @State password: string = '';
   // @State url: string = CommonConstants.login_url;
   @State isVisibility: boolean = false;
   @State agree: boolean = false;
@@ -47,7 +47,6 @@ export struct LoginPage {
               Image($r('app.media.ic_public_contacts'))
                 .width('10%')
                 .fillColor(Color.Black)
-
 
               TextInput({ placeholder: '请输入用户名', text: this.username })
                 .fontColor(Color.Black)
@@ -93,23 +92,11 @@ export struct LoginPage {
               .backgroundColor($r('app.color.primary_blue'))
               .width(220)
               .onClick(() => {
-                // //如果网络没有连接
-                // if (!http.createHttp()) {
-                //   Prompt.showToast({
-                //     message: '网络未连接，请检查网络'
-                //   })
-                // } else if (this.username == '' || this.password == '') {
-                //   Prompt.showToast({
-                //     message: '用户名或密码不能为空'
-                //   })
-                // } else {
-                //   this.isVisibility = true
-                //   // 延时跳转
-                //   setTimeout(() => {
-                //     this.login(this.username, this.password)
-                //   }, 2000)
-                // }
-                if (!this.agree) {
+                if (this.username == '' || this.password == '') {
+                  Prompt.showToast({
+                    message: '用户名或密码不能为空'
+                  })
+                } else if (!this.agree) {
                   Prompt.showToast({
                     message: '请勾选同意协议'
                   })
@@ -117,9 +104,6 @@ export struct LoginPage {
                   Prompt.showToast({
                     message: '登录'
                   })
-                  // router.pushUrl({
-                  //   url: 'pages/main/ListPage'
-                  // })
                 }
               })
 
