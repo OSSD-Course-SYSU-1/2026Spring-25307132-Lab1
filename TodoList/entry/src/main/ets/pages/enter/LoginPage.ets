@@ -105,6 +105,12 @@ export struct LoginPage {
                   Prompt.showToast({
                     message: '登录'
                   })
+                  this.isVisibility = true
+                  setTimeout(() => {
+                    router.replaceUrl({
+                      url: 'pages/MainPage'
+                    })
+                  }, 2000)
                 }
               })
 

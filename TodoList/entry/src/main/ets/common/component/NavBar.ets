@@ -1,5 +1,5 @@
 /**
- * @Project: WithDrawal
+ * @Project: TodoList
  * @File: NavBar.ets
  * @IDE: DevEco Studio
  * @Author: 'Liu'
@@ -18,7 +18,7 @@ export struct NavBar {
     new NavItem($r('app.media.ic_public_notes_filled'), $r('app.media.ic_public_notes')),
     new NavItem($r('app.media.ic_public_calendar_filled'), $r('app.media.ic_public_calendar')),
     new NavItem($r('app.media.ic_public_time_filled'), $r('app.media.ic_public_time')),
-    new NavItem($r('app.media.ic_public_contacts'), $r('app.media.ic_public_contacts_filled'))
+    new NavItem($r('app.media.ic_public_contacts_filled'), $r('app.media.ic_public_contacts'))
   ]
 
   build() {

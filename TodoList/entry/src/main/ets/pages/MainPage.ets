@@ -7,10 +7,10 @@
  * @Description: Index页面 主要用来 调用页面和函数
  **/
 import { TaskHelper } from '../helper/TaskHelper'
-import { AddPage } from './main/AddPage'
-import { ListPage } from './main/ListPage'
+import { AddPage } from './main/home/AddPage'
+import { ListPage } from './main/home/ListPage'
 import { TaskModel } from '../model/TaskModel'
-import { ThemesPage } from './main/ThemesPage'
+import { ThemesPage } from './main/home/ThemesPage'
 import { CalendarPage } from './main/CalendarPage'
 import { TimePage } from './main/TimePage'
 import { UserPage } from './user/UserPage'
@@ -29,7 +29,7 @@ struct MainPage {
   @State totalTask: number = 0
   // 己完成任务数量
   @State finishTask: number = 0
-  @State bgColor: string = '#BCCEDA'
+  @State bgColor: string = '#F7F7F7'
 
   saveTaskList() {
     TaskHelper.saveTaskList(this.taskList)
@@ -42,7 +42,7 @@ struct MainPage {
   build() {
     Column() {
       // 页面内容
-      Scroll() {
+      Row() {
         if (this.currentIndex == 0) {
           ListPage({
             displayAddPage: $displayAddPage,
@@ -52,27 +52,27 @@ struct MainPage {
             finishTask: $finishTask,
             bgColor: $bgColor,
           })
-          // if (this.displayAddPage) {
-          //   AddPage({
-          //     displayAddPage: $displayAddPage,
-          //     taskList: $taskList,
-          //     totalTask: $totalTask,
-          //     finishTask: $finishTask,
-          //     bgColor: $bgColor
-          //   })
-          // }
-          // if(this.displayThemesPage){
-          //   ThemesPage({
-          //     displayThemesPage: $displayThemesPage,
-          //     bgColor: $bgColor
-          //   })
-          // }
         } else if (this.currentIndex == 1) {
           CalendarPage()
         } else if (this.currentIndex == 2) {
           TimePage()
         } else if (this.currentIndex == 3) {
           UserPage()
+        }
+        if (this.displayAddPage) {
+          AddPage({
+            displayAddPage: $displayAddPage,
+            taskList: $taskList,
+            totalTask: $totalTask,
+            finishTask: $finishTask,
+            bgColor: $bgColor
+          })
+        }
+        if (this.displayThemesPage) {
+          ThemesPage({
+            displayThemesPage: $displayThemesPage,
+            bgColor: $bgColor
+          })
         }
       }
 

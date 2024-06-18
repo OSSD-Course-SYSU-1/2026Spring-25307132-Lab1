@@ -1,5 +1,5 @@
 /**
- * @Project: WithDrawal
+ * @Project: TodoList
  * @File: NavBarImage.ets
  * @IDE: DevEco Studio
  * @Author: 'Liu'

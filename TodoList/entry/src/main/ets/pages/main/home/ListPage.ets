@@ -7,8 +7,8 @@
  * @Description: 任务列表页面
  **/
 
-import { TaskHelper } from '../../helper/TaskHelper'
-import { TaskModel } from '../../model/TaskModel'
+import { TaskHelper } from '../../../helper/TaskHelper'
+import { TaskModel } from '../../../model/TaskModel'
 import { promptAction, router } from '@kit.ArkUI'
 
 @Preview
@@ -257,7 +257,7 @@ export struct ListPage {
 
     }
     .width('100%')
-    .height('100%')
+    .height('90%')
     .backgroundColor(this.bgColor)
     .padding({ top: 20, left: 20, right: 20, bottom: 20 })
   }
