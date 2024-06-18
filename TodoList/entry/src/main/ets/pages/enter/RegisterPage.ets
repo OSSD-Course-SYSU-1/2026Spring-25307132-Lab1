@@ -134,7 +134,13 @@ export struct RegisterPage {
                 .width('80%')
                 .showPasswordIcon(true)
                 .onChange((value) => {
-                  this.phone = value
+                  if (value.length != 11 || !value.match(/^1[3-9]\d{9}$/)) {
+                    Prompt.showToast({
+                      message: '手机号格式不正确，请重新输入'
+                    })
+                  } else {
+                    this.phone = value
+                  }
                 })
             }
           }
@@ -151,10 +157,6 @@ export struct RegisterPage {
                 if (this.username == '' || this.password == '' || this.phone == '') {
                   Prompt.showToast({
                     message: '用户名或密码不能为空'
-                  })
-                } else if (this.phone.length != 11) {
-                  Prompt.showToast({
-                    message: '手机号格式不正确'
                   })
                 } else {
                   Prompt.showToast({

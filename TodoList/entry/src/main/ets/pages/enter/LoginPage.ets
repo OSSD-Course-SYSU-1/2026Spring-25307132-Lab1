@@ -22,7 +22,8 @@ export struct LoginPage {
     Column() {
       // 返回
       TitleNavBar({
-        title: '登录'
+        title: '登录',
+        isBack: false
       })
 
       Row() {
