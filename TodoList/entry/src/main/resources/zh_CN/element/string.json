@@ -70,7 +70,7 @@
     },
     {
       "name": "no_task",
-      "value": "太棒了，你的任务都完成了！"
+      "value": "暂无任务，请添加"
     },
     {
       "name": "cancel_changes",

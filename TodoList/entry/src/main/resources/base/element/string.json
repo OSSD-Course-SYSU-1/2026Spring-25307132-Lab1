@@ -70,7 +70,7 @@
     },
     {
       "name": "no_task",
-      "value": "Great, You have completed all your tasks!"
+      "value": "No task, Please add the first ！"
     },
     {
       "name": "cancel_changes",

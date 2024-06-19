@@ -7,19 +7,14 @@
  * @Description: Index页面 主要用来 调用页面和函数
  **/
 import { TaskHelper } from '../helper/TaskHelper'
-import { AddPage } from './main/home/AddPage'
-import { ListPage } from './main/home/ListPage'
+import { AddPage } from './AddPage'
+import { ListPage } from './ListPage'
 import { TaskModel } from '../model/TaskModel'
-import { ThemesPage } from './main/home/ThemesPage'
-import { CalendarPage } from './main/CalendarPage'
-import { TimePage } from './main/TimePage'
-import { UserPage } from './user/UserPage'
-import { NavBar } from '../common/component/NavBar'
+import { ThemesPage } from './ThemesPage'
 
 @Entry
 @Component
 struct MainPage {
-  @State currentIndex: number = 0
   // 是否显示添加页面
   @State displayAddPage: boolean = false
   @State displayThemesPage: boolean = false
@@ -29,7 +24,7 @@ struct MainPage {
   @State totalTask: number = 0
   // 己完成任务数量
   @State finishTask: number = 0
-  @State bgColor: string = '#F7F7F7'
+  @State bgColor: string = '#BCCEDA'
 
   saveTaskList() {
     TaskHelper.saveTaskList(this.taskList)
@@ -40,48 +35,28 @@ struct MainPage {
   }
 
   build() {
-    Column() {
-      // 页面内容
-      Row() {
-        if (this.currentIndex == 0) {
-          ListPage({
-            displayAddPage: $displayAddPage,
-            displayThemesPage: $displayThemesPage,
-            taskList: $taskList,
-            totalTask: $totalTask,
-            finishTask: $finishTask,
-            bgColor: $bgColor,
-          })
-        } else if (this.currentIndex == 1) {
-          CalendarPage()
-        } else if (this.currentIndex == 2) {
-          TimePage()
-        } else if (this.currentIndex == 3) {
-          UserPage()
-        }
-        if (this.displayAddPage) {
-          AddPage({
-            displayAddPage: $displayAddPage,
-            taskList: $taskList,
-            totalTask: $totalTask,
-            finishTask: $finishTask,
-            bgColor: $bgColor
-          })
-        }
-        if (this.displayThemesPage) {
-          ThemesPage({
-            displayThemesPage: $displayThemesPage,
-            bgColor: $bgColor
-          })
-        }
-      }
-
-      // 导航栏
-      NavBar({
-        currentIndex: $currentIndex
+    if (this.displayAddPage) {
+      AddPage({
+        displayAddPage: $displayAddPage,
+        taskList: $taskList,
+        totalTask: $totalTask,
+        finishTask: $finishTask,
+        bgColor: $bgColor
+      })
+    } else if (this.displayThemesPage) {
+      ThemesPage({
+        displayThemesPage: $displayThemesPage,
+        bgColor: $bgColor
+      })
+    } else {
+      ListPage({
+        displayAddPage: $displayAddPage,
+        displayThemesPage: $displayThemesPage,
+        taskList: $taskList,
+        totalTask: $totalTask,
+        finishTask: $finishTask,
+        bgColor: $bgColor,
       })
     }
-    .height('100%')
-    .justifyContent(FlexAlign.SpaceBetween)
   }
 }

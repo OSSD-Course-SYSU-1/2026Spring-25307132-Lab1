@@ -7,9 +7,10 @@
  * @Description: 任务列表页面
  **/
 
-import { TaskHelper } from '../../../helper/TaskHelper'
-import { TaskModel } from '../../../model/TaskModel'
-import { promptAction, router } from '@kit.ArkUI'
+import { TaskHelper } from '../helper/TaskHelper'
+import { TaskModel } from '../model/TaskModel'
+import { promptAction } from '@kit.ArkUI'
+
 
 @Preview
 @Component
@@ -56,10 +57,7 @@ export struct ListPage {
             .width(30)
             .fillColor(Color.Black)
             .onClick(() => {
-              // this.displayThemesPage = true
-              router.pushUrl({
-                url: 'pages/main/ThemesPage'
-              })
+              this.displayThemesPage = true
             })
         }
         .width('100%')
@@ -151,7 +149,7 @@ export struct ListPage {
           if (this.taskList.length == 0) {
             Text($r('app.string.no_task'))
               .height('50%')
-              .fontSize(20)
+              .fontSize(28)
               .fontColor(Color.Black)
               .fontWeight(FontWeight.Bold)
               .margin({ top: 15, bottom: 150 })
@@ -167,8 +165,8 @@ export struct ListPage {
                         .fontSize(20)// 设置字体大小
                         .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
                         .decoration({
-                          type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None,
-                        }) // 根据任务是否完成，设置文本的样式
+                          type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
+                        })// 设置宽度
                         .width('70%')// 设置行数
                         .maxLines(1)// 设置文本溢出时的样式
                         .textOverflow({ overflow: TextOverflow.MARQUEE })
@@ -242,10 +240,7 @@ export struct ListPage {
           .borderColor($r('app.color.button_background'))
           .onClick(() => {
             // 显示添加页面
-            // this.displayAddPage = true
-            router.pushUrl({
-              url: 'pages/main/AddPage'
-            })
+            this.displayAddPage = true
             this.handleTaskChange()
           })
         }
@@ -253,11 +248,9 @@ export struct ListPage {
         .margin({ top: 130 })
         .alignItems(HorizontalAlign.End)
       }
-
-
     }
     .width('100%')
-    .height('90%')
+    .height('100%')
     .backgroundColor(this.bgColor)
     .padding({ top: 20, left: 20, right: 20, bottom: 20 })
   }
@@ -324,6 +317,7 @@ export struct ListPage {
         }
       }
     })
+
   }
 
   @Builder
