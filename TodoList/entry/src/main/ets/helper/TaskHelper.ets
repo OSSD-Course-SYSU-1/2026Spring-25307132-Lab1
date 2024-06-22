@@ -38,7 +38,12 @@ export class TaskHelper {
     // 创建任务列表
     let taskList: Array<TaskModel> = []
     // 将json数据赋值给任务列表
-    taskList = JSON.parse(jsonData)
+
+    try{
+      taskList = JSON.parse(jsonData)
+    }catch(e){
+      console.info("error=====",e);
+    }
     // 返回任务列表
     return taskList
   }
