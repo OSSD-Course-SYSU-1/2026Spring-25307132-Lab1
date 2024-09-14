@@ -103,13 +103,13 @@ export struct ThemesPage {
             .TextStyle()
             .textAlign(TextAlign.Center)
         }
-        .backgroundColor('#eccc68')
+        .backgroundColor('#FFE5A7')
         .Item()
         .onClick(() => {
           promptAction.showToast({
             message: $r('app.string.orange'),
           })
-          this.selectedColor = '#eccc68'
+          this.selectedColor = '#FFE5A7'
         })
       }
 
@@ -137,13 +137,13 @@ export struct ThemesPage {
             .TextStyle()
             .textAlign(TextAlign.Center)
         }
-        .backgroundColor('#87c0ca')
+        .backgroundColor('#95C8E2')
         .Item()
         .onClick(() => {
           promptAction.showToast({
             message: $r('app.string.blue'),
           })
-          this.selectedColor = '#87c0ca'
+          this.selectedColor = '#95C8E2'
         })
 
       }
@@ -191,7 +191,12 @@ export struct ThemesPage {
     .width('100%')
     .height('100%')
     .backgroundColor(this.bgColor)
-    .padding({ top: 30, left: 20, right: 20, bottom: 20 })
+    .padding({
+      top: 30,
+      left: 20,
+      right: 20,
+      bottom: 20
+    })
   }
 
   //确认弹窗提示函数
