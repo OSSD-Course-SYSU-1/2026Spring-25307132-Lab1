@@ -50,4 +50,5 @@
 
 # 博客地址
 
-[#星计划# 『江鸟中原』鸿蒙——待办清单2.0-鸿蒙开发者社区-51CTO.COM](https://ost.51cto.com/posts/28238)
+[『江鸟中原』鸿蒙——待办清单-鸿蒙开发者社区-51CTO.COM](https://ost.51cto.com/posts/28064)
+[『江鸟中原』鸿蒙——待办清单-CSDN开发者平台](https://blog.csdn.net/qq_61295179/article/details/134899804?spm=1001.2014.3001.5501)
