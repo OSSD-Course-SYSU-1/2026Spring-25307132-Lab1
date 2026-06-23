@@ -4,12 +4,14 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:36
- * @Description: 任务列表页面
+ * @Description: 任务列表页面 - 支持响应式布局和大小屏适配
  **/
 
 import { TaskHelper } from '../helper/TaskHelper'
 import { TaskModel } from '../model/TaskModel'
 import { promptAction } from '@kit.ArkUI'
+import { BreakpointSystem, BreakpointType } from '../utils/BreakpointSystem'
+import { ResponsiveLayout } from '../utils/ResponsiveLayout'
 
 
 @Preview
@@ -30,9 +32,36 @@ export struct ListPage {
   @State inputValue: string = ''
   @State textTime: string = ''
   @Link bgColor: string
+  
+  // 响应式布局相关
+  private breakpointSystem: BreakpointSystem = BreakpointSystem.getInstance()
+  @State currentBreakpoint: BreakpointType = BreakpointType.SM
+  @State columns: number = 1
+  @State gap: number = 12
+  @State layoutPadding: number = 16
+  @State titleFontSize: number = 23
+  @State contentFontSize: number = 20
 
   aboutToAppear(): void {
     TaskHelper.readTaskList()
+    // 初始化断点
+    this.currentBreakpoint = this.breakpointSystem.getCurrentBreakpoint()
+    this.updateLayoutParams()
+    
+    // 监听断点变化
+    this.breakpointSystem.addListener((breakpoint: BreakpointType) => {
+      this.currentBreakpoint = breakpoint
+      this.updateLayoutParams()
+    })
+  }
+  
+  // 更新布局参数
+  updateLayoutParams() {
+    this.columns = ResponsiveLayout.getListColumns(this.currentBreakpoint)
+    this.gap = ResponsiveLayout.getGap(this.currentBreakpoint)
+    this.layoutPadding = ResponsiveLayout.getPadding(this.currentBreakpoint)
+    this.titleFontSize = ResponsiveLayout.getFontSize(this.currentBreakpoint, 23)
+    this.contentFontSize = ResponsiveLayout.getFontSize(this.currentBreakpoint, 20)
   }
 
   aboutToDisappear() {
@@ -45,11 +74,11 @@ export struct ListPage {
 
   //构建函数
   build() {
-    Column({ space: 10 }) {
+    Column({ space: this.gap }) {
       Stack() {
         // 标题
         Text($r('app.string.my_task'))
-          .fontSize(23)
+          .fontSize(this.titleFontSize)
           .fontWeight(FontWeight.Bold)
         // 主题按钮
         Column() {
@@ -70,7 +99,7 @@ export struct ListPage {
       Row() {
         Column() {
           Text($r('app.string.all'))
-            .fontSize(20)
+            .fontSize(this.contentFontSize)
           // 单选框，组为taskType
           Radio({ value: 'all', group: 'taskType' })
             .onChange((isSelect) => {
@@ -84,7 +113,7 @@ export struct ListPage {
 
         Column() {
           Text($r('app.string.todo'))
-            .fontSize(20)
+            .fontSize(this.contentFontSize)
           Radio({ value: 'todo', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {
@@ -96,7 +125,7 @@ export struct ListPage {
 
         Column() {
           Text($r('app.string.finish'))
-            .fontSize(20)
+            .fontSize(this.contentFontSize)
           Radio({ value: 'finish', group: 'taskType' })
             .onChange((isSelect) => {
               if (isSelect) {
@@ -110,13 +139,13 @@ export struct ListPage {
       .justifyContent(FlexAlign.SpaceAround)
       .backgroundColor('#5Fffffff')
       .borderRadius(15)
-      .padding(15)
+      .padding(this.layoutPadding)
       .border({ width: 5, color: '#5Fffffff' })
 
       // 任务进度卡片
       Row() {
         Text($r('app.string.task_progress'))
-          .fontSize(28)
+          .fontSize(this.titleFontSize + 5)
           .fontWeight(FontWeight.Bold)
 
         Stack() {
@@ -129,10 +158,10 @@ export struct ListPage {
 
           Row() {
             Text(this.finishTask.toString())
-              .fontSize(20)
+              .fontSize(this.contentFontSize)
               .fontColor($r('app.color.button_background'))
             Text('/ ' + this.totalTask.toString())
-              .fontSize(20)
+              .fontSize(this.contentFontSize)
           }
         }
 
@@ -142,158 +171,269 @@ export struct ListPage {
       .margin({ top: 10 })
       .justifyContent(FlexAlign.SpaceEvenly)
 
-      Stack() {
+      Stack({ alignContent: Alignment.BottomEnd }) {
         //显示任务
-        Column({ space: 10 }) {
+        Column({ space: this.gap }) {
           // 如果任务列表为空，则显示提示信息
           if (this.taskList.length == 0) {
             Text($r('app.string.no_task'))
-              .height('50%')
-              .fontSize(28)
+              .height('100%')
+              .fontSize(this.titleFontSize + 5)
               .fontColor(Color.Black)
               .fontWeight(FontWeight.Bold)
-              .margin({ top: 15, bottom: 150 })
           } else {
-            List({ space: 10 }) {
-              ForEach(
-                this.getTaskList(),
-                (item: TaskModel, index) => {
-                  ListItem() {
-                    Row() {
-                      //完成待办后的样式
-                      Column({ space: 5 }) {
-                        Text(item.taskContent)// 设置左边距
-                          .fontSize(20)// 设置字体大小
-                          .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
-                          .decoration({
-                            type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
-                          })// 设置行数
-                          .maxLines(1)// 设置文本溢出时的样式
-                          .textOverflow({ overflow: TextOverflow.MARQUEE })
-                        
-                        // 截止时间显示
-                        if (item.deadline) {
-                          Row({ space: 5 }) {
-                            Text('截止: ')
-                              .fontSize(14)
-                              .fontColor(this.isOverdue(item.deadline) && !item.isCompleted ? Color.Red : '#666666')
-                            
-                            Text(item.deadline)
-                              .fontSize(14)
-                              .fontColor(this.isOverdue(item.deadline) && !item.isCompleted ? Color.Red : '#666666')
-                            
-                            if (!item.isCompleted) {
-                              Text(`(${this.getDeadlineInfo(item.deadline)})`)
-                                .fontSize(14)
-                                .fontColor(this.isOverdue(item.deadline) ? Color.Red : '#999999')
-                                .fontWeight(this.isOverdue(item.deadline) ? FontWeight.Bold : FontWeight.Normal)
-                            }
-                          }
-                          .margin({ left: 10 })
-                        }
-                      }
-                      .layoutWeight(1)
-                      .alignItems(HorizontalAlign.Start)
-                      
-                      // 添加一个空行
-                      Blank()
-                      // 创建复选框
-                      Checkbox()// 设置复选框的值
-                        .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
-                        .selectedColor(0x4CAF50) // 完成时显示绿色
-                        .unselectedColor(0x9E9E9E) // 未完成时显示灰色
-                        .onChange((value) => {
-                          // 获取任务id在任务列表中的索引
-                          let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
-                          // 获取任务列表中对应任务id的任务
-                          let oldTask = this.taskList[taskIndex]
-                          // 创建新的任务模型
-                          let newTask = new TaskModel(
-                            item.taskId,
-                            oldTask.taskContent,
-                            oldTask.taskColor,
-                            value,
-                            oldTask.taskTime,
-                            oldTask.bgColor,
-                            oldTask.deadline
-                          )
-                          // 将新的任务模型替换任务列表中对应任务id的任务
-                          this.taskList[taskIndex] = newTask
-
-                          // 更新任务状态
-                          item.isCompleted = value
-                          // 更新任务数量
-                          this.handleTaskChange()
+            // 根据屏幕大小使用不同的布局
+            if (this.columns === 1) {
+              // 小屏：单列列表布局
+              List({ space: this.gap }) {
+                ForEach(
+                  this.getTaskList(),
+                  (item: TaskModel, index) => {
+                    ListItem() {
+                      Row() {
+                        //完成待办后的样式
+                        Column({ space: 5 }) {
+                          Text(item.taskContent)// 设置左边距
+                            .fontSize(this.contentFontSize)// 设置字体大小
+                            .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
+                            .decoration({
+                              type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
+                            })// 设置行数
+                            .maxLines(1)// 设置文本溢出时的样式
+                            .textOverflow({ overflow: TextOverflow.MARQUEE })
                           
-                          // 显示完成/取消完成的提示
-                          if (value) {
-                            promptAction.showToast({
-                              message: '任务已完成！',
-                              duration: 1500
-                            })
-                          } else {
-                            promptAction.showToast({
-                              message: '任务已标记为未完成',
-                              duration: 1500
-                            })
+                          // 截止时间显示
+                          if (item.deadline) {
+                            Row({ space: 5 }) {
+                              Text('截止: ')
+                                .fontSize(14)
+                                .fontColor(this.isOverdue(item.deadline) && !item.isCompleted ? Color.Red : '#666666')
+                              
+                              Text(item.deadline)
+                                .fontSize(14)
+                                .fontColor(this.isOverdue(item.deadline) && !item.isCompleted ? Color.Red : '#666666')
+                              
+                              if (!item.isCompleted) {
+                                Text(`(${this.getDeadlineInfo(item.deadline)})`)
+                                  .fontSize(14)
+                                  .fontColor(this.isOverdue(item.deadline) ? Color.Red : '#999999')
+                                  .fontWeight(this.isOverdue(item.deadline) ? FontWeight.Bold : FontWeight.Normal)
+                              }
+                            }
+                            .margin({ left: 10 })
                           }
-                        })
-                    }
-                    .card()
-                    .backgroundColor(item.taskColor)
-                    .justifyContent(FlexAlign.SpaceBetween)
-                    .onClick(() => {
-                      this.textContent = item.taskContent
-                      this.textTime = item.taskTime
-                      //展示详情弹窗
-                      if (this.dialogController != null) {
-                        this.dialogController.open()
+                        }
+                        .layoutWeight(1)
+                        .alignItems(HorizontalAlign.Start)
+                        
+                        // 添加一个空行
+                        Blank()
+                        // 创建复选框
+                        Checkbox()// 设置复选框的值
+                          .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
+                          .selectedColor(0x4CAF50) // 完成时显示绿色
+                          .unselectedColor(0x9E9E9E) // 未完成时显示灰色
+                          .onChange((value) => {
+                            // 获取任务id在任务列表中的索引
+                            let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
+                            // 获取任务列表中对应任务id的任务
+                            let oldTask = this.taskList[taskIndex]
+                            // 创建新的任务模型
+                            let newTask = new TaskModel(
+                              item.taskId,
+                              oldTask.taskContent,
+                              oldTask.taskColor,
+                              value,
+                              oldTask.taskTime,
+                              oldTask.bgColor,
+                              oldTask.deadline
+                            )
+                            // 将新的任务模型替换任务列表中对应任务id的任务
+                            this.taskList[taskIndex] = newTask
+
+                            // 更新任务状态
+                            item.isCompleted = value
+                            // 更新任务数量
+                            this.handleTaskChange()
+                            
+                            // 显示完成/取消完成的提示
+                            if (value) {
+                              promptAction.showToast({
+                                message: '任务已完成！',
+                                duration: 1500
+                              })
+                            } else {
+                              promptAction.showToast({
+                                message: '任务已标记为未完成',
+                                duration: 1500
+                              })
+                            }
+                          })
                       }
-                    })
+                      .card()
+                      .backgroundColor(item.taskColor)
+                      .justifyContent(FlexAlign.SpaceBetween)
+                      .onClick(() => {
+                        this.textContent = item.taskContent
+                        this.textTime = item.taskTime
+                        //展示详情弹窗
+                        if (this.dialogController != null) {
+                          this.dialogController.open()
+                        }
+                      })
+                    }
+                    .swipeAction({ end: this.deleteButton(item.taskId) })
                   }
-                  .swipeAction({ end: this.deleteButton(item.taskId) })
-                }
-              )
+                )
+              }
+              .width('100%')
+              .height('100%')
+              .alignListItem(ListItemAlign.Center)
+              .scrollBarColor(Color.Transparent)
+            } else {
+              // 大屏：多列网格布局
+              Grid() {
+                ForEach(
+                  this.getTaskList(),
+                  (item: TaskModel, index) => {
+                    GridItem() {
+                      Row() {
+                        //完成待办后的样式
+                        Column({ space: 5 }) {
+                          Text(item.taskContent)// 设置左边距
+                            .fontSize(this.contentFontSize)// 设置字体大小
+                            .margin({ left: 10 })// 根据任务是否完成，设置文本的样式
+                            .decoration({
+                              type: item.isCompleted ? TextDecorationType.LineThrough : TextDecorationType.None
+                            })// 设置行数
+                            .maxLines(1)// 设置文本溢出时的样式
+                            .textOverflow({ overflow: TextOverflow.MARQUEE })
+                          
+                          // 截止时间显示
+                          if (item.deadline) {
+                            Row({ space: 5 }) {
+                              Text('截止: ')
+                                .fontSize(14)
+                                .fontColor(this.isOverdue(item.deadline) && !item.isCompleted ? Color.Red : '#666666')
+                              
+                              Text(item.deadline)
+                                .fontSize(14)
+                                .fontColor(this.isOverdue(item.deadline) && !item.isCompleted ? Color.Red : '#666666')
+                              
+                              if (!item.isCompleted) {
+                                Text(`(${this.getDeadlineInfo(item.deadline)})`)
+                                  .fontSize(14)
+                                  .fontColor(this.isOverdue(item.deadline) ? Color.Red : '#999999')
+                                  .fontWeight(this.isOverdue(item.deadline) ? FontWeight.Bold : FontWeight.Normal)
+                              }
+                            }
+                            .margin({ left: 10 })
+                          }
+                        }
+                        .layoutWeight(1)
+                        .alignItems(HorizontalAlign.Start)
+                        
+                        // 添加一个空行
+                        Blank()
+                        // 创建复选框
+                        Checkbox()// 设置复选框的值
+                          .select(item.isCompleted)// 当复选框的值发生变化时，执行回调函数
+                          .selectedColor(0x4CAF50) // 完成时显示绿色
+                          .unselectedColor(0x9E9E9E) // 未完成时显示灰色
+                          .onChange((value) => {
+                            // 获取任务id在任务列表中的索引
+                            let taskIndex = TaskHelper.getIndexByTaskId(this.taskList, item.taskId)
+                            // 获取任务列表中对应任务id的任务
+                            let oldTask = this.taskList[taskIndex]
+                            // 创建新的任务模型
+                            let newTask = new TaskModel(
+                              item.taskId,
+                              oldTask.taskContent,
+                              oldTask.taskColor,
+                              value,
+                              oldTask.taskTime,
+                              oldTask.bgColor,
+                              oldTask.deadline
+                            )
+                            // 将新的任务模型替换任务列表中对应任务id的任务
+                            this.taskList[taskIndex] = newTask
+
+                            // 更新任务状态
+                            item.isCompleted = value
+                            // 更新任务数量
+                            this.handleTaskChange()
+                            
+                            // 显示完成/取消完成的提示
+                            if (value) {
+                              promptAction.showToast({
+                                message: '任务已完成！',
+                                duration: 1500
+                              })
+                            } else {
+                              promptAction.showToast({
+                                message: '任务已标记为未完成',
+                                duration: 1500
+                              })
+                            }
+                          })
+                      }
+                      .card()
+                      .backgroundColor(item.taskColor)
+                      .justifyContent(FlexAlign.SpaceBetween)
+                      .onClick(() => {
+                        this.textContent = item.taskContent
+                        this.textTime = item.taskTime
+                        //展示详情弹窗
+                        if (this.dialogController != null) {
+                          this.dialogController.open()
+                        }
+                      })
+                    }
+                  }
+                )
+              }
+              .columnsTemplate('1fr '.repeat(this.columns).trim())
+              .rowsGap(this.gap)
+              .columnsGap(this.gap)
+              .width('100%')
+              .height('100%')
+              .scrollBarColor(Color.Transparent)
             }
-            .width('100%')
-            .height('70%')
-            .alignListItem(ListItemAlign.Center)
-            .scrollBarColor(Color.Transparent)
           }
 
-        }
-        .margin({ top: 5, bottom: 5 })
-
-        //新增任务按钮
-        Column() {
-          Button({
-            // 设置按钮类型
-            type: ButtonType.Circle,
-            // 设置按钮状态
-            stateEffect: true
-          }) {
-            Text('+')
-              .fontSize(50)
-              .fontColor(Color.White)
-          }
-          .width(60)
-          .height(60)
-          .borderColor($r('app.color.button_background'))
-          .onClick(() => {
-            // 显示添加页面
-            this.displayAddPage = true
-            this.handleTaskChange()
-          })
         }
         .width('100%')
-        .margin({ top: 130 })
-        .alignItems(HorizontalAlign.End)
+        .height('100%')
+
+        //新增任务按钮
+        Button({
+          // 设置按钮类型
+          type: ButtonType.Circle,
+          // 设置按钮状态
+          stateEffect: true
+        }) {
+          Text('+')
+            .fontSize(50)
+            .fontColor(Color.White)
+        }
+        .width(60)
+        .height(60)
+        .borderColor($r('app.color.button_background'))
+        .position({ x: '100%', y: '100%' })
+        .translate({ x: -80, y: -80 })
+        .onClick(() => {
+          // 显示添加页面
+          this.displayAddPage = true
+          this.handleTaskChange()
+        })
       }
+      .width('100%')
+      .layoutWeight(1)  // 使用layoutWeight占据剩余空间
     }
     .width('100%')
     .height('100%')
     .backgroundColor(this.bgColor)
-    .padding({ top: 20, left: 20, right: 20, bottom: 20 })
+    .padding({ top: this.layoutPadding, left: this.layoutPadding, right: this.layoutPadding, bottom: this.layoutPadding })
   }
 
   // 处理任务更改

@@ -4,12 +4,14 @@
  * @IDE: DevEco Studio
  * @Author: 'Liu'
  * @Time: 2023/12/23 17:34
- * @Description: 新增任务的页面
+ * @Description: 新增任务的页面 - 支持响应式布局
  **/
 
 import systemDateTime from '@ohos.systemDateTime'
 import promptAction from '@ohos.promptAction'
 import { TaskModel } from '../model/TaskModel'
+import { BreakpointSystem, BreakpointType } from '../utils/BreakpointSystem'
+import { ResponsiveLayout } from '../utils/ResponsiveLayout'
 
 
 @Preview
@@ -41,9 +43,35 @@ export struct AddPage {
   //已完成任务数量
   @Link finishTask: number
   @Link bgColor: string
+  
+  // 响应式布局相关
+  private breakpointSystem: BreakpointSystem = BreakpointSystem.getInstance()
+  @State currentBreakpoint: BreakpointType = BreakpointType.SM
+  @State layoutPadding: number = 16
+  @State titleFontSize: number = 23
+  @State contentFontSize: number = 20
+
+  aboutToAppear() {
+    // 初始化断点
+    this.currentBreakpoint = this.breakpointSystem.getCurrentBreakpoint()
+    this.updateLayoutParams()
+    
+    // 监听断点变化
+    this.breakpointSystem.addListener((breakpoint: BreakpointType) => {
+      this.currentBreakpoint = breakpoint
+      this.updateLayoutParams()
+    })
+  }
+  
+  // 更新布局参数
+  updateLayoutParams() {
+    this.layoutPadding = ResponsiveLayout.getPadding(this.currentBreakpoint)
+    this.titleFontSize = ResponsiveLayout.getFontSize(this.currentBreakpoint, 23)
+    this.contentFontSize = ResponsiveLayout.getFontSize(this.currentBreakpoint, 20)
+  }
 
   build() {
-    Column({ space: 20 }) {
+    Column({ space: this.layoutPadding }) {
       Stack() {
         // 返回按钮
         Column() {
@@ -59,17 +87,17 @@ export struct AddPage {
 
         // 标题
         Text($r('app.string.Add_task'))
-          .fontSize(23)
+          .fontSize(this.titleFontSize)
           .fontWeight(FontWeight.Bold)
       }
 
       //用户自定义任务名
       TextArea({ text: this.taskContent, placeholder: $r('app.string.enter_task_content') })
         .backgroundColor(Color.White)
-        .placeholderFont({ size: 18 })
+        .placeholderFont({ size: this.contentFontSize - 2 })
         .width('95%')
         .height('25%')
-        .fontSize(20)
+        .fontSize(this.contentFontSize)
         .borderRadius(9)
         .maxLength(150)
         .copyOption(CopyOptions.None)
@@ -84,7 +112,7 @@ export struct AddPage {
           Text() {
             Span($r('app.string.importance'))
           }
-          .fontSize(19)
+          .fontSize(this.contentFontSize - 1)
         }
         .width('40%')
         .alignItems(HorizontalAlign.Start)

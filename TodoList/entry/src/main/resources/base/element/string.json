@@ -175,6 +175,10 @@
     {
       "name": "importance",
       "value": "Importance Degree "
+    },
+    {
+      "name": "permission_reason",
+      "value": "This application needs distributed data synchronization capability to support cross-device task synchronization and free migration"
     }
   ]
 }
